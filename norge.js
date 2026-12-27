@@ -87,5 +87,5 @@ for(const [id,b,txt,av,lic,pos] of [
 ['myrkdalen',PX(19581454,'red-illuminated-clouds-over-snowed-rolling-landscape'),'Kväll i Myrkdalen','Pexels','','50% 60%']
 ])FOTO[id]={src:b[0],sida:b[1],txt,av,lic,pos,nd:lic.includes('ND')};
 /* omslag till landsvalet */
-const OMSL={se:FOTO.bjorkliden,no:{src:"img/norge.jpg?v=1",sida:"",av:"Skidplaner.se",pos:"50% 62%",hp:"50% 66%"}};
+const OMSL={se:{src:"img/sverige.jpg?v=1",sida:"",av:"Skidplaner.se",pos:"50% 26%",hp:"50% 40%"},no:{src:"img/norge.jpg?v=1",sida:"",av:"Skidplaner.se",pos:"50% 62%",hp:"50% 66%"}};
 const NCHECK=[['Till Norge',['Pass eller nationellt id-kort','Europeiskt sjukförsäkringskort','Bilen anmäld för vägtull','Vinterdäck med bra mönster','Nödnumren 112 och 113 i telefonen']]];
