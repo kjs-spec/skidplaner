@@ -1,0 +1,143 @@
+<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Databastext | Skidplaner.se</title><style>:root{color-scheme:light dark}body{font:1.05rem/1.5 system-ui;margin:0 auto;padding:28px 20px;max-width:640px}button{width:100%;min-height:60px;border:0;border-radius:99px;background:#0f3a56;color:#fff;font:700 1.15rem system-ui}textarea{width:100%;box-sizing:border-box;height:45vh;margin-top:18px;font:12px/1.4 ui-monospace,monospace}</style></head><body><h1>Text till Supabase</h1><p>Tryck på knappen och klistra sedan in i SQL Editor.</p><button id="k">Kopiera texten</button><textarea id="t" readonly aria-label="SQL">-- Skidplaner.se: omröstningen &quot;Vart ska vi åka?&quot;
+-- Tabellerna är helt stängda utifrån. Allt går via funktionerna längre ner, som kräver länkens kod.
+
+create table if not exists public.gang (
+  id uuid primary key default gen_random_uuid(),
+  kod text not null unique,
+  agare bytea not null,
+  typ text not null check (typ in (&#x27;familj&#x27;,&#x27;kompis&#x27;)),
+  titel text not null check (char_length(titel) between 1 and 60),
+  nar text not null default &#x27;&#x27; check (char_length(nar) &lt;= 40),
+  vald text,
+  skapad timestamptz not null default now()
+);
+create table if not exists public.gang_person (
+  id uuid primary key default gen_random_uuid(),
+  gang uuid not null references public.gang on delete cascade,
+  nyckel bytea not null,
+  namn text not null check (char_length(namn) between 1 and 30),
+  fran text not null default &#x27;&#x27; check (char_length(fran) &lt;= 40),
+  skapad timestamptz not null default now()
+);
+create table if not exists public.gang_ort (
+  gang uuid not null references public.gang on delete cascade,
+  ort text not null check (ort ~ &#x27;^[a-z0-9-]{2,60}$&#x27;),
+  av uuid references public.gang_person on delete set null,
+  nr int generated always as identity,
+  primary key (gang, ort)
+);
+create table if not exists public.gang_rost (
+  person uuid not null references public.gang_person on delete cascade,
+  ort text not null,
+  svar smallint not null check (svar between 0 and 2),
+  primary key (person, ort)
+);
+create index if not exists gang_person_gang on public.gang_person (gang);
+
+alter table public.gang enable row level security;
+alter table public.gang_person enable row level security;
+alter table public.gang_ort enable row level security;
+alter table public.gang_rost enable row level security;
+revoke all on public.gang, public.gang_person, public.gang_ort, public.gang_rost from public, anon, authenticated;
+
+create or replace function public.gang_hash(p uuid) returns bytea
+language sql immutable set search_path = &#x27;&#x27; as $$
+  select sha256(convert_to(p::text, &#x27;UTF8&#x27;))
+$$;
+
+-- raderar omröstningar äldre än 90 dagar
+create or replace function public.gang_stada() returns void
+language sql security definer set search_path = &#x27;&#x27; as $$
+  delete from public.gang where skapad &lt; now() - interval &#x27;90 days&#x27;
+$$;
+
+create or replace function public.gang_skapa(p_typ text, p_titel text, p_nar text, p_orter text[], p_namn text, p_fran text)
+returns json language plpgsql security definer set search_path = &#x27;&#x27; as $$
+declare
+  v_gang uuid; v_agare uuid := gen_random_uuid(); v_nyckel uuid := gen_random_uuid(); v_person uuid;
+  v_kod text := left(replace(gen_random_uuid()::text, &#x27;-&#x27;, &#x27;&#x27;), 12) || right(gen_random_uuid()::text, 6);
+begin
+  if coalesce(cardinality(p_orter), 0) not between 2 and 6 then raise exception &#x27;Välj mellan två och sex orter&#x27;; end if;
+  if (select count(*) from public.gang where skapad &gt; now() - interval &#x27;1 hour&#x27;) &gt;= 300 then
+    raise exception &#x27;Det skapas för många omröstningar just nu. Försök igen om en stund&#x27;; end if;
+  perform public.gang_stada();
+  insert into public.gang (kod, agare, typ, titel, nar)
+    values (v_kod, public.gang_hash(v_agare), p_typ, trim(p_titel), trim(coalesce(p_nar, &#x27;&#x27;))) returning id into v_gang;
+  insert into public.gang_person (gang, nyckel, namn, fran)
+    values (v_gang, public.gang_hash(v_nyckel), trim(p_namn), trim(coalesce(p_fran, &#x27;&#x27;))) returning id into v_person;
+  insert into public.gang_ort (gang, ort) select v_gang, o from unnest(p_orter) with ordinality x(o, i) order by i on conflict do nothing;
+  return json_build_object(&#x27;kod&#x27;, v_kod, &#x27;agare&#x27;, v_agare, &#x27;nyckel&#x27;, v_nyckel, &#x27;person&#x27;, v_person);
+end $$;
+
+create or replace function public.gang_hamta(p_kod text)
+returns json language sql stable security definer set search_path = &#x27;&#x27; as $$
+  select json_build_object(&#x27;typ&#x27;, g.typ, &#x27;titel&#x27;, g.titel, &#x27;nar&#x27;, g.nar, &#x27;vald&#x27;, g.vald, &#x27;skapad&#x27;, g.skapad,
+    &#x27;orter&#x27;, (select coalesce(json_agg(json_build_object(&#x27;ort&#x27;, o.ort, &#x27;av&#x27;, o.av) order by o.nr), &#x27;[]&#x27;) from public.gang_ort o where o.gang = g.id),
+    &#x27;personer&#x27;, (select coalesce(json_agg(json_build_object(&#x27;id&#x27;, p.id, &#x27;namn&#x27;, p.namn, &#x27;fran&#x27;, p.fran,
+        &#x27;svar&#x27;, (select coalesce(json_object_agg(r.ort, r.svar), &#x27;{}&#x27;) from public.gang_rost r where r.person = p.id)) order by p.skapad), &#x27;[]&#x27;)
+      from public.gang_person p where p.gang = g.id))
+  from public.gang g where g.kod = p_kod
+$$;
+
+-- ny person när p_nyckel är null, annars ändras den egna rösten
+create or replace function public.gang_rosta(p_kod text, p_nyckel uuid, p_namn text, p_fran text, p_svar jsonb)
+returns json language plpgsql security definer set search_path = &#x27;&#x27; as $$
+declare v_gang public.gang; v_person uuid; v_nyckel uuid := p_nyckel;
+begin
+  select * into v_gang from public.gang where kod = p_kod for update;
+  if not found then raise exception &#x27;Omröstningen finns inte längre&#x27;; end if;
+  if v_gang.vald is not null then raise exception &#x27;Omröstningen är avslutad&#x27;; end if;
+  if p_nyckel is null then
+    if (select count(*) from public.gang_person where gang = v_gang.id) &gt;= 40 then raise exception &#x27;Omröstningen är full&#x27;; end if;
+    v_nyckel := gen_random_uuid();
+    insert into public.gang_person (gang, nyckel, namn, fran)
+      values (v_gang.id, public.gang_hash(v_nyckel), trim(p_namn), trim(coalesce(p_fran, &#x27;&#x27;))) returning id into v_person;
+  else
+    update public.gang_person set namn = trim(p_namn), fran = trim(coalesce(p_fran, &#x27;&#x27;))
+      where gang = v_gang.id and nyckel = public.gang_hash(p_nyckel) returning id into v_person;
+    if v_person is null then raise exception &#x27;Din röst hittades inte&#x27;; end if;
+  end if;
+  insert into public.gang_rost (person, ort, svar)
+    select v_person, o.ort, (p_svar -&gt;&gt; o.ort)::smallint from public.gang_ort o where o.gang = v_gang.id and p_svar ? o.ort
+    on conflict (person, ort) do update set svar = excluded.svar;
+  return json_build_object(&#x27;nyckel&#x27;, v_nyckel, &#x27;person&#x27;, v_person);
+end $$;
+
+-- varje person får föreslå en ort till
+create or replace function public.gang_foresla(p_kod text, p_nyckel uuid, p_ort text)
+returns void language plpgsql security definer set search_path = &#x27;&#x27; as $$
+declare v_gang public.gang; v_person uuid;
+begin
+  select * into v_gang from public.gang where kod = p_kod for update;
+  if not found then raise exception &#x27;Omröstningen finns inte längre&#x27;; end if;
+  if v_gang.vald is not null then raise exception &#x27;Omröstningen är avslutad&#x27;; end if;
+  select id into v_person from public.gang_person where gang = v_gang.id and nyckel = public.gang_hash(p_nyckel);
+  if v_person is null then raise exception &#x27;Rösta först, sedan kan du föreslå en ort&#x27;; end if;
+  if exists (select 1 from public.gang_ort where gang = v_gang.id and ort = p_ort) then raise exception &#x27;Orten finns redan med&#x27;; end if;
+  if exists (select 1 from public.gang_ort where gang = v_gang.id and av = v_person) then raise exception &#x27;Du har redan föreslagit en ort&#x27;; end if;
+  if (select count(*) from public.gang_ort where gang = v_gang.id) &gt;= 10 then raise exception &#x27;Det går inte att lägga till fler orter&#x27;; end if;
+  insert into public.gang_ort (gang, ort, av) values (v_gang.id, p_ort, v_person);
+end $$;
+
+-- bara den som startade: &#x27;valj&#x27; (ort, eller tomt för att öppna igen), &#x27;tabort&#x27; (person) och &#x27;radera&#x27;
+create or replace function public.gang_styr(p_kod text, p_agare uuid, p_vad text, p_varde text)
+returns void language plpgsql security definer set search_path = &#x27;&#x27; as $$
+declare v_gang uuid;
+begin
+  select id into v_gang from public.gang where kod = p_kod and agare = public.gang_hash(p_agare);
+  if v_gang is null then raise exception &#x27;Bara den som startade omröstningen kan göra det här&#x27;; end if;
+  if p_vad = &#x27;valj&#x27; then
+    if p_varde is not null and not exists (select 1 from public.gang_ort where gang = v_gang and ort = p_varde) then raise exception &#x27;Orten finns inte med&#x27;; end if;
+    update public.gang set vald = p_varde where id = v_gang;
+  elsif p_vad = &#x27;tabort&#x27; then delete from public.gang_person where gang = v_gang and id::text = p_varde;
+  elsif p_vad = &#x27;radera&#x27; then delete from public.gang where id = v_gang;
+  else raise exception &#x27;Okänt val&#x27;; end if;
+end $$;
+
+revoke execute on function public.gang_hash(uuid), public.gang_stada(), public.gang_skapa(text,text,text,text[],text,text), public.gang_hamta(text),
+  public.gang_rosta(text,uuid,text,text,jsonb), public.gang_foresla(text,uuid,text), public.gang_styr(text,uuid,text,text) from public, anon, authenticated;
+grant execute on function public.gang_stada(), public.gang_skapa(text,text,text,text[],text,text), public.gang_hamta(text),
+  public.gang_rosta(text,uuid,text,text,jsonb), public.gang_foresla(text,uuid,text), public.gang_styr(text,uuid,text,text) to anon;
+
+select &#x27;Klart! Databasen är redo.&#x27; as resultat;
+</textarea><script>const t=document.getElementById('t'),k=document.getElementById('k');k.onclick=async()=>{try{await navigator.clipboard.writeText(t.value)}catch(e){t.focus();t.setSelectionRange(0,t.value.length);document.execCommand('copy')}k.textContent='Kopierat!'}</script></body></html>
