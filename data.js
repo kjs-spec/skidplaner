@@ -324,7 +324,23 @@ for(const [id,b,txt,av,lic,pos] of [
 ['branas',PX(30185568,'scenic-winter-landscape-in-branas-sweden'),'Stugor i Branäs','Pexels','','50% 74%'],
 ['bjorkliden',PX(31867125,'crescent-moon-over-snowy-abisko-mountains'),'Lapporten, sedd från Abisko','Francis Joseph Serina, Pexels','','50% 78%'],
 ['abisko-nuolja',PX(31867125,'crescent-moon-over-snowy-abisko-mountains'),'Lapporten, sedd från Abisko','Francis Joseph Serina, Pexels','','50% 78%'],
-['rattviksbacken',PX(30165965,'winter-scene-in-rattvik-dalarna-county-sweden'),'Rättvik med backen i bakgrunden','Pexels','','50% 55%']])FOTO[id]={src:b[0],sida:b[1],txt,av,lic,pos};
+['rattviksbacken',PX(30165965,'winter-scene-in-rattvik-dalarna-county-sweden'),'Rättvik med backen i bakgrunden','Pexels','','50% 55%'],
+['lindvallen',['https://live.staticflickr.com/7458/16508096205_3074161a19_b.jpg','https://www.flickr.com/photos/skistar/16508096205/'],'Lindvallen i Sälen','Ola Matsson/SkiStar, Flickr','CC BY-NC-ND 2.0','1024/683'],
+['tandadalen',['https://live.staticflickr.com/1534/24488530546_f94685ed53_b.jpg','https://www.flickr.com/photos/skistar/24488530546/'],'Kväll i Tandådalen','SkiStar, Flickr','CC BY-NC-ND 2.0','1024/683'],
+['hundfjallet',['https://live.staticflickr.com/8564/15887934173_86d40fb2c4_b.jpg','https://www.flickr.com/photos/skistar/15887934173/'],'Hundfjället','Ola Matsson/SkiStar, Flickr','CC BY-NC-ND 2.0','1024/683'],
+['hogfjallet',['https://live.staticflickr.com/65535/52185170462_a6f4ea60c4_b.jpg','https://www.flickr.com/photos/skistar/52185170462/'],'Skidåkning i Sälenfjällen','SkiStar, Flickr','CC BY-NC-ND 2.0','1024/683'],
+['vemdalsskalet',['https://live.staticflickr.com/2825/10724438364_8c3c840f52_b.jpg','https://www.flickr.com/photos/skistar/10724438364/'],'Vemdalsskalet','SkiStar, Flickr','CC BY-NC-ND 2.0','1024/609'],
+['bjornrike',['https://live.staticflickr.com/65535/52797870338_5095162a6b_b.jpg','https://www.flickr.com/photos/skistar/52797870338/'],'Skidåkning i Vemdalen, där Björnrike ingår','SkiStar, Flickr','CC BY-NC-ND 2.0','1024/768'],
+['klovsjo-och-storhogna',['https://live.staticflickr.com/65535/52796856267_a1f1a0a238_b.jpg','https://www.flickr.com/photos/skistar/52796856267/'],'Skidåkning i SkiStar Vemdalen, där Klövsjö och Storhogna ingår','SkiStar, Flickr','CC BY-NC-ND 2.0','1024/768'],
+['lofsdalen',['https://live.staticflickr.com/6113/6326974056_3caf6ce03e_b.jpg','https://www.flickr.com/photos/invvigren/6326974056/'],'Svanhågna i Lofsdalen','Invvigren, Flickr','CC BY-SA 2.0','50% 50%'],
+['ramundberget',['https://images.unsplash.com/photo-1546196994-34bcf68856f5?fm=jpg&q=70&w=1000','https://unsplash.com/photos/pile-of-snow-nUQSWM5lInA'],'Mittåkläppen vid Bruksvallarna','Jaanus Jagomägi, Unsplash','','50% 50%'],
+['funasdalsberget',['https://images.unsplash.com/photo-1545586860-95d2040c1680?fm=jpg&q=70&w=1000','https://unsplash.com/photos/FFUPFHcp2YU'],'Vintermorgon vid Bruksvallarna','Jaanus Jagomägi, Unsplash','','50% 55%'],
+['tanndalen',['https://images.unsplash.com/photo-1540580689749-1de69d04d350?fm=jpg&q=70&w=1000','https://unsplash.com/photos/OkT2j2iUBeE'],'Kalfjället vid Tänndalen','Marcus Löfvenberg, Unsplash','','50% 50%'],
+['romme-alpin',['https://live.staticflickr.com/65535/52836303259_6e46b8f75a_b.jpg','https://www.flickr.com/photos/84554176@N00/52836303259/'],'Romme Alpin','Giåm, Flickr','CC BY-SA 2.0','50% 50%'],
+['hovfjallet',['https://live.staticflickr.com/1632/24142964250_c5dc6bb2ea_b.jpg','https://www.flickr.com/photos/joakim-v/24142964250/'],'Skicross på Hovfjället','ba7b0y, Flickr','CC BY-NC-SA 2.0','50% 60%'],
+['vallasen',['https://live.staticflickr.com/3394/3411398054_bd2da08739_b.jpg','https://www.flickr.com/photos/84554176@N00/3411398054/'],'Vallåsen','Giåm, Flickr','CC BY 2.0','50% 45%'],
+['hammarbybacken',['https://live.staticflickr.com/793/40863664362_f91aa834c4_b.jpg','https://www.flickr.com/photos/ulfbodin/40863664362/'],'Hammarbybacken från Saltsjön','Ulf Bodin, Flickr','CC BY-NC-SA 2.0','62% 50%']
+])FOTO[id]={src:b[0],sida:b[1],txt,av,lic,pos,nd:lic.includes('ND')};
 /* Längre beskrivningar */
 const MER={
 "Åre": "Åreskutan når 1 420 meter och reser sig rakt ovanför byn och Åresjön. Redan 1910 fick Åre en bergbana, och 1976 kom kabinbanan. Alpina VM har avgjorts här tre gånger: 1954, 2007 och 2019. Mitt i byn ligger också en medeltida stenkyrka.",
