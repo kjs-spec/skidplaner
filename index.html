@@ -40,7 +40,7 @@ input:not([type=checkbox]),select{min-height:48px;border:1px solid var(--li);bac
 .hh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:6px 24px}.hh p{margin:0}
 .fl{display:grid;gap:12px;margin:22px 0 16px;grid-template-columns:1fr 1fr}.fl>:first-child{grid-column:1/-1}@media(min-width:900px){.fl{grid-template-columns:1.7fr 1fr 1fr 1fr}.fl>:first-child{grid-column:auto}}
 .gr{display:grid;gap:36px 24px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin:22px 0 34px}
-.c{display:flex;flex-direction:column;text-decoration:none;color:inherit}.bi{position:relative;overflow:hidden;height:216px;background:#d9ecf8;border-radius:var(--r)}.bi svg,.bi img{position:absolute;inset:0;width:100%;height:100%;display:block}.bi img{object-fit:cover}.c:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.16em}
+.c{display:flex;flex-direction:column;text-decoration:none;color:inherit}.bi{position:relative;overflow:hidden;height:216px;background:#d9ecf8;border-radius:var(--r)}.bi svg,.bi img{position:absolute;inset:0;width:100%;height:100%;display:block}.bi img{object-fit:cover}.nd:not(.nf){background:var(--pb)}.nd:not(.nf) svg{display:none}.nd img{object-fit:contain}.c:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.16em}
 .c .i{padding-top:14px;flex:1;display:flex;flex-direction:column}.c .t{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.c h3{font-size:1.28rem}.c .pr{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}.c p{margin:.45em 0 .7em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .k{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:auto;padding-top:9px;border-top:1px solid var(--li);font-size:.93rem;color:var(--mu);font-variant-numeric:tabular-nums}.k b{color:var(--ink);font-weight:700}
 @media(min-width:700px){.c.st{grid-column:span 2}.c.st h3{font-size:1.75rem}.c .bi{height:250px}}
@@ -65,7 +65,7 @@ input:not([type=checkbox]),select{min-height:48px;border:1px solid var(--li);bac
 /* en skidort */
 dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(100%,1080px);max-width:100%;border-radius:20px;max-height:94dvh;overflow:auto;overscroll-behavior:contain}dialog::backdrop{background:#06182699}@media(max-width:760px){#pd{width:100%;height:100dvh;max-height:none;border-radius:0;margin:0}}
 #pd header{position:sticky;top:0;height:0;z-index:950;display:flex;justify-content:flex-end}#pd header .x{margin:calc(12px + env(safe-area-inset-top)) 14px 0 0;flex:none}
-.hd .bi{height:clamp(250px,40vw,420px);border-radius:0}.fo{font-size:.84rem;color:var(--mu);margin:8px 20px 0}.nf+.fo{display:none}
+.hd .bi{height:clamp(250px,40vw,420px);border-radius:0}.hd .nd:not(.nf){height:auto;aspect-ratio:var(--r0);max-height:min(74vh,640px);width:100%}.fo{font-size:.84rem;color:var(--mu);margin:8px 20px 0}.nf+.fo{display:none}
 #pd .in{padding:26px 20px 60px}#pd .in>h2{font-size:clamp(2.1rem,7vw,3.4rem);letter-spacing:-.035em}#pd .le{font-size:1.2rem;line-height:1.5;margin:14px 0 0;max-width:56ch}
 .num{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:10px;margin:24px 0;padding:16px 0;border-block:1px solid var(--li)}.num b{display:block;font:800 clamp(1.3rem,5.4vw,2rem)/1.1 Montserrat,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}.num span{font-size:.86rem;color:var(--mu)}
 .tv{display:grid;gap:10px}.tv>*{min-width:0}@media(min-width:900px){.fo{margin-inline:44px}#pd .in{padding:32px 44px 70px}.tv{grid-template-columns:minmax(0,1fr) 310px;gap:56px}.tv aside{order:2;position:sticky;top:24px;align-self:start}.num{justify-content:start;gap:56px}}
@@ -106,4 +106,4 @@ footer{background:var(--pb);padding:44px 0;font-size:.9rem;color:var(--mu)}foote
 </main>
 <footer><div class="w" id="ft"></div></footer>
 <dialog id="pd" aria-labelledby="pt"></dialog><dialog id="sd" aria-label="Sök"><input id="sq" type="search" placeholder="Sök skidort, kommun eller fakta" autocomplete="off"><div id="sr"></div></dialog><div id="to" role="status" hidden></div>
-<script src="data.js?v=9"></script><script src="app.js?v=9"></script></body></html>
+<script src="data.js?v=10"></script><script src="app.js?v=10"></script></body></html>
