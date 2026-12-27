@@ -179,9 +179,18 @@ $('#so').onclick=()=>{$('#sd').showModal();$('#sq').value='';sok();$('#sq').focu
 function sok(){const q=$('#sq').value.trim().toLowerCase(),a=R.filter(r=>!q?r.q<2:(r.n+' '+r.k+' '+r.l).toLowerCase().includes(q)).sort((a,b)=>b.n.toLowerCase().startsWith(q)-a.n.toLowerCase().startsWith(q)||a.q-b.q).slice(0,q?12:8),f=q.length>2?FAKTA.flatMap(f=>f.a.filter(x=>(x[0]+x[1].join(' ')).toLowerCase().includes(q)).map(x=>[f,x])).slice(0,5):[];
  $('#sr').innerHTML=a.map(r=>`<a href="#${r.id}"><b>${r.n}</b><small>${r.k}, ${r.l}</small></a>`).join('')+f.map(([g,x])=>`<a href="#f-${g.id}"><b>${x[0]}</b><small>Fakta: ${g.n}</small></a>`).join('')||'<p style="padding:8px 12px">Inget hittades. Prova en kommun eller ett landskap.</p>'}
 $('#sq').oninput=sok;$('#sq').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();$('#sr a')?.click()}};
-$('#ft').innerHTML=`<p>Sammanställt 27 december 2026. Priser, öppettider och premiärer ändras, så kontrollera alltid hos anläggningen. Orter märkta som osäkra saknar säker uppgift om drift.</p><p>Anläggningslistan bygger på ${src(['wiki'])}, CC BY-SA 4.0, bearbetad. Kartans kontur är förenklad från world-geojson.${LIVE?' Kartor © OpenStreetMap, pister från OpenSnowMap.':''} Liftarna i Ulricehamn © OpenStreetMap, ODbL. Övriga källor: ${src(['fr','st','sn','la','sj','sw'])}.</p>${LIVE?'<p>Foton: '+[...new Map(Object.values(FOTO).map(f=>[f.src,f])).values()].map(f=>`<a href="${f.sida}" target="_blank" rel="noopener">${f.txt}</a> (${f.av}${f.lic?', '+f.lic+(f.nd?'':', beskuren'):''})`).join(', ')+'.</p>':''}<p>Oberoende guide utan koppling till anläggningarna. Din plats sparas bara i din egen webbläsare.</p>`;
+$('#ft').innerHTML=`<p>Sammanställt 27 december 2026. Priser, öppettider och premiärer ändras, så kontrollera alltid hos anläggningen. Orter märkta som osäkra saknar säker uppgift om drift.</p><p>Anläggningslistan bygger på ${src(['wiki'])}, CC BY-SA 4.0, bearbetad. Kartans kontur är förenklad från world-geojson.${LIVE?' Kartor © OpenStreetMap, pister från OpenSnowMap.':''} Liftarna i Ulricehamn © OpenStreetMap, ODbL. Övriga källor: ${src(['fr','st','sn','la','sj','sw'])}.</p>${LIVE?'<p>Foton: '+[...new Map(Object.values(FOTO).map(f=>[f.src,f])).values()].map(f=>`<a href="${f.sida}" target="_blank" rel="noopener">${f.txt}</a> (${f.av}${f.lic?', '+f.lic+(f.nd?'':', beskuren'):''})`).join(', ')+'.</p>':''}<p>Oberoende guide utan koppling till anläggningarna. Din plats sparas bara i din egen webbläsare. Besök räknas utan kakor med GoatCounter.</p>`;
 /* ---- navigering ---- */
 const V=['hitta','karta','jamfor','fakta','resa'];
 function go(){let h=decodeURIComponent(location.hash.slice(1))||'hitta';const r=by[h];if(r){if(!V.some(v=>!$('#v-'+v).hidden&&v==back))show(back);visa(r);return}if($('#pd').open)$('#pd').close();const f=h.startsWith('f-')?h:null;if(f)h='fakta';if(!V.includes(h))h='hitta';const same=h==back&&!$('#v-'+h).hidden;back=h;show(h);if(f)$('#'+f)?.scrollIntoView();else if(!same)scrollTo(0,0)}
 function show(h){V.forEach(v=>$('#v-'+v).hidden=v!=h);$$('.nav a').forEach(a=>a.getAttribute('href')=='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(h=='karta')big()}
 addEventListener('hashchange',go);list();jam();resa();favs();show('hitta');go();
+
+// Besöksräknare (GoatCounter, utan kakor). Räknar varje vy och skidort för sig.
+if(/\.github\.io$|(^|\.)skidplaner\.se$/.test(location.hostname)){
+  window.goatcounter={no_onload:true};
+  let sist='';
+  const rakna=()=>{const h=decodeURIComponent(location.hash.slice(1))||'hitta',r=by[h];if(h==sist||!window.goatcounter.count)return;sist=h;window.goatcounter.count({path:r?'ort/'+h:h,title:r?r.n:'Sida: '+h})};
+  const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://skiplaner.goatcounter.com/count';s.onload=rakna;document.head.append(s);
+  addEventListener('hashchange',rakna);
+}
