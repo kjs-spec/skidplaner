@@ -13,7 +13,7 @@ const ortlista=()=>[...new Set([...Object.keys(CITY).filter(c=>c!=MP),...Object.
 const gstart=()=>gny.fran??S.gfran??'';
 /* förslag: familjer får familjeorter, kompisgäng får mycket åkning och afterski, båda med rimlig restid */
 function gforslag(){const f=gstart(),k=v=>Math.max(0,Math.min(1,v));return[...ALLA.se,...ALLA.no].filter(r=>!r.u&&r.ba&&r.fh&&(gny.typ!='familj'||r.t.includes('barn'))).map(r=>{const t=gt(r,f)??6;return{r,p:k(r.ba/40)*(gny.typ=='familj'?.7:1.1)+k(r.fh/600)*(gny.typ=='familj'?.3:.8)+(gny.typ=='kompis'&&r.t.includes('natt')?.4:0)-t/(gny.typ=='familj'?7:10)-(r.d||600)/2500}}).sort((a,b)=>b.p-a.p).map(x=>x.r)}
-const gfakta=(r,fran)=>{const t=gt(r,fran);return `<p class="gf0">${[t!=null?`<b>${ptim(t)}</b> med bil`:'',r.d?`liftkort från <b>${r.d} kr</b>`:'',`<b>${nf(r.fh||0)} m</b> fallhöjd`,`<b>${r.ba??'–'}</b> backar`].filter(Boolean).map(x=>`<span>${x}</span>`).join('')}</p>`};
+const gfakta=(r,fran)=>{const t=gt(r,fran);return `<p class="gf0">${[t!=null?`<b>${ptim(t)}</b> med bil`:'',`<b>${nf(r.fh||0)} m</b> fallhöjd`,`<b>${r.ba??'–'}</b> backar`,r.d?`liftkort från <b>${r.d} kr</b>`:''].filter(Boolean).map(x=>`<span>${x}</span>`).join('')}</p>`};
 function gangvy(){const E=$('#gav');clearInterval(gtim);
  if(!gkod)return gskapa();if(!gdat||gdat.kod!=gkod){gdat=null;glage='';gval={};E.innerHTML='<p class="mu">Hämtar omröstningen …</p>';return ghamta()}
  grita();gtim=setInterval(()=>{if(document.hidden||$('#v-gang').hidden||glage=='rosta')return;ghamta(1)},20000)}
