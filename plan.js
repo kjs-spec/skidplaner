@@ -105,7 +105,7 @@ function planBind(){const F=$('#pf');
   if(d.lossa){p.mjuk=[...new Set([...p.mjuk,d.lossa])];keep();return resultat()}
   if(d.steg){psteg=+d.steg;location.hash='planera';return}
   if(d.fraga)return gfraga(d.fraga.split(','),p.barn=='ja'?'familj':'kompis');if(d.fler){pmax+=12;return resultat()}
-  if(d.jmf){const std=['are,lindvallen,idre-fjall','trysil,hemsedal,hafjell'];if(std.includes(S.cmp.join()))S.cmp=[];const h=S.cmp.includes(d.jmf);if(!h&&S.cmp.length>3)return toast('Du kan jämföra fyra orter. Ta bort en först.');S.cmp=h?S.cmp.filter(i=>i!=d.jmf):[...S.cmp,d.jmf];keep();jam();$$('[data-jmf]').forEach(x=>jknapp(x));jrad();return}
+  if(d.jmf){const std=['are,stoten,trysil'];if(std.includes(S.cmp.join()))S.cmp=[];const h=S.cmp.includes(d.jmf);if(!h&&S.cmp.length>3)return toast('Du kan jämföra fyra orter. Ta bort en först.');S.cmp=h?S.cmp.filter(i=>i!=d.jmf):[...S.cmp,d.jmf];keep();jam();$$('[data-jmf]').forEach(x=>jknapp(x));jrad();return}
   if(d.resa){const l=iland(d.resa),t=S.trip;t.days=p.dagar;if(l==LD){t.o=d.resa;keep();resa();location.hash='resa'}else{if(NO)SE.o=d.resa;else S.no={...S.no,o:d.resa};keep();location.href=adr(l)+'#resa'}}
   if(d.bok&&window.goatcounter?.count)window.goatcounter.count({path:'bokning/'+d.bok,title:'Klick på bokning',event:true})}}
 const jknapp=x=>{const a=S.cmp.includes(x.dataset.jmf);x.setAttribute('aria-pressed',a);x.textContent=a?'Vald':'Jämför'};
