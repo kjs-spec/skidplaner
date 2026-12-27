@@ -312,3 +312,16 @@ const CHECK=[['Boka',['Boende','Liftkort i förväg','Skidhyra','Skidskola','Tå
 const CITY={'Göteborg':[57.71,11.97],'Stockholm':[59.33,18.07],'Malmö':[55.6,13],'Ulricehamn':[57.79,13.42],'Borås':[57.72,12.94],'Jönköping':[57.78,14.16],'Linköping':[58.41,15.62],'Örebro':[59.27,15.21],'Uppsala':[59.86,17.64],'Karlstad':[59.38,13.5],'Gävle':[60.67,17.14],'Sundsvall':[62.39,17.31],'Östersund':[63.18,14.64],'Umeå':[63.83,20.26],'Luleå':[65.58,22.15]};
 /* Liftarna i Ulricehamn: OpenStreetMap via OpenSkiMap, ODbL */
 const SBH=[['Gläntan',[13.410934,57.8189411],[13.4099148,57.8197393]],['Rullband',[13.4107058,57.8187364],[13.409748,57.8193115]],['Ätran',[13.4118582,57.8195208],[13.409609,57.8204067]],['Vist',[13.4124428,57.8204772],[13.405842,57.8230477]],['Parken',[13.4098106,57.8218102],[13.4067969,57.8228065]],['Bogeliften',[13.4143528,57.8221457],[13.4068267,57.8237537]]];
+/* Foton med fri licens, laddas från källan: [bild, bildtext, upphov, sida, licens, beskärning] */
+const PX=(id,slug)=>['https://images.pexels.com/photos/'+id+'/pexels-photo-'+id+'.jpeg?auto=compress&cs=tinysrgb&w=1000','https://www.pexels.com/photo/'+slug+'-'+id+'/'];
+const FOTO={};
+for(const [id,b,txt,av,lic,pos] of [
+['are',['https://live.staticflickr.com/3607/3468693406_20b74203bc_b.jpg','https://www.flickr.com/photos/petritech/3468693406/'],'Kabinbanan i Åre','petritech, Flickr','CC BY-SA 2.0','50% 48%'],
+['riksgransen',['https://live.staticflickr.com/3083/2513658623_194aa5f916_b.jpg','https://www.flickr.com/photos/hvrauhal/2513658623/'],'Nordalsfjället vid Riksgränsen','Heikki Rauhala, Flickr','CC BY 2.0','50% 45%'],
+['duved-och-tegefjall',PX(15948354,'forest-and-hills-in-winter'),'Vinterutsikt i Åre','Pexels','','50% 62%'],
+['hemavan',PX(36915432,'skiers-enjoying-winter-in-hemavan-sweden'),'Skidåkare i Hemavan','Pexels','','50% 62%'],
+['idre-fjall',PX(18267053,'silhouette-of-people-skiing'),'Solnedgång i Idrefjäll','Pexels','','50% 66%'],
+['branas',PX(30185568,'scenic-winter-landscape-in-branas-sweden'),'Stugor i Branäs','Pexels','','50% 74%'],
+['bjorkliden',PX(31867125,'crescent-moon-over-snowy-abisko-mountains'),'Lapporten, sedd från Abisko','Francis Joseph Serina, Pexels','','50% 78%'],
+['abisko-nuolja',PX(31867125,'crescent-moon-over-snowy-abisko-mountains'),'Lapporten, sedd från Abisko','Francis Joseph Serina, Pexels','','50% 78%'],
+['rattviksbacken',PX(30165965,'winter-scene-in-rattvik-dalarna-county-sweden'),'Rättvik med backen i bakgrunden','Pexels','','50% 55%']])FOTO[id]={src:b[0],sida:b[1],txt,av,lic,pos};

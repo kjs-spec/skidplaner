@@ -12,6 +12,7 @@ Ingen byggprocess behövs. Öppna `index.html` eller publicera mappen.
 
 - Anläggningslistan är bearbetad från svenska Wikipedia, "Lista över alpina skidanläggningar i Sverige", CC BY-SA 4.0. Den bearbetade listan delas under samma licens.
 - Karta © OpenStreetMap, ODbL. Pistlager från OpenSnowMap. Liftarna i Ulricehamn kommer från OpenStreetMap via OpenSkiMap.
+- Foton laddas från Flickr (CC BY och CC BY-SA) och Pexels. Upphov och licens står i `data.js` och på sidan.
 - Väder från Open-Meteo, CC BY 4.0.
 - Priser och datum kommer från Freeride, SkiStar och SkiBikeHike, sammanställda 27 december 2026.
 
