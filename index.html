@@ -1,0 +1,83 @@
+<!doctype html><html lang="sv"><head><meta charset="utf-8">
+<title>Skidplaner.se</title>
+<meta name="claude:search" content="Skidplaner.se är en svensk webapp med 241 alpina skidanläggningar, från Åre och Sälen till små klubbackar, med SkiBikeHike Ulricehamn som egen fördjupning. Den visar fallhöjd, liftar, liftkortspriser vintern 2026/27, premiärdatum, boende, mat, offpist, lavinfakta, klickbar karta, jämförelse och en reseplanerare med budget och packlista.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Alla skidanläggningar i Sverige på karta, med fakta, priser, offpist och reseplanerare.">
+<link rel="icon" type="image/png" href="img/ikon-180.png"><link rel="apple-touch-icon" href="img/ikon-180.png"><meta name="apple-mobile-web-app-title" content="Skidplaner">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Overpass:wght@400;600;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f1f5f8,#0d1722);--pa:light-dark(#fff,#152331);--pb:light-dark(#e2eaf1,#1d2f41);--ink:light-dark(#0f3a56,#e9f1f7);--mu:light-dark(#4b6277,#a3b6c7);--li:light-dark(#ccd8e2,#2b4056);--red:light-dark(#c42a18,#ff7a66);--rb:light-dark(#0f3a56,#5bbcf4);--blu:light-dark(#17619b,#7dbbec);--land:light-dark(#fff,#22364a);--sea:light-dark(#d3e1ec,#0a121b);--grn:light-dark(#1f7a45,#67cf93);--warn:light-dark(#fff0d6,#3b2c12);--r:10px}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.02rem/1.55 Overpass,system-ui,sans-serif;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:Montserrat,Overpass,sans-serif;line-height:1.14;margin:0;font-weight:800;letter-spacing:-.015em;text-wrap:balance}h2{font-size:clamp(1.5rem,4.5vw,2.1rem)}h3{font-size:1.15rem;font-weight:700;letter-spacing:0}
+p{margin:.5em 0;max-width:66ch}a{color:var(--blu)}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blu);outline-offset:2px}
+.w{max-width:1160px;margin:auto;padding:0 18px}section{padding:34px 0}
+.top{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--li);padding-top:env(safe-area-inset-top)}
+.top .w{display:flex;align-items:center;gap:14px;height:58px}.logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:1.12rem;text-decoration:none;color:var(--ink);white-space:nowrap}.logo{font-family:Montserrat,sans-serif;font-weight:800;gap:9px}.logo img{width:44px;height:auto;background:#fff;border-radius:6px;padding:4px;box-sizing:content-box}.logo span{color:light-dark(#1b7fbe,#5bbcf4)}
+.nav{display:flex;gap:2px;margin-left:auto}.nav a{padding:9px 12px;text-decoration:none;color:var(--mu);font-weight:600;border-radius:8px}.nav a[aria-current]{color:var(--ink);background:var(--pb)}.nav svg{display:none}
+.sb{display:flex;align-items:center;gap:8px;border:1px solid var(--li);background:var(--pa);border-radius:8px;padding:7px 12px;color:var(--mu)}.sb svg{width:18px;height:18px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--li);background:var(--pa);color:var(--ink);font-weight:700;text-decoration:none;text-align:center}.b.p{background:var(--rb);border-color:var(--rb);color:light-dark(#fff,#08202f)}.b[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.mu{color:var(--mu)}.sm{font-size:.9rem}
+.hero{background:linear-gradient(#fff 45%,#cbe7f9);color:#0f3a56;overflow:hidden;padding:0}.hero .w{padding-top:36px;padding-bottom:6px}.hero h1{font-size:clamp(2rem,7.4vw,3.6rem);max-width:16ch}.hero p{font-size:1.1rem;max-width:44ch}
+.rng{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#0f3a56 transparent}.rng svg{display:block;width:max(100%,1180px);height:auto}.rng a{cursor:pointer}.rng .pk{fill:#fff}.rng .sk{fill:#5bbcf4}.rng .ba{fill:#0f3a56}.rng .ou{fill:none;stroke:#0f3a56;stroke-width:4;stroke-linejoin:miter}.rng a:hover .ba,.rng a:focus .ba{fill:#1b7fbe}.rng text{font:700 12px Overpass,sans-serif;fill:#0f3a56;paint-order:stroke;stroke:#eaf5fc;stroke-width:3.5px;stroke-linejoin:round}.rng .g{fill:#fff;stroke:none}
+.cap{background:light-dark(#fff,#152331);color:var(--mu);font-size:.88rem;padding:9px 0}
+.feat{display:grid;gap:22px;background:var(--pa);border-radius:14px;padding:22px;border:1px solid var(--li)}@media(min-width:820px){.feat{grid-template-columns:1.1fr 1fr;padding:28px}}
+.num{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:10px;margin:14px 0}.num b{display:block;font-size:1.45rem;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}.num span{font-size:.86rem;color:var(--mu)}
+.fl{display:grid;gap:10px;margin:16px 0}@media(min-width:760px){.fl{grid-template-columns:2fr 1fr 1fr 1fr}}label.f{display:block;font-size:.86rem;font-weight:600;color:var(--mu)}label.f>*{display:block;width:100%;margin-top:4px}
+input:not([type=checkbox]),select{min-height:44px;border:1px solid var(--li);background:var(--pa);color:var(--ink);border-radius:8px;padding:8px 11px;font-size:1rem;min-width:0;width:100%}
+.ch{display:flex;gap:8px;overflow-x:auto;padding:3px;margin:0 -3px;scrollbar-width:none}.ch button{flex:none;border:1px solid var(--li);background:var(--pa);border-radius:8px;padding:8px 13px;min-height:42px;font-weight:600}.ch button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.gr{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin-top:14px}
+.c{display:flex;flex-direction:column;background:var(--pa);border:1px solid var(--li);border-radius:var(--r);text-decoration:none;color:inherit;overflow:hidden}.c:hover{border-color:var(--blu)}.c svg{display:block;width:100%;height:64px;background:var(--sea)}.c .i{padding:13px 15px 15px;flex:1;display:flex;flex-direction:column}.c p{font-size:.95rem;margin:.45em 0}.c .k{display:flex;flex-wrap:wrap;gap:3px 14px;font-size:.9rem;margin-top:auto;padding-top:6px;font-variant-numeric:tabular-nums}.c .k b{font-weight:700}
+.un{color:light-dark(#8a5200,#f0b866);font-weight:600;font-size:.88rem}
+.map{position:relative;background:var(--sea);border-radius:var(--r);overflow:hidden;border:1px solid var(--li);z-index:0}.map svg.m{display:block;width:100%;height:100%;touch-action:none;cursor:grab}.map .la{fill:var(--land);stroke:var(--li);vector-effect:non-scaling-stroke}.map .lk{fill:var(--sea)}.pin{cursor:pointer}.pin circle{stroke:var(--land);stroke-width:1.5}.pin text{font:700 12px Overpass,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:3.5px;stroke-linejoin:round}
+.zo{position:absolute;right:10px;top:10px;display:grid;gap:6px}.zo button{width:44px;height:44px;border-radius:8px;border:1px solid var(--li);background:var(--pa);font-size:1.3rem;font-weight:700}
+#big{height:min(74vh,760px)}.pop{position:absolute;left:10px;right:10px;bottom:10px;max-width:400px;background:var(--pa);border-radius:var(--r);padding:14px 16px;border:1px solid var(--li);z-index:900}.pop .x{position:absolute;right:4px;top:4px}.x{border:0;background:none;font-size:1.5rem;width:44px;height:44px;line-height:1}
+.leaflet-container{font:inherit!important;background:var(--sea)!important}.lt{background:var(--pa)!important;color:var(--ink)!important;border:0!important;font-weight:700}
+.tw{overflow-x:auto;border:1px solid var(--li);border-radius:var(--r);background:var(--pa)}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:10px 13px;border-bottom:1px solid var(--li);vertical-align:top}tr:last-child>*{border-bottom:0}th{font-weight:700}
+.br{display:grid;grid-template-columns:minmax(104px,190px) 1fr 74px;gap:10px;align-items:center;padding:4px 0;font-size:.95rem}.br i{display:block;height:15px;border-radius:0 4px 4px 0;background:var(--blu)}.br b{text-align:right;font-variant-numeric:tabular-nums}.br a{color:inherit;text-decoration:none}.br a:hover{text-decoration:underline}
+.fk{display:grid;gap:30px}@media(min-width:860px){.fk{grid-template-columns:210px 1fr}.fk nav{position:sticky;top:76px;align-self:start;flex-direction:column}}.fk nav{display:flex;gap:6px;flex-wrap:wrap}.fk nav a{padding:8px 11px;border-radius:8px;text-decoration:none;font-weight:600;background:var(--pb);color:var(--ink)}
+.fa{margin-bottom:38px}.fa h3{margin-top:20px}.fa p{margin:.3em 0}.im{background:var(--warn);border-radius:var(--r);padding:14px 16px;margin-top:16px}.im h3{margin:0}
+.pg{display:grid;gap:20px;margin-top:16px}@media(min-width:900px){.pg{grid-template-columns:1fr 1fr}}.bx{background:var(--pa);border:1px solid var(--li);border-radius:var(--r);padding:18px;min-width:0}.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.su{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--li);font-variant-numeric:tabular-nums}.su.t{font-weight:900;font-size:1.3rem;border:0}
+.ck label{display:flex;gap:10px;padding:6px 0;align-items:flex-start}.ck input{width:21px;height:21px;margin:1px 0 0;flex:none;accent-color:var(--rb)}.ck input:checked+span{color:var(--mu);text-decoration:line-through}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(100%,860px);max-width:100%;border-radius:14px;max-height:92dvh;overflow:auto;overscroll-behavior:contain}dialog::backdrop{background:#07111bb8}@media(max-width:700px){#pd{width:100%;height:100dvh;max-height:none;border-radius:0;margin:0}}
+#pd header{position:sticky;top:0;background:var(--bg);z-index:5;display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 8px 10px 20px;border-bottom:1px solid var(--li)}#pd header h2{flex:1;font-size:1.45rem}#pd .in{padding:14px 20px 40px}#pd h3{margin:26px 0 4px}#pm{height:330px;margin-top:8px}
+dl{display:grid;gap:0;margin:8px 0}@media(min-width:560px){dl>div{display:grid;grid-template-columns:190px 1fr;gap:12px}}dl>div{padding:8px 0;border-bottom:1px solid var(--li)}dt{font-weight:700}dd{margin:0}
+.we{display:grid;grid-template-columns:repeat(7,minmax(76px,1fr));gap:6px;overflow-x:auto;margin-top:8px}.we div{background:var(--pa);border:1px solid var(--li);border-radius:8px;padding:8px;font-size:.88rem;text-align:center}.we b{display:block}
+#sd{margin-top:8vh}#sd input{border:0;border-bottom:1px solid var(--li);border-radius:0;padding:18px 20px;font-size:1.1rem;min-height:60px}#sr{padding:8px}#sr a{display:block;padding:10px 12px;text-decoration:none;color:inherit;border-radius:8px}#sr a:hover{background:var(--pb)}#sr small{display:block;color:var(--mu)}
+footer{border-top:1px solid var(--li);padding:26px 0;font-size:.92rem;color:var(--mu)}
+#to{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;z-index:60;font-weight:600}
+@media(max-width:760px){.nav{position:fixed;left:0;right:0;bottom:0;background:var(--pa);border-top:1px solid var(--li);padding:4px 4px calc(4px + env(safe-area-inset-bottom));z-index:40;justify-content:space-around;margin:0}.nav a{display:grid;justify-items:center;padding:5px 8px;font-size:.78rem;gap:1px;min-width:60px}.nav svg{display:block;width:22px;height:22px}.sb{margin-left:auto}section{padding:26px 0}}
+@media(min-width:761px){body{padding-bottom:0}}
+svg.ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style></head><body>
+<div class="top"><div class="w"><a class="logo" href="#hitta"><img src="img/symbol.png" alt="" width="240" height="121"><b>SKIDPLANER<span>.se</span></b></a>
+<nav class="nav" aria-label="Huvudmeny">
+<a href="#hitta"><svg class="ic" viewBox="0 0 24 24"><path d="M2 20l7-13 4 7 3-4 6 10z"/></svg>Hitta</a>
+<a href="#karta"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/></svg>Karta</a>
+<a href="#jamfor"><svg class="ic" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Jämför</a>
+<a href="#fakta"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h7a2 2 0 0 1 2 2v13a3 3 0 0 0-3-2H4zM20 5h-5a2 2 0 0 0-2 2"/><path d="M20 5v13h-4a3 3 0 0 0-3 2"/></svg>Fakta</a>
+<a href="#resa"><svg class="ic" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 1.500-2M4 12l1 1 1.500-2M4 18l1 1 1.500-2"/></svg>Min resa</a></nav>
+<button class="sb" id="so" aria-label="Sök"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Sök</span></button></div></div>
+<main>
+<div id="v-hitta">
+<div class="hero"><div class="w"><h1>Planera skidresan i Sverige</h1><p><span id="cn"></span> anläggningar från Österlen till Riksgränsen, med priser, premiärer och offpist för vintern 2026/27.</p></div><div class="rng" id="rng" tabindex="0" aria-label="Skidorter från söder till norr"></div></div>
+<div class="cap"><div class="w">Topparna är riktiga: ordnade från söder till norr, med höjd över havet. Det vita är fallhöjden. Tryck på en topp.</div></div>
+<section><div class="w"><div class="feat" id="sbh"></div></div></section>
+<section id="lista" style="padding-top:0"><div class="w"><h2>Hitta rätt backe</h2>
+<div class="fl"><label class="f">Namn eller kommun<input id="q" type="search" placeholder="Till exempel Vemdalen"></label><label class="f">Jag åker från<select id="ci"></select></label><label class="f">Landskap<select id="ls"></select></label><label class="f">Sortera<select id="so2"><option value="q">Mest att läsa först</option><option value="km">Närmast</option><option value="fh">Störst fallhöjd</option><option value="ba">Flest backar</option><option value="d">Lägst dagspris</option><option value="n">Namn</option></select></label></div>
+<div class="ch" id="tg" aria-label="Filter"></div>
+<p class="mu sm" id="rc" role="status"></p><div class="gr" id="gr"></div><p><button class="b" id="mo">Visa fler</button></p></div></section>
+</div>
+<div id="v-karta" hidden><section><div class="w"><h2>Karta</h2><p class="mu" id="mi"></p><div class="ch" id="ml" style="margin-bottom:10px"></div><div class="map" id="big"></div></div></section></div>
+<div id="v-jamfor" hidden><section><div class="w"><h2>Jämför skidorter</h2><p class="mu">Välj upp till fyra.</p><div class="row" id="jv"></div><div id="jt" style="margin-top:14px"></div>
+<h2 style="margin-top:42px">Vad kostar en dag?</h2><p class="mu">Vuxen, en dag, vecka 8 vintern 2026/27. SkiBikeHike visar pris på plats.</p><div id="pb"></div><p class="sm" id="ps"></p>
+<h2 style="margin-top:42px">Störst fallhöjd</h2><div id="fb"></div></div></section></div>
+<div id="v-fakta" hidden><section><div class="w"><h2>Bra att veta</h2><div class="fk" style="margin-top:18px"><nav id="fn"></nav><div id="fc"></div></div></div></section></div>
+<div id="v-resa" hidden><section><div class="w"><h2>Min resa</h2><div class="pg"><div class="bx" id="rb"></div><div class="bx" id="rs" role="status"></div><div class="bx" id="rl"></div><div class="bx ck" id="rc2"></div></div></div></section></div>
+</main>
+<footer><div class="w" id="ft"></div></footer>
+<dialog id="pd" aria-labelledby="pt"></dialog><dialog id="sd" aria-label="Sök"><input id="sq" type="search" placeholder="Sök skidort, kommun eller fakta" autocomplete="off"><div id="sr"></div></dialog><div id="to" role="status" hidden></div>
+<script src="data.js"></script><script src="app.js"></script></body></html>
