@@ -1,19 +1,54 @@
 #!/usr/bin/env python3
-"""Skapar satt-ihop-min-skidresa/index.html och sitemap.xml ur index.html. Kör efter varje ändring i index.html.
+"""Skapar undersidorna för sökmotorer och sitemap.xml ur index.html och ortsdatabasen. Kör efter varje ändring: python3 bygg.py (kräver node).
 Byt BAS när domänen skidplaner.se är kopplad (och canonical i index.html)."""
-import re,os,json
+import re,os,json,subprocess
 BAS='https://kjs-spec.github.io/skidplaner/'
-t=open('index.html',encoding='utf8').read()
-def r(a,b):
-    global t
-    assert t.count(a)==1,a;t=t.replace(a,b)
-T='Hitta din perfekta skidresa – jämför skidorter i Sverige och Norge | Skidplaner.se'
-D='Svara på några frågor om restid, budget, fallhöjd och nivå, så får du skidorterna i Sverige och Norge som passar dig bäst, med matchning i procent.'
-t=re.sub(r'<title>.*?</title>','<base href="../"><title>'+T+'</title>',t,count=1)
-t=re.sub(r'<meta name="description" content="[^"]*">','<meta name="description" content="'+D+'"><meta property="og:title" content="'+T+'"><meta property="og:description" content="'+D+'"><meta property="og:type" content="website"><meta property="og:image" content="'+BAS+'img/sverige-2.jpg">',t,count=1)
-r('<link rel="canonical" href="'+BAS+'">','<link rel="canonical" href="'+BAS+'satt-ihop-min-skidresa/">')
-fr=re.findall(r'<h3>([^<]*\?)</h3><p>(.*?)</p>',t[t.index('id="v-planera"'):t.index('id="v-resultat"')])
-r('</head>','<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in fr]},ensure_ascii=False)+'</script></head>')
-r('<body>','<body data-vy="planera" class="pl0">');r('<div id="v-start">','<div id="v-start" hidden>');r('<div id="v-planera" hidden>','<div id="v-planera">')
-os.makedirs('satt-ihop-min-skidresa',exist_ok=True);open('satt-ihop-min-skidresa/index.html','w',encoding='utf8').write(t)
-open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BAS}{u}</loc></url>' for u in('','satt-ihop-min-skidresa/'))+'</urlset>\n')
+MALL=open('index.html',encoding='utf8').read()
+R=[r for r in json.loads(subprocess.check_output(['node','orter.mjs'])) if not r['u']]
+sidor=['']
+def sida(mapp,T,D,vy,attr='',byt=(),ld=None):
+    t=MALL
+    def r(a,b):
+        nonlocal t
+        assert t.count(a)==1,(mapp,a);t=t.replace(a,b)
+    t=re.sub(r'<title>.*?</title>',lambda m:'<base href="../"><title>'+T+'</title>',t,count=1)
+    t=re.sub(r'<meta name="description" content="[^"]*">',lambda m:'<meta name="description" content="'+D+'"><meta property="og:title" content="'+T+'"><meta property="og:description" content="'+D+'"><meta property="og:type" content="website"><meta property="og:url" content="'+BAS+mapp+'/"><meta property="og:image" content="'+BAS+'img/sverige-2.jpg">',t,count=1)
+    r('<link rel="canonical" href="'+BAS+'">','<link rel="canonical" href="'+BAS+mapp+'/">')
+    r('<body>','<body data-vy="'+vy+'" class="pl0"'+attr+'>');r('<div id="v-start">','<div id="v-start" hidden>');r('<div id="v-'+vy+'" hidden>','<div id="v-'+vy+'">')
+    for a,b in byt:r(a,b)
+    if ld:r('</head>','<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org',**ld},ensure_ascii=False)+'</script></head>')
+    os.makedirs(mapp,exist_ok=True);open(mapp+'/index.html','w',encoding='utf8').write(t);sidor.append(mapp+'/')
+fr=re.findall(r'<h3>([^<]*\?)</h3><p>(.*?)</p>',MALL[MALL.index('id="v-planera"'):MALL.index('id="v-resultat"')])
+sida('satt-ihop-min-skidresa','Hitta din perfekta skidresa – jämför skidorter i Sverige och Norge | Skidplaner.se','Svara på några frågor om restid, budget, fallhöjd och nivå, så får du skidorterna i Sverige och Norge som passar dig bäst, med matchning i procent.','planera',ld={'@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in fr]})
+# sidor med dagsläget: listan fylls med aktuella uppgifter i webbläsaren, texten förklarar hur den ska läsas
+rub=re.search(r'<div id="lgh">.*?</div>',MALL).group(0)
+def lage(mapp,T,D,h,ing,sort,land,txt):
+    sida(mapp,T,D,'lage',f' data-lsort="{sort}" data-lland="{land}"',[(rub,f'<div id="lgh"><h1>{h}</h1><p class="mu">{ing}</p></div>'),('<div id="lgt"></div>','<div id="lgt" class="pi0">'+''.join(f'<h2>{a}</h2><p>{b}</p>' for a,b in txt)+'</div>')])
+lage('skidforhallanden','Skidförhållanden just nu i Sverige och Norge – väder, snö och pister | Skidplaner.se','Aktuellt skidväder, snödjup och prognos för svenska och norska skidorter, med öppna pister och liftar där orten rapporterar. Uppdateras varje timme.','Skidförhållanden just nu','Väder, snö och öppna pister på skidorter i Sverige och Norge. Hämtas automatiskt varje timme.','prog','alla',[
+ ('Så läser du listan','Temperatur och prognos gäller toppen av backen och kommer från MET Norway. Snödjup i pisten är ortens egen rapport. Snödjup på marken är uppmätt av SMHI vid en station i närheten, och är oftast lägre än i pister med konstsnö.'),
+ ('Uppmätt snö och prognos är olika saker','Snö i prognosen har inte fallit än. Den räknas om från millimeter nederbörd till centimeter, och mängden kan bli både större och mindre beroende på hur kall snön är.'),
+ ('Varför saknas uppgifter för vissa orter?','Vi visar bara uppgifter som vi får använda och som är aktuella. Saknas något står det, i stället för en gissning.')])
+lage('oppna-skidbackar','Öppna skidbackar just nu – flest öppna pister och liftar | Skidplaner.se','Se vilka skidorter som har flest öppna pister och liftar just nu, med andel öppet, snödjup och väder. Uppdateras varje timme.','Öppna skidbackar just nu','Skidorterna med flest öppna pister och liftar, sorterade efter vad de själva rapporterar.','pist','no',[
+ ('Vad betyder statusen?','Hela skidområdet öppet betyder att alla pister är öppna. Bra tillgång är minst 60 procent, begränsad skidåkning minst 25 procent och få pister öppna mindre än så. Statusen räknas ut från ortens egen rapport.'),
+ ('Svenska skidorter','Svenska orter samlar sin rapport hos Snörapporten, och den får inte visas här utan tillstånd. Välj Sverige ovanför listan för väder, prognos och uppmätt snö. På varje ort finns en länk till dagsläget.'),
+ ('Kontrollera innan du åker','Vind, kyla och preparering kan stänga pister och liftar med kort varsel.')])
+lage('mest-sno','Mest snö just nu och i prognosen – skidorter i Sverige och Norge | Skidplaner.se','Här väntas mest snö de närmaste tre dagarna bland svenska och norska skidorter. Sortera också efter snödjup i pisten och uppmätt natursnö.','Här väntas mest snö','Skidorterna med mest snö i prognosen de närmaste tre dagarna.','prog','alla',[
+ ('Byt sortering för snön som redan ligger','Välj djupast snö i pisten för orternas egna rapporter, eller mest natursnö för SMHI:s mätstationer i Sverige.'),
+ ('Snödjup i Åre och Sälen','På orternas sidor ser du väder, prognos och snödjup vid närmaste mätstation: <a href="#are">Åre</a>, <a href="#lindvallen">Lindvallen</a>, <a href="#tandadalen">Tandådalen</a>, <a href="#hundfjallet">Hundfjället</a>, <a href="#klappen">Kläppen</a> och <a href="#stoten">Stöten</a>.'),
+ ('Så räknas snön','Nederbörden i prognosen räknas som snö när vädret är snöfall eller temperaturen är högst en halv plusgrad. En millimeter blir ungefär en centimeter snö.')])
+# listor ur databasen, färdiga i sidan
+nf=lambda v:f'{v:,}'.replace(',','\u00a0')
+def lista(mapp,T,D,h,ing,rader,rad,txt):
+    li=''.join(f'<li><a href="#{r["id"]}">{r["n"]}</a><span>{rad(r)}</span><span class="mu sm">{r["k"] if r["k"]==r["l"] else r["k"]+", "+r["l"]}, {"Norge" if r["land"]=="no" else "Sverige"}</span></li>' for r in rader)
+    sida(mapp,T,D,'topp','',[('<div id="v-topp">',f'<div id="v-topp"><section><div class="w pw"><h1>{h}</h1><p>{ing}</p><ol class="tl0">{li}</ol>'+''.join(f'<h2>{a}</h2><p>{b}</p>' for a,b in txt)+'<p><a class="b p" href="#planera">Sätt ihop min skidresa</a></p></div></section>')],
+      {'@type':'ItemList','name':h,'itemListElement':[{'@type':'ListItem','position':i+1,'name':r['n'],'url':BAS+'#'+r['id']} for i,r in enumerate(rader)]})
+P=sorted([r for r in R if r.get('d')],key=lambda r:(r['d'],-(r['fh'] or 0)))
+bk=lambda r:f'{r["ba"]} backar' if r['ba']!=1 else '1 backe'
+lista('billigaste-skidorterna','Billigaste skidorterna vintern 2026/27 – pris på liftkort | Skidplaner.se','Skidorterna i Sverige och Norge med lägst pris på liftkort vintern 2026/27, med fallhöjd och antal backar så att du ser vad du får för pengarna.','Billigaste skidorterna 2026/27',f'Lägst pris på dagskort för en vuxen, bland de {len(P)} orter där vi har prisuppgift.',P[:20],lambda r:f'<b>Liftkort från {r["d"]} kr</b>, {nf(r["fh"]) if r["fh"] else "okänd"} m fallhöjd, {bk(r)}',[('Så är priserna jämförda','Svenska priser gäller en vuxen i vecka 8. Norska är omräknade från norska kronor med en kurs på ungefär 1,07. Köper du flera dagar eller i förväg blir det ofta billigare per dag. Kontrollera alltid priset hos orten.'),('Räkna på hela resan','Liftkortet är bara en del. Boende och bilresa kostar ofta mer. I <a href="#resa">Min resa</a> räknar du ihop allt.')])
+H=sorted([r for r in R if r['fh']],key=lambda r:-r['fh'])
+lista('storst-fallhojd','Störst fallhöjd – skidorter i Sverige och Norge | Skidplaner.se','De 20 skidorterna i Sverige och Norge med störst fallhöjd från topp till dal, med topphöjd och antal backar.','Skidorterna med störst fallhöjd','De 20 orterna med mest höjdskillnad mellan toppen och dalen.',H[:20],lambda r:f'<b>{nf(r["fh"])} m fallhöjd</b>, {"topp på "+nf(r["to"])+" m, " if r["to"] else ""}{bk(r)}',[('Vad fallhöjden säger','Den visar hur långt ned du kan åka från högsta till lägsta punkt. Ibland krävs flera liftar för att utnyttja hela höjden, och alla pister går inte från toppen.')])
+B=sorted([r for r in R if 'barn' in r['t']],key=lambda r:(r['land']!='se',-(r['ba'] or 0)))
+sista=B[:30]
+lista('skidorter-for-barn','Skidorter för barnfamiljer i Sverige och Norge | Skidplaner.se','Skidorter i Sverige och Norge som brukar passa barnfamiljer, med antal backar, fallhöjd och pris på liftkort.','Skidorter för barnfamiljer','Orter som är utpekade som familjevänliga i vår databas. Svenska först, sedan norska, med flest backar överst.',sista,lambda r:f'<b>{bk(r)}</b>, {nf(r["fh"]) if r["fh"] else "okänd"} m fallhöjd'+(f', liftkort från {r["d"]} kr' if r.get('d') else ''),[('Tänk på det här med barn','Kontrollera barnområde, skidskola och om små barn åker gratis hos orten. Bo gärna nära backen, det gör pauserna enklare.')])
+open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BAS}{u}</loc></url>' for u in sidor)+'</urlset>\n')
+print(len(sidor),'sidor',len(P),'med pris',len(B),'för barn')
