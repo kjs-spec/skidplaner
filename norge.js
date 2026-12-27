@@ -71,7 +71,7 @@ const NSTAD={'Oslo':[59.91,10.75],'Bergen':[60.39,5.32],'Trondheim':[63.43,10.4]
 /* Norges kontur, förenklad, world.geo.json */
 const NLAND=[[28.166,71.185],[31.293,70.454],[30.005,70.186],[31.101,69.558],[29.4,69.157],[28.592,69.065],[29.016,69.766],[27.732,70.164],[26.18,69.825],[25.689,69.092],[24.736,68.65],[23.662,68.891],[22.356,68.842],[21.245,69.37],[20.646,69.106],[20.025,69.065],[19.879,68.407],[17.994,68.567],[17.729,68.011],[16.769,68.014],[16.109,67.302],[15.108,66.194],[13.556,64.787],[13.92,64.445],[13.572,64.049],[12.58,64.066],[11.931,63.128],[11.992,61.8],[12.631,61.294],[12.3,60.118],[11.468,59.432],[11.027,58.856],[10.357,59.47],[8.382,58.313],[7.049,58.079],[5.666,58.588],[5.308,59.663],[4.992,61.971],[5.913,62.614],[8.553,63.454],[10.528,64.486],[12.358,65.88],[14.761,67.811],[16.436,68.563],[19.184,69.817],[21.378,70.255],[23.024,70.202],[24.547,71.03],[26.37,70.986]];
 for(const [id,b,txt,av,lic,pos] of [
-['trysil',['https://live.staticflickr.com/65535/52199724686_36f7eef8f0_b.jpg','https://www.flickr.com/photos/skistar/52199724686/'],'Morgon i Trysil','SkiStar, Flickr','CC BY-NC-ND 2.0','1024/683'],
+['trysil',['https://live.staticflickr.com/65535/52199724686_36f7eef8f0_b.jpg','https://www.flickr.com/photos/skistar/52199724686/'],'Morgon i Trysil','Ola Matsson/SkiStar, Flickr','CC BY-NC-ND 2.0','1024/683'],
 ['hemsedal',['img/hemsedal-1.jpg',''],'Vinterfjäll i Hemsedal','Skidplaner.se','','50% 75%'],
 ['norefjell',PX(31190011,'scenic-winter-ski-slopes-in-norefjell-norway'),'Pisterna på Norefjell','Barnabas Davoti, Pexels','','50% 45%'],
 ['geilo',PX(28338187,'snowy-mountain-cabins-in-a-serene-winter-landscape'),'Stugor på fjället vid Geilo','Simon R. Minshall, Pexels','','50% 45%'],
