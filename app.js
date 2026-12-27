@@ -10,15 +10,16 @@ const LIVE=/\.github\.io$|^localhost$|^127\./.test(location.hostname);
 let S={city:'Göteborg',fav:[],cmp:['are','lindvallen','idre-fjall'],trip:{o:'salen',days:6,vux:2,ung:2,bo:1800,hy:250,mat:900,mil:25},ck:{}};
 S={...S,...LAGT};const SE={cmp:S.cmp,o:S.trip.o};if(NO){S.cmp=S.no?.cmp||['trysil','hemsedal','hafjell'];S.trip={...S.trip,o:S.no?.o||'trysil'}}S.land=LD;
 const keep=()=>{try{localStorage.skidplaner=JSON.stringify(NO?{...S,cmp:SE.cmp,trip:{...S.trip,o:SE.o},no:{cmp:S.cmp,o:S.trip.o}}:S)}catch(e){}};
+if(S.egen)CITY[S.egen[0]]=S.egen[1];const alt=Object.fromEntries([...ALLA.se,...ALLA.no].map(r=>[r.id,r]));
 const MP='Min plats';if(S.pos)CITY[MP]=S.pos;if(!CITY[S.city])S.city='Göteborg';
 const fran=()=>S.city==MP?'din plats':S.city,orig=()=>S.city==MP?'':'&origin='+encodeURIComponent(S.city);
-const cit=()=>`<option ${S.city==MP?'selected':''}>${MP}</option>`+Object.keys(CITY).filter(c=>c!=MP).map(c=>`<option ${c==S.city?'selected':''}>${c}</option>`).join('');if(!by[S.trip.o])S.trip.o=NO?'trysil':'lindvallen';S.cmp=S.cmp.filter(i=>by[i]);
+const cit=()=>`<option ${S.city==MP?'selected':''}>${MP}</option>`+Object.keys(CITY).filter(c=>c!=MP).map(c=>`<option ${c==S.city?'selected':''}>${c}</option>`).join('');if(!by[S.trip.o])S.trip.o=NO?'trysil':'lindvallen';S.cmp=S.cmp.filter(i=>alt[i]);
 const nf=v=>Math.round(v).toLocaleString('sv-SE'),kr=v=>nf(v)+' kr',nn=(v,e='')=>v==null?'Uppgift saknas':nf(v)+e;
 /* till Norge går vägen oftast via Oslo, så då räknas sträckan dit plus vägen därifrån */
 const km=(r,c)=>{if(!c){c=CITY[S.city];if(r.os&&r.id!='trysil'&&c[0]<61.5&&c[1]>10.9){const v=rak({lat:59.91,lon:10.75},c)*.92+r.os;return r.id=='oppdal'?Math.min(v,rak(r,c)*1.1):v}}return rak(r,c)*(r.os&&!(c[1]>10.9&&r.id=='trysil')?1.12:1)};
 const rak=(r,c)=>{const p=Math.PI/180,a=.5-Math.cos((r.lat-c[0])*p)/2+Math.cos(c[0]*p)*Math.cos(r.lat*p)*(1-Math.cos((r.lon-c[1])*p))/2;return 12742*Math.asin(Math.sqrt(a))*1.28};
 const av=k=>k<20?Math.max(1,Math.round(k))+' km':nf(k/10)+' mil';
-const tid=k=>{const h=k/(NO?70:78);return h<1?Math.max(10,Math.round(h*6)*10)+' min':(Math.round(h*2)/2).toLocaleString('sv-SE')+' tim'};
+const tid=(k,n=NO)=>{const h=k/(n?70:78);return h<1?Math.max(10,Math.round(h*6)*10)+' min':(Math.round(h*2)/2).toLocaleString('sv-SE')+' tim'};
 const src=a=>a.map(k=>`<a href="${SRC[k][1]}" target="_blank" rel="noopener">${SRC[k][0]}</a>`).join(', ');
 const ext=(u,t,c='b')=>`<a class="${c}" href="${u}" target="_blank" rel="noopener">${t}</a>`;
 const gm=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
@@ -126,8 +127,8 @@ function big(){if(!bmP)bmP=mk($('#big'),pop).then(m=>{BM=m;m.set(lp());m.me(S.ci
 $('#ml').onclick=e=>{const b=e.target.closest('button');if(!b)return;lay=b.dataset.l;$$('#ml button').forEach(x=>x.setAttribute('aria-pressed',x==b));BM&&BM.set(lp());if(!lp().length)toast('Du har inte sparat någon ort än')};
 /* ---- jämför ---- */
 const opt=(sel,f=()=>1)=>[...R].filter(f).sort((a,b)=>a.n.localeCompare(b.n,'sv')).map(r=>`<option value="${r.id}" ${r.id==sel?'selected':''}>${r.n}</option>`).join('');
-function jam(){$('#jv').innerHTML=S.cmp.map(i=>`<button class="b" data-rm="${i}" aria-label="Ta bort ${by[i].n}">${by[i].n} ×</button>`).join('')+(S.cmp.length<4?`<select id="ja" style="width:auto;max-width:100%" aria-label="Lägg till ort"><option value="">Lägg till ort</option>${opt()}</select>`:'');
- const c=S.cmp.map(i=>by[i]),rw=[['Fallhöjd',r=>nn(r.fh,' m')],['Toppen över havet',r=>nn(r.to,' m')],['Backar',r=>nn(r.ba)],['Liftar',r=>nn(r.li)],['Konstsnö',r=>r.sn=='J'?'Ja':r.sn=='N'?'Nej':'Okänt'],['Liftkort från (en dag, vuxen)',r=>r.d?kr(r.d):'Okänt'],[NO?'Veckokort vuxen':'Sex dagar vuxen',r=>r.v?kr(r.v):'Okänt'],['Säsong',r=>r.p||'Okänt'],['Från '+fran(),r=>`${av(km(r))}, cirka ${tid(km(r))}`],['Hemsida',r=>hem(r,'')],['Passar',r=>r.t.map(t=>T[t]).join(', ')||'Lokal backe']];
+function jam(){$('#jv').innerHTML=S.cmp.map(i=>`<button class="b" data-rm="${i}" aria-label="Ta bort ${alt[i].n}">${alt[i].n} ×</button>`).join('')+(S.cmp.length<4?`<select id="ja" style="width:auto;max-width:100%" aria-label="Lägg till ort"><option value="">Lägg till ort</option>${opt()}</select>`:'');
+ const c=S.cmp.map(i=>alt[i]),rw=[['Fallhöjd',r=>nn(r.fh,' m')],['Toppen över havet',r=>nn(r.to,' m')],['Backar',r=>nn(r.ba)],['Liftar',r=>nn(r.li)],['Konstsnö',r=>r.sn=='J'?'Ja':r.sn=='N'?'Nej':'Okänt'],['Liftkort från (en dag, vuxen)',r=>r.d?kr(r.d):'Okänt'],[S.cmp.some(i=>alt[i].os)?'Flerdagarskort vuxen':'Sex dagar vuxen',r=>r.v?kr(r.v):'Okänt'],['Säsong',r=>r.p||'Okänt'],['Från '+fran(),r=>`${av(km(r))}, cirka ${tid(km(r),!!r.os)}`],['Hemsida',r=>hem(r,'')],['Passar',r=>r.t.map(t=>T[t]).join(', ')||'Lokal backe']];
  $('#jt').innerHTML=c.length?`<div class="tw"><table style="--n:${c.length}"><thead><tr><td></td>${c.map(r=>`<th scope="col"><a href="#${r.id}">${bild(r)}${r.n}</a></th>`).join('')}</tr></thead><tbody>${rw.map(([t,f])=>`<tr><th scope="row">${t}</th>${c.map(r=>`<td>${f(r)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<p>Lägg till en ort för att börja jämföra.</p>'}
 $('#jv').onclick=e=>{const b=e.target.closest('[data-rm]');if(b){S.cmp=S.cmp.filter(i=>i!=b.dataset.rm);keep();jam()}};$('#jv').onchange=e=>{const v=e.target.value;if(v&&!S.cmp.includes(v)){S.cmp.push(v);keep()}jam()};
 const bars=(a,f,u)=>{const m=Math.max(...a.map(f));return a.map(r=>`<div class="br"><a href="#${r.id}">${r.n}</a><i style="width:${f(r)/m*100}%;"></i><b>${nf(f(r))} ${u}</b></div>`).join('')};
@@ -151,7 +152,7 @@ $('#rc2').onchange=e=>{S.ck[e.target.dataset.c]=e.target.checked;keep()};
 const WC=c=>c==0?'Klart':c<3?'Halvklart':c==3?'Mulet':c<50?'Dimma':c<68?'Regn':c<70?'Snöblandat':c<78?'Snö':c<83?'Regnskurar':c<87?'Snöbyar':'Åska';
 async function wx(r){const e=$('#wx');if(!e)return;try{const j=await(await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${r.lat}&longitude=${r.lon}${r.to?'&elevation='+r.to:''}&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,wind_speed_10m_max&wind_speed_unit=ms&timezone=Europe%2FStockholm&forecast_days=7`)).json();if(!j.daily||!e.isConnected)throw 0;const d=j.daily;
  e.innerHTML=`<div class="we">${d.time.map((t,i)=>`<div><b>${new Date(t+'T12:00').toLocaleDateString('sv-SE',{weekday:'short',day:'numeric'})}</b>${WC(d.weather_code[i])}<br>${Math.round(d.temperature_2m_min[i])} till ${Math.round(d.temperature_2m_max[i])}°<br>${d.snowfall_sum[i]?Math.round(d.snowfall_sum[i])+' cm snö':'Ingen snö'}<br>${Math.round(d.wind_speed_10m_max[i])} m/s</div>`).join('')}</div><p class="mu sm">Prognos för toppen. <a href="https://open-meteo.com/" target="_blank" rel="noopener">Väderdata från Open-Meteo</a>, CC BY 4.0.</p>`}catch(_){if(e.isConnected)e.innerHTML=`<p>Prognosen gick inte att hämta just nu. ${ext('https://www.google.com/search?q='+encodeURIComponent('väder '+r.n),'Sök vädret','')}</p>`}}
-let back='start';
+let back='start';try{back=sessionStorage.bak||back;sessionStorage.removeItem('bak')}catch(e){}
 /* beskrivning räknad ur listans egna uppgifter */
 function om(r){const T=n=>['noll','en','två','tre','fyra','fem','sex','sju','åtta','nio','tio','elva','tolv'][n]||n,o=[],
  fj=r.fh>=250,L=R.filter(x=>x.l==r.l&&x.fh),p=L.filter(x=>x.fh>r.fh).length+1,sp=n=>n==1?'en backe':T(n)+' backar',
@@ -171,7 +172,7 @@ function visa(r){const sb=r.id=='skibikehike-ulricehamn',nm=r.n.split(',')[0]+' 
  <div class="row"><button class="b p" data-a="fav" aria-pressed="${S.fav.includes(r.id)}">${S.fav.includes(r.id)?'Sparad':'Spara'}</button><button class="b" data-a="cmp">Jämför</button><button class="b" data-a="trip">Räkna</button>${hem(r)}</div></div></aside>
  <div class="ma">${r.x&&ME[r.n]?`<p>${ME[r.n]}</p>`:''}<p>${om(r)}</p>${(FLER[r.id]||[]).map(f=>`<figure class="egb"><img src="${f[0]}" alt="${f[1]}" loading="lazy"${f[3]?' style="aspect-ratio:auto"':''}><figcaption>${f[1]}. ${f[3]||'Foto av '+f[2]}</figcaption></figure>`).join('')}${r.f?`<h3>Priser och öppettider</h3><dl>${r.f.map(f=>`<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl>`:''}${r.w?`<p class="mu sm">${r.w}</p>`:''}
  <h3>Pistkarta</h3>${sb&&!LIVE?liftkarta():LIVE?`<div class="map" id="pm"></div>${sb?'<div style="margin-top:12px">'+liftkarta()+'</div>':''}`:''}<div class="row" style="margin-top:8px">${sb?ext('https://skibikehike.se/skidor/pistkarta/','Officiell pistkarta','ln'):ext('https://www.google.com/search?q='+encodeURIComponent(nm+' pistkarta'),'Officiell pistkarta','ln')}${ext(osk(r),'Pister på OpenSkiMap','ln')}</div>
- ${LIVE?'<h3>Väder i backen</h3><div id="wx"><p class="mu">Hämtar prognosen …</p></div>':''}
+ ${boka(r,'h3')}${LIVE?'<h3>Väder i backen</h3><div id="wx"><p class="mu">Hämtar prognosen …</p></div>':''}
  <h3>Boende</h3>${r.b?`<p>${r.b}</p>`:''}<div class="row">${ext(gm('hotell och stugor nära '+nm),'Boenden på karta','ln')}</div>
  <h3>Mat och afterski</h3>${r.m?`<p>${r.m}</p>`:''}<div class="row">${ext(gm('restaurang nära '+nm),'Restauranger på karta','ln')}</div>
  ${r.o?`<h3>Offpist</h3><p>${r.o}</p><div class="im"><b>Läs lavinprognosen först.</b> Åk aldrig ensam, och ha transceiver, spade och sond. ${NO?'<a href="https://www.varsom.no/snoskred/varsling/" target="_blank" rel="noopener">Varsom.no</a>':'<a href="https://www.lavinprognoser.se/" target="_blank" rel="noopener">Lavinprognoser.se</a>'}</div>`:''}${GG[r.n]?.l?`<h3>Längdåkning</h3><p>${GG[r.n].l}</p>`:''}
@@ -179,7 +180,7 @@ function visa(r){const sb=r.id=='skibikehike-ulricehamn',nm=r.n.split(',')[0]+' 
  <h3>I närheten</h3><div class="na">${nr.map(([k,x])=>`<a href="#${x.id}">${bild(x)}${x.n}<small>${av(k)} bort</small></a>`).join('')}</div>
  <p class="mu sm" style="margin-top:22px">Källor: ${src(NO?['ks','ki',r.id=='gausta'||r.id=='geilo'?'kh':'kp','kb',...(/^(voss|uvdal|sogn|sirdal|tyin|bjorli)/.test(r.id)?['kd']:[]),...(/^(hafjell|kvitfjell|oppdal)$/.test(r.id)?['ko']:[]),...(/^(trysil|hemsedal)$/.test(r.id)?['kj']:[]),...(r.id=='geilo'?['kg']:[]),...(r.id=='hemsedal'?['kn']:[])]:['wiki','sn',...(r.d&&!sb?['fr']:[]),...(r.p&&!sb?['st']:[]),...(sb?['sb','sp']:[])])}.${r.b&&!sb?' Tips om boende, mat och offpist är allmänna och inte kontrollerade för i vinter.':''} Beskrivningen är skriven för den här sidan och bygger på allmänt kända fakta. Kartläget är ungefärligt.</p></div></div></div>`;
  $('.x',D).onclick=()=>D.close();if(!D.open)D.showModal();D.scrollTop=0;
- D.onclick=e=>{const b=e.target.closest('[data-a]');if(e.target==D)return D.close();if(!b)return;const a=b.dataset.a;if(a=='fav'){const h=S.fav.includes(r.id);S.fav=h?S.fav.filter(i=>i!=r.id):[...S.fav,r.id];b.textContent=h?'Spara':'Sparad';b.setAttribute('aria-pressed',!h);favs()}
+ D.onclick=e=>{const k=e.target.closest('[data-bok]');if(k&&window.goatcounter?.count)window.goatcounter.count({path:'bokning/'+k.dataset.bok,title:'Klick på bokning',event:true});const b=e.target.closest('[data-a]');if(e.target==D)return D.close();if(!b)return;const a=b.dataset.a;if(a=='fav'){const h=S.fav.includes(r.id);S.fav=h?S.fav.filter(i=>i!=r.id):[...S.fav,r.id];b.textContent=h?'Spara':'Sparad';b.setAttribute('aria-pressed',!h);favs()}
   if(a=='cmp'){if(!S.cmp.includes(r.id)){if(S.cmp.length>3)S.cmp.shift();S.cmp.push(r.id)}jam();back='jamfor';D.close()}if(a=='trip'){S.trip.o=r.id;resa();back='resa';D.close()}keep()};
  if(LIVE){mk($('#pm'),x=>location.hash=x.id).then(m=>{if($('#pm')){m.set(R,r.id);m.at(r,10)}});wx(r)}}
 $('#pd').onclose=()=>{if(by[location.hash.slice(1)])location.hash=back};
@@ -190,12 +191,13 @@ function sok(){const q=$('#sq').value.trim().toLowerCase(),a=(q?[...R,...ALLA[AN
 $('#sq').oninput=sok;$('#sq').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();$('#sr a')?.click()}};
 $('#ft').innerHTML=`<p>Sammanställt 27 december 2026. Priser, öppettider och premiärer ändras, så kontrollera alltid hos anläggningen.${NO?'':' Orter märkta som osäkra saknar säker uppgift om drift.'}</p>${NO?`<p>De 20 största är valda efter pistlängd enligt ${src(['ks'])}. Priser i svenska kronor är omräknade med en kurs på ungefär 1,07. Kartans kontur är förenklad från world.geo.json.${LIVE?' Kartor © OpenStreetMap, pister från OpenSnowMap.':''} Övriga källor: ${src(['ki','kd','kp','kh','kb','kw','kv','kt'])}.</p>`:`<p>Anläggningslistan bygger på ${src(['wiki'])}, CC BY-SA 4.0, bearbetad. Kartans kontur är förenklad från world-geojson.${LIVE?' Kartor © OpenStreetMap, pister från OpenSnowMap.':''} Liftarna i Ulricehamn © OpenStreetMap, ODbL. Övriga källor: ${src(['fr','st','sn','la','sj','sw'])}.</p>`}${LIVE?'<p>Foton: '+[...new Map([...R.map(r=>FOTO[r.id]).filter(Boolean),...(NO?[]:[FOTO.bjorkliden])].map(f=>[f.src,f])).values()].map(f=>`${f.sida?`<a href="${f.sida}" target="_blank" rel="noopener">${f.txt}</a>`:f.txt} (${f.sida?'':'foto av '}${f.av}${f.lic?', '+f.lic+(f.nd?'':', beskuren'):''})`).join(', ')+'.</p>':''}<p>Oberoende guide utan koppling till anläggningarna. Din plats sparas bara i din egen webbläsare. Besök räknas utan kakor med GoatCounter.</p>`;
 /* ---- navigering ---- */
-const V=['start','hitta','karta','jamfor','fakta','resa'];
+const V=['start','planera','resultat','hitta','karta','jamfor','fakta','resa'];
 $$('[data-land]').forEach(a=>a.dataset.land==LD?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+const TIT={planera:'Hitta din perfekta skidresa – jämför skidorter i Sverige och Norge | Skidplaner.se',resultat:'Dina bästa skidorter | Skidplaner.se'};planBind();
 const adr=k=>'?land='+k;
-function go(){let h=HASH()||'start';const r=by[h];if(!r&&iland(h)){location.href=adr(AN)+'#'+h;return}
+function go(){let h=HASH()||document.body.dataset.vy||'start';const r=by[h];if(!r&&iland(h)){try{if(back=='resultat'||back=='jamfor')sessionStorage.bak=back}catch(e){}location.href=adr(AN)+'#'+h;return}
  if(r){if(back=='start')back='hitta';if($('#v-'+back).hidden)show(back);visa(r);return}if($('#pd').open)$('#pd').close();const f=h.startsWith('f-')?h:null;if(f)h='fakta';if(!V.includes(h))h='hitta';const same=h==back&&!$('#v-'+h).hidden;back=h;show(h);if(f)$('#'+f)?.scrollIntoView();else if(!same)scrollTo(0,0)}
-function show(h){V.forEach(v=>$('#v-'+v).hidden=v!=h);document.body.classList.toggle('st0',h=='start');$$('[data-land]').forEach(a=>a.href=adr(a.dataset.land)+'#'+(h=='start'?'hitta':h));$$('.nav a').forEach(a=>a.getAttribute('href')=='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(h=='karta')big()}
+function show(h){V.forEach(v=>$('#v-'+v).hidden=v!=h);document.body.classList.toggle('st0',h=='start');document.body.classList.toggle('pl0',h=='planera'||h=='resultat');document.title=TIT[h]||'Skidplaner.se';if(h=='planera')planera();if(h=='resultat')resultat();$$('[data-land]').forEach(a=>a.href=adr(a.dataset.land)+'#'+(['start','planera','resultat'].includes(h)?'hitta':h));$$('.nav a').forEach(a=>a.getAttribute('href')=='#'+(h=='resultat'?'planera':h)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(h=='karta')big()}
 if(HASH()&&HASH()!='start')try{history.replaceState(null,'',adr(LD)+location.hash)}catch(e){}
 addEventListener('hashchange',go);list();jam();resa();favs();go();if(HASH()&&HASH()!='start')keep();
 
@@ -203,7 +205,7 @@ addEventListener('hashchange',go);list();jam();resa();favs();go();if(HASH()&&HAS
 if(/\.github\.io$|(^|\.)skidplaner\.se$/.test(location.hostname)){
   window.goatcounter={no_onload:true};
   let sist='';
-  const rakna=()=>{const h=HASH()||'start',r=by[h];if(!r&&iland(h))return;if(h==sist||!window.goatcounter.count)return;sist=h;window.goatcounter.count({path:(NO&&h!='start'?'norge/':'')+(r?'ort/'+h:h),title:r?r.n:'Sida: '+h+(NO&&h!='start'?' (Norge)':'')})};
+  const rakna=()=>{const h=HASH()||document.body.dataset.vy||'start',r=by[h],pl=['start','planera','resultat'].includes(h);if(!r&&iland(h))return;if(h==sist||!window.goatcounter.count)return;sist=h;window.goatcounter.count({path:(NO&&!pl?'norge/':'')+(r?'ort/'+h:h),title:r?r.n:'Sida: '+h+(NO&&!pl?' (Norge)':'')})};
   const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://skiplaner.goatcounter.com/count';s.onload=rakna;document.head.append(s);
   addEventListener('hashchange',rakna);
 }
