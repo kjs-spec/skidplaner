@@ -1,0 +1,23 @@
+{
+ "_om": "Kopplar en ort till en leverantör för pister, liftar och snö. Nyckeln är ortens id. Väder (MET Norway) och närmaste SMHI-station hämtas automatiskt för alla orter och behöver inte stå här.",
+ "trysil": {"typ": "fnugg", "id": 2},
+ "geilo": {"typ": "fnugg", "id": 4},
+ "hemsedal": {"typ": "fnugg", "id": 5},
+ "norefjell": {"typ": "fnugg", "id": 6},
+ "myrkdalen": {"typ": "fnugg", "id": 8},
+ "hovden": {"typ": "fnugg", "id": 11},
+ "hafjell": {"typ": "fnugg", "id": 12},
+ "kvitfjell": {"typ": "fnugg", "id": 13},
+ "gausta": {"typ": "fnugg", "id": 14},
+ "voss-resort": {"typ": "fnugg", "id": 17},
+ "strandafjellet": {"typ": "fnugg", "id": 21},
+ "skeikampen": {"typ": "fnugg", "id": 32},
+ "gala": {"typ": "fnugg", "id": 43},
+ "sirdal": {"typ": "fnugg", "id": 57},
+ "uvdal": {"typ": "fnugg", "id": 69},
+ "tyin-filefjell": {"typ": "fnugg", "id": 73},
+ "rauland": {"typ": "fnugg", "id": 75},
+ "oppdal": {"typ": "fnugg", "id": 78},
+ "sogn-skisenter": {"typ": "fnugg", "id": 94},
+ "bjorli": {"typ": "fnugg", "id": 177}
+}

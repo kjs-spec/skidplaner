@@ -1,0 +1,3 @@
+{
+ "_om": "Manuella rättningar. Exempel: \"isaberg\": {\"total_slopes\": 10, \"total_lifts\": 8, \"datum\": \"2026-12-27\", \"kalla\": \"Isabergs webbplats\"}. Fält som går att ange: open_slopes, total_slopes, open_lifts, total_lifts, snow_depth_top, snow_depth_base, snow_depth_terrain. Datum och källa krävs. Värdena märks som manuella på sidan, och öppna pister, öppna liftar och snödjup slutar visas som aktuella efter ett dygn."
+}
