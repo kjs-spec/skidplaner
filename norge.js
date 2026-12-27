@@ -1,25 +1,25 @@
 /* Norge: de 20 största efter pistlängd enligt Skiresort.com, december 2026. Höjder: Skiresort.com. Backar och liftar: Skiinfo.no.
    namn|kommun|fylke|lat|lon|liftar|backar|fallhöjd|toppen möh|konstsnö|status|webb|km väg från Oslo (ungefär). Lägen är ungefärliga. */
-const NRAW=`Trysil|Trysil|Innlandet|61.302|12.225|42|67|705|1100|J|A|skistar.com/no/vare-skisteder/trysil/vinter-i-trysil/|210
-Oppdal|Oppdal|Trøndelag|62.588|9.645|16|32|745|1330|J|A|alpinco.com/no/oppdal|420
-Hafjell|Øyer|Innlandet|61.237|10.450|18|67|864|1059|J|A|alpinco.com/no/hafjell|200
-Voss Resort|Voss|Vestland|60.645|6.400|10|24|680|964|J|A|vossresort.no|370
-Hemsedal|Hemsedal|Buskerud|60.858|8.505|22|47|830|1450|J|A|skistar.com/no/vare-skisteder/hemsedal/vinter-i-hemsedal/|220
-Hovden|Bykle|Agder|59.572|7.375|7|32|420|1183|J|A|hovden.com|255
-Kvitfjell|Ringebu|Innlandet|61.455|10.130|12|36|847|1032|J|A|alpinco.com/no/kvitfjell|230
-Gausta|Tinn|Telemark|59.875|8.720|12|42|550|1252|J|A|gausta.com|180
-Myrkdalen|Voss|Vestland|60.862|6.470|9|22|610|1060|J|A|myrkdalen.no|350
-Geilo|Hol|Buskerud|60.525|8.195|22|46|399|1178|J|A|skigeilo.no|220
-Uvdal|Nore og Uvdal|Buskerud|60.270|8.740|5|25|547|1203|-|A||190
-Norefjell|Krødsherad|Buskerud|60.225|9.555|14|30|1010|1188|J|A|norefjell.com|115
-Strandafjellet|Stranda|Møre og Romsdal|62.295|7.010|7|16|800|1230|J|A|strandafjellet.no|500
-Skeikampen|Gausdal|Innlandet|61.340|10.110|11|21|336|1115|J|A|skeikampen.no|220
-Rauland|Vinje|Telemark|59.700|7.990|14|24|335|1140|J|A||205
-Gålå|Sør-Fron|Innlandet|61.497|9.780|6|15|373|1148|J|A||255
-Bjorli|Lesja|Innlandet|62.258|8.205|6|10|663|1238|J|A||385
-Sogn Skisenter|Luster|Vestland|61.330|7.220|4|6|667|989|-|A||330
-Sirdal|Sirdal|Agder|58.885|6.860|9|21|364|924|-|A||400
-Tyin-Filefjell|Vang|Innlandet|61.200|8.220|6|16|450|1280|-|A||245`;
+const NRAW=`Trysil|Trysil|Innlandet|61.316|12.198|42|67|705|1100|J|A|skistar.com/no/vare-skisteder/trysil/vinter-i-trysil/|210
+Oppdal|Oppdal|Trøndelag|62.621|9.684|16|32|745|1330|J|A|alpinco.com/no/oppdal|420
+Hafjell|Øyer|Innlandet|61.238|10.484|18|67|864|1059|J|A|alpinco.com/no/hafjell|200
+Voss Resort|Voss|Vestland|60.658|6.393|10|24|680|964|J|A|vossresort.no|370
+Hemsedal|Hemsedal|Buskerud|60.850|8.504|22|47|830|1450|J|A|skistar.com/no/vare-skisteder/hemsedal/vinter-i-hemsedal/|220
+Hovden|Bykle|Agder|59.575|7.331|7|32|420|1183|J|A|hovden.com|255
+Kvitfjell|Ringebu|Innlandet|61.462|10.123|12|36|847|1032|J|A|alpinco.com/no/kvitfjell|230
+Gausta|Tinn|Telemark|59.884|8.721|12|42|550|1252|J|A|gausta.com|180
+Myrkdalen|Voss|Vestland|60.860|6.470|9|22|610|1060|J|A|myrkdalen.no|350
+Geilo|Hol|Buskerud|60.536|8.199|22|46|399|1178|J|A|skigeilo.no|220
+Uvdal|Nore og Uvdal|Buskerud|60.292|8.520|5|25|547|1203|-|A||190
+Norefjell|Krødsherad|Buskerud|60.224|9.571|14|30|1010|1188|J|A|norefjell.com|115
+Strandafjellet|Stranda|Møre og Romsdal|62.290|6.838|7|16|800|1230|J|A|strandafjellet.no|500
+Skeikampen|Gausdal|Innlandet|61.348|10.081|11|21|336|1115|J|A|skeikampen.no|220
+Rauland|Vinje|Telemark|59.727|8.141|14|24|335|1140|J|A||205
+Gålå|Sør-Fron|Innlandet|61.496|9.757|6|15|373|1148|J|A||255
+Bjorli|Lesja|Innlandet|62.272|8.223|6|10|663|1238|J|A||385
+Sogn Skisenter|Luster|Vestland|61.343|7.196|4|6|667|989|-|A||330
+Sirdal|Sirdal|Agder|58.912|6.824|9|21|364|924|-|A||400
+Tyin-Filefjell|Vang|Innlandet|61.186|8.233|6|16|450|1280|-|A||245`;
 /* d dagskort i svenska kronor, dn samma pris i norska kronor, v 6 dagar i svenska kronor */
 const NG={
 'Trysil':{q:1,t:['barn','park','langd','sno'],d:907,dn:850,v:4140,p:'27 november 2026 till 18 april 2027',x:'Norges största skidanläggning, med pister på flera sidor av Trysilfjellet och stora områden för barn. Närmast av de stora för den som kommer från Sverige.',o:'Skogsåkning mellan pisterna och öppet kalfjäll runt toppen.',b:'Radisson Blu Resort vid Turistsenteret, lägenheter och tusentals stugor, mycket ski-in ski-out.',m:'Restauranger och afterski vid Turistsenteret och Høyfjellssenteret, fler krogar i Trysil by.',r:'Bil via Malung och Sälen eller genom Värmland. Flygplatsen Scandinavian Mountains Airport ligger på svenska sidan, under en timme bort.',l:'Stort spårsystem runt fjället och nere i dalen.'},
