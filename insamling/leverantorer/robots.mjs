@@ -1,0 +1,5 @@
+/* Läser robots.txt och avgör om en adress får hämtas. Reglerna för * och för Skidplaner gäller. Längsta träffen vinner, Allow vinner vid lika. */
+export function tolkaRobots(t){const G=[];let g=null,ny=true;for(const rad of t.split(/\r?\n/)){const m=rad.replace(/#.*/,'').match(/^\s*([a-z-]+)\s*:\s*(.*?)\s*$/i);if(!m)continue;const k=m[1].toLowerCase(),v=m[2];
+ if(k=='user-agent'){if(!g||!ny){g={ua:[],r:[]};G.push(g)}g.ua.push(v.toLowerCase());ny=true}else if(g&&(k=='disallow'||k=='allow')){ny=false;if(v)g.r.push([k=='allow',v])}else ny=g?false:ny}
+ const egna=G.filter(x=>x.ua.some(u=>u!='*'&&'skidplaner.se'.startsWith(u)));return(egna.length?egna:G.filter(x=>x.ua.includes('*'))).flatMap(x=>x.r)}
+export function farHamtas(regler,u){const x=new URL(u),p=x.pathname+x.search;let b=[-1,true];for(const[ok,v]of regler){const re=new RegExp('^'+v.replace(/[.+?^{}()|[\]\\]/g,'\\$&').replace(/\*/g,'.*').replace(/\$$/,'\u0000').replace(/\$/g,'\\$').replace('\u0000','$'));if(re.test(p)&&(v.length>b[0]||v.length==b[0]&&ok))b=[v.length,ok]}return b[1]}

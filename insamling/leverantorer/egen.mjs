@@ -1,0 +1,1 @@
+export const text=h=>h.replace(/<(script|style|svg|noscript)\b[\s\S]*?<\/\1>/gi,' ').replace(/<[^>]+>/g,' ').replace(/&nbsp;|&#160;|&#xa0;/gi,' ').replace(/&aring;/g,'å').replace(/&auml;/g,'ä').replace(/&ouml;/g,'ö').replace(/&#xE5;/gi,'å').replace(/&#xE4;/gi,'ä').replace(/&#xF6;/gi,'ö').replace(/&amp;/g,'&').replace(/\s+/g,' ');

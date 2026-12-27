@@ -1,0 +1,10 @@
+/* Provhämtning: visar korta utdrag runt pister, liftar och snödjup så att ett mönster kan skrivas. node insamling/prova.mjs <mapp> */
+import fs from'node:fs';import{tolkaRobots,farHamtas}from'./leverantorer/robots.mjs';import{text}from'./leverantorer/egen.mjs';
+const UA='Skidplaner.se/1.0 (+https://kjs-spec.github.io/skidplaner/)',S='https://www.skistar.com/sv/vara-skidorter/';
+const L=[S+'are/vinter-i-are/vader-och-backar/',S+'salen/vinter-i-salen/vader-och-backar/',S+'vemdalen/vinter-i-vemdalen/vader-och-backar/','https://www.ramundberget.se/','https://www.ramundberget.se/sv/information/liftstatus-vinter','https://www.idrefjall.se/','https://www.idrefjall.se/om-oss/information/vader/','https://www.klappen.se/klappen-idag/','https://www.klappen.se/','https://www.bydalsfjallen.se/liftar-pister-vader/','https://www.bydalsfjallen.se/','https://www.branas.se/skidakning-i-branas/backar-och-vader/','https://www.branas.se/','https://www.rommealpin.se/sv/romme-idag','https://www.rommealpin.se/','https://www.idrehimmelfjall.se/','https://www.idrehimmelfjall.se/vader','https://www.tanndalen.com/paa-plats/liftstatus/','https://hemavan.nu/skidakning/pist-och-vaderrapport/','https://www.lofsdalen.com/sv/webbkamera-pist'];
+const R={},ut=[],h=u=>fetch(u,{headers:{'User-Agent':UA},signal:AbortSignal.timeout(25e3)}).catch(e=>({ok:false,status:String(e.cause?.code||e.name),text:async()=>''}));
+for(const u of L){const o=new URL(u).origin;if(!R[o]){const s=await h(o+'/robots.txt');R[o]={s:s.status,r:s.ok?tolkaRobots(await s.text()):[]}}
+ if(!farHamtas(R[o].r,u)){ut.push('## '+u+'\nSPÄRRAD av robots.txt');continue}
+ const s=await h(u),t=text(s.ok?await s.text():''),b=[];for(const[re,a,c]of[[/\d+\s*(?:\/|av|of)\s*\d+/g,70,30],[/sn[öo]djup/gi,40,90],[/uppdatera/gi,20,60]]){let n=0;for(const m of t.matchAll(re))if(n++<14)b.push('  '+t.slice(Math.max(0,m.index-a),m.index+m[0].length+c).replace(/\s+/g,' '))}
+ ut.push(`## ${u}\nrobots ${R[o].s}, svar ${s.status}, text ${t.length}\n`+b.join('\n'));await new Promise(r=>setTimeout(r,1500))}
+fs.writeFileSync((process.argv[2]||'.')+'/prova.txt',ut.join('\n'));
