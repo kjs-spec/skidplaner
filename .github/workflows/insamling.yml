@@ -1,7 +1,7 @@
 name: Samla in skidförhållanden
 on:
   schedule:
-    - cron: '23 * * * *'
+    - cron: '11,41 * * * *'
   push:
     branches: [main]
     paths: ['insamling/**', '.github/workflows/insamling.yml']

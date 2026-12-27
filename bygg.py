@@ -4,20 +4,23 @@ Byt BAS när domänen skidplaner.se är kopplad (och canonical i index.html)."""
 import re,os,json,subprocess
 BAS='https://kjs-spec.github.io/skidplaner/'
 MALL=open('index.html',encoding='utf8').read()
+# undersidorna delar en stilfil, så att de blir små
+VER=re.search(r'app\.js\?v=(\d+)',MALL).group(1);STIL=re.search(r'<style>\n(.*?)</style>',MALL,re.S).group(1).replace('url(img/','url(../img/')
+open('stil.css','w',encoding='utf8').write(STIL);MALL=re.sub(r'<style>\n.*?</style>',lambda m:f'<link rel="stylesheet" href="stil.css?v={VER}">',MALL,count=1,flags=re.S)
 R=[r for r in json.loads(subprocess.check_output(['node','orter.mjs'])) if not r['u']]
 sidor=['']
-def sida(mapp,T,D,vy,attr='',byt=(),ld=None):
+def sida(mapp,T,D,vy,attr='',byt=(),ld=None,bild='img/sverige-2.jpg',index=True,pl=True):
     t=MALL
     def r(a,b):
         nonlocal t
         assert t.count(a)==1,(mapp,a);t=t.replace(a,b)
     t=re.sub(r'<title>.*?</title>',lambda m:'<base href="'+'../'*(mapp.count('/')+1)+'"><title>'+T+'</title>',t,count=1)
-    t=re.sub(r'<meta name="description" content="[^"]*">',lambda m:'<meta name="description" content="'+D+'"><meta property="og:title" content="'+T+'"><meta property="og:description" content="'+D+'"><meta property="og:type" content="website"><meta property="og:url" content="'+BAS+mapp+'/"><meta property="og:image" content="'+BAS+'img/sverige-2.jpg">',t,count=1)
+    t=re.sub(r'<meta name="description" content="[^"]*">',lambda m:'<meta name="description" content="'+D+'"><meta property="og:title" content="'+T+'"><meta property="og:description" content="'+D+'"><meta property="og:type" content="website"><meta property="og:url" content="'+BAS+mapp+'/"><meta property="og:image" content="'+BAS+bild+'"><meta name="twitter:card" content="summary_large_image">'+('' if index else '<meta name="robots" content="noindex">'),t,count=1)
     r('<link rel="canonical" href="'+BAS+'">','<link rel="canonical" href="'+BAS+mapp+'/">')
-    r('<body>','<body data-vy="'+vy+'" class="pl0"'+attr+'>');r('<div id="v-start">','<div id="v-start" hidden>');r('<div id="v-'+vy+'" hidden>','<div id="v-'+vy+'">')
+    r('<body>','<body data-vy="'+vy+'"'+(' class="pl0"' if pl else '')+attr+'>');r('<div id="v-start">','<div id="v-start" hidden>');r('<div id="v-'+vy+'" hidden>','<div id="v-'+vy+'">')
     for a,b in byt:r(a,b)
     if ld:r('</head>','<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org',**ld},ensure_ascii=False)+'</script></head>')
-    os.makedirs(mapp,exist_ok=True);open(mapp+'/index.html','w',encoding='utf8').write(t);sidor.append(mapp+'/')
+    os.makedirs(mapp,exist_ok=True);open(mapp+'/index.html','w',encoding='utf8').write(t);index and sidor.append(mapp+'/')
 fr=re.findall(r'<h3>([^<]*\?)</h3><p>(.*?)</p>',MALL[MALL.index('id="v-planera"'):MALL.index('id="v-resultat"')])
 sida('satt-ihop-min-skidresa','Hitta din perfekta skidresa – jämför skidorter i Sverige och Norge | Skidplaner.se','Svara på några frågor om restid, budget, fallhöjd och nivå, så får du skidorterna i Sverige och Norge som passar dig bäst, med matchning i procent.','planera',ld={'@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in fr]})
 sida('vart-ska-vi-aka','Vart ska vi åka? Rösta om skidresan | Skidplaner.se','Välj några skidorter, skicka länken och låt familjen eller kompisgänget rösta. Se restiden för alla. Gratis och utan konto.','gang')
@@ -57,5 +60,13 @@ tom='<div id="v-%s"><section><div class="w" id="%s">'
 sida('guide','Reseguide för skidresan i Sverige och Norge | Skidplaner.se','Reseguider för skidresan: tåg och bil till fjällen, liftkort och budget, offpist och laviner, skidresa med barn och säkerhet i backen.','guider',byt=[(tom%('guider','gdo'),tom%('guider','gdo')+G['o'])])
 for g in G['g']:
     sida('guide/'+g['slug'],g['n']+' | Skidplaner.se',g['i'],'guide',f' data-guide="{g["id"]}"',[(tom%('guide','gda'),tom%('guide','gda')+g['h'])],{'@type':'Article','headline':g['n'],'description':g['i'],'image':BAS+g['b'],'dateModified':'2026-12-27','inLanguage':'sv','author':{'@type':'Organization','name':'Skidplaner.se'},'mainEntityOfPage':BAS+'guide/'+g['slug']+'/'})
+# en sida per skidort. Text och bild kommer från bygg_orter.py
+import html as H_
+O=json.load(open('ort/data.json',encoding='utf8'))
+for o in O:
+    e=H_.escape;d=o['kort'] if len(o['kort'])<=155 else o['kort'][:150].rsplit(' ',1)[0]+' …'
+    fakta=''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a,b in o['fakta'])
+    inn=f'<div id="v-ort"><section><div class="w pw"><h1>{e(o["n"])}</h1><p class="mu">{e(o["plats"])}</p>'+''.join(f'<p>{e(x)}</p>' for x in o['text'])+f'<dl>{fakta}</dl><p><a href="#lage">Se skidförhållanden</a>, <a href="#guider">läs reseguiden</a> eller <a href="#gang">låt gänget rösta</a>.</p></div></section></div>'
+    sida('ort/'+o['id'],e(o['n'].split(',')[0]+' – skidåkning, väder och snöläge | Skidplaner.se'),e(d),'hitta',f' data-ort="{o["id"]}"',[('<div id="v-start" hidden>',inn+'<div id="v-start" hidden>')],{'@type':'SkiResort','name':o['n'],'description':o['kort'],'url':BAS+'ort/'+o['id']+'/','image':BAS+'ort/bild/'+o['id']+'.jpg','geo':{'@type':'GeoCoordinates','latitude':o['lat'],'longitude':o['lon']},'address':{'@type':'PostalAddress','addressLocality':o['k'],'addressRegion':o['l'],'addressCountry':'NO' if o['land']=='no' else 'SE'}},'ort/bild/'+o['id']+'.jpg',not o['u'],False)
 open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BAS}{u}</loc></url>' for u in sidor)+'</urlset>\n')
 print(len(sidor),'sidor',len(P),'med pris',len(B),'för barn')

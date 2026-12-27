@@ -9,6 +9,7 @@ Webbapp med 241 alpina skidanläggningar i Sverige och de 20 största skidortern
 - `guider.js`: reseguiden. Kör `bygg.py` efter ändring.
 - `plan.js`: "Sätt ihop min skidresa" och matchningen.
 - `app.js`: övriga funktioner. `index.html`: sida och utseende.
+- `bygg_orter.py`: skapar delningsbilder och text till en sida per ort (`ort/`). Kör den och sedan `bygg.py` när uppgifter om orterna ändras (kräver playwright).
 - `bygg.py`: skapar undersidorna för sökmotorer och `sitemap.xml`. Kör `python3 bygg.py` efter ändringar i `index.html`, `data.js` eller `norge.js` (kräver node).
 - `insamling/`: automatisk insamling, se `insamling/README.md`.
 

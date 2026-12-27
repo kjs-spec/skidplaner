@@ -35,7 +35,7 @@ const gspar=()=>{if(!$('#gfo'))return;gny={...gny,namn:$('#gn').value,fran:$('#g
 const gfel=t=>{const e=$('#gav .gfel');if(e){e.textContent=t;e.scrollIntoView({block:'center'})}else toast(t)};
 const gkolla=(n,f)=>!n.trim()?'Skriv ditt förnamn.':!f.trim()?'Skriv vilken ort du åker från.':!hittaOrt(f)?'Vi hittar inte orten du åker från. Prova närmaste större stad.':'';
 /* ---- rösta och resultat ---- */
-const glankk=()=>new URL('vart-ska-vi-aka/#gang-'+gkod,location.origin+location.pathname.replace(/[^/]*$/,'')).href;
+const glankk=()=>new URL('vart-ska-vi-aka/#gang-'+gkod,document.baseURI).href;
 async function gdela(){const u=glankk(),t=`${gdat.titel}: rösta på vart vi ska åka`;if(navigator.share)try{return await navigator.share({title:'Vart ska vi åka?',text:t,url:u})}catch(e){if(e.name=='AbortError')return}try{await navigator.clipboard.writeText(u);toast('Länken är kopierad')}catch(e){prompt('Kopiera länken',u)}}
 const ghuvud=(d,kn)=>`<div class="ghu"><div><h1>${esc(d.titel)}</h1><p class="mu">Vart ska vi åka?${d.nar?` ${esc(d.nar[0].toUpperCase()+d.nar.slice(1))}.`:''} ${gantal(d)}</p></div>${kn?'<button class="b p" data-g="dela">Dela länken</button>':''}</div>`;
 const gsvarat=d=>d.personer.filter(p=>Object.keys(p.svar).length),gantal=d=>{const n=gsvarat(d).length;return n?`${n} har röstat.`:'Ingen har röstat än.'};
