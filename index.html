@@ -46,7 +46,7 @@ dl{display:grid;gap:0;margin:8px 0}@media(min-width:560px){dl>div{display:grid;g
 .we{display:grid;grid-template-columns:repeat(7,minmax(76px,1fr));gap:6px;overflow-x:auto;margin-top:8px}.we div{background:var(--pa);border:1px solid var(--li);border-radius:8px;padding:8px;font-size:.88rem;text-align:center}.we b{display:block}
 #sd{margin-top:8vh}#sd input{border:0;border-bottom:1px solid var(--li);border-radius:0;padding:18px 20px;font-size:1.1rem;min-height:60px}#sr{padding:8px}#sr a{display:block;padding:10px 12px;text-decoration:none;color:inherit;border-radius:8px}#sr a:hover{background:var(--pb)}#sr small{display:block;color:var(--mu)}
 footer{border-top:1px solid var(--li);padding:26px 0;font-size:.92rem;color:var(--mu)}
-#to{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;z-index:60;font-weight:600}
+#to{width:max-content;max-width:calc(100vw - 36px);position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;z-index:60;font-weight:600}
 @media(max-width:760px){.nav{position:fixed;left:0;right:0;bottom:0;background:var(--pa);border-top:1px solid var(--li);padding:4px 4px calc(4px + env(safe-area-inset-bottom));z-index:40;justify-content:space-around;margin:0}.nav a{display:grid;justify-items:center;padding:5px 8px;font-size:.78rem;gap:1px;min-width:60px}.nav svg{display:block;width:22px;height:22px}.sb{margin-left:auto}section{padding:26px 0}}
 @media(min-width:761px){body{padding-bottom:0}}
 svg.ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -66,10 +66,11 @@ svg.ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-
 <div class="cap"><div class="w">Topparna är riktiga: ordnade från söder till norr, med höjd över havet. Det vita är fallhöjden. Tryck på en topp.</div></div>
 <section id="lista"><div class="w"><h2>Hitta rätt backe</h2>
 <div class="fl"><label class="f">Namn eller kommun<input id="q" type="search" placeholder="Till exempel Vemdalen"></label><label class="f">Jag åker från<select id="ci"></select></label><label class="f">Landskap<select id="ls"></select></label><label class="f">Sortera<select id="so2"><option value="q">Mest att läsa först</option><option value="km">Närmast</option><option value="fh">Störst fallhöjd</option><option value="ba">Flest backar</option><option value="d">Lägst dagspris</option><option value="n">Namn</option></select></label></div>
+<p style="margin:0 0 12px"><button class="b gps"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span>Använd min plats</span></button></p>
 <div class="ch" id="tg" aria-label="Filter"></div>
 <p class="mu sm" id="rc" role="status"></p><div class="gr" id="gr"></div><p><button class="b" id="mo">Visa fler</button></p></div></section>
 </div>
-<div id="v-karta" hidden><section><div class="w"><h2>Karta</h2><p class="mu" id="mi"></p><div class="ch" id="ml" style="margin-bottom:10px"></div><div class="map" id="big"></div></div></section></div>
+<div id="v-karta" hidden><section><div class="w"><h2>Karta</h2><p class="mu" id="mi"></p><p style="margin:0 0 10px"><button class="b gps" data-k="1"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span>Använd min plats</span></button></p><div class="ch" id="ml" style="margin-bottom:10px"></div><div class="map" id="big"></div></div></section></div>
 <div id="v-jamfor" hidden><section><div class="w"><h2>Jämför skidorter</h2><p class="mu">Välj upp till fyra.</p><div class="row" id="jv"></div><div id="jt" style="margin-top:14px"></div>
 <h2 style="margin-top:42px">Vad kostar en dag?</h2><p class="mu">Vuxen, en dag, vecka 8 vintern 2026/27. SkiBikeHike visar pris på plats.</p><div id="pb"></div><p class="sm" id="ps"></p>
 <h2 style="margin-top:42px">Störst fallhöjd</h2><div id="fb"></div></div></section></div>
@@ -78,4 +79,4 @@ svg.ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-
 </main>
 <footer><div class="w" id="ft"></div></footer>
 <dialog id="pd" aria-labelledby="pt"></dialog><dialog id="sd" aria-label="Sök"><input id="sq" type="search" placeholder="Sök skidort, kommun eller fakta" autocomplete="off"><div id="sr"></div></dialog><div id="to" role="status" hidden></div>
-<script src="data.js"></script><script src="app.js?v=2"></script></body></html>
+<script src="data.js"></script><script src="app.js?v=3"></script></body></html>
