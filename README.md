@@ -17,7 +17,7 @@ Webbapp med 241 alpina skidanläggningar i Sverige och de 20 största skidortern
 
 - Anläggningslistan är bearbetad från svenska Wikipedia, "Lista över alpina skidanläggningar i Sverige", CC BY-SA 4.0. Den bearbetade listan delas under samma licens.
 - Karta © OpenStreetMap, ODbL. Pistlager från OpenSnowMap.
-- Väder från MET Norway, CC BY 4.0. Uppmätt snödjup från SMHI, CC BY 4.0. Öppna pister och liftar i Norge från Fnugg.no.
+- Väder från MET Norway, CC BY 4.0. Uppmätt snödjup från SMHI, CC BY 4.0. Öppna pister och liftar i Norge från Fnugg.no och i Sverige från orternas egna webbplatser, med källa och länk vid varje ort.
 - Foton: upphov och licens står i `data.js`, `norge.js` och på sidan.
 
 Kartlägen är ungefärliga. Kontrollera alltid öppettider hos anläggningen.
