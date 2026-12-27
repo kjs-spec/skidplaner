@@ -98,7 +98,7 @@ function prof(r,wd){let s=7;for(const c of r.id)s=(s*31+c.charCodeAt(0))>>>0;con
  let f='',y=bas;for(let X=-6;X<W+10;X+=(5+rn()*8)*u){const kant=Math.abs(X-W/2)/(W/2);f+=gran(X,bas+(12+rn()*7)*u,(9+rn()*10+kant*kant*20)*u)}
  g+=(fh>=180?`<path d="${f}" fill="${P[7]}"/>`:'')+`<path d="M-5 ${n(bas+14*u)}Q${n(W*.3)} ${n(bas+4*u)} ${n(W*.55)} ${n(bas+15*u)}T${W+5} ${n(bas+10*u)}V${H+5}H-5z" fill="${P[4]}"/>`;
  return `<svg class="tb" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="${id}" x2="0" y2="1"><stop stop-color="${P[0]}"/><stop offset=".75" stop-color="${P[1]}"/></linearGradient></defs>${g}</svg>`}
-const omsl=(k,b,h)=>LIVE?`<img src="${OMSL[k].src.replace('w=1000','w='+b)}" alt="" style="object-position:${h&&OMSL[k].hp||OMSL[k].pos}" onerror="this.remove()">`:'',foto=k=>LIVE?`${k=='se'?'Lapporten. ':''}Foto: <a href="${OMSL[k].sida}" target="_blank" rel="noopener">${OMSL[k].av}</a>`:'';
+const omsl=(k,b,h)=>LIVE?`<img src="${OMSL[k].src.replace('w=1000','w='+b)}" alt="" style="object-position:${h&&OMSL[k].hp||OMSL[k].pos}" onerror="this.remove()">`:'',foto=k=>LIVE?`${k=='se'?'Lapporten. ':''}Foto: ${OMSL[k].sida?`<a href="${OMSL[k].sida}" target="_blank" rel="noopener">${OMSL[k].av}</a>`:OMSL[k].av}`:'';
 $('#hb').innerHTML=prof({id:'fjallet-pa-forsta-sidan',fh:560,pal:2},1)+omsl(LD,1900,1);$('#hf').innerHTML=foto(LD);$('#hf').hidden=!LIVE;
 $$('.lv').forEach(e=>{const k=e.dataset.k;$('.bg',e).innerHTML=prof({id:'land-'+k,fh:560,pal:k=='se'?1:0},1)+omsl(k,1200);$('.fo',e).innerHTML=foto(k)});
 $('#hs').onclick=()=>$('#so').click();
