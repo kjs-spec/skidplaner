@@ -17,15 +17,16 @@ const PF=[
   {k:'barn',q:'Reser du med barn?',o:[['ja','Ja'],['nej','Nej']]},
   {k:'dagar',q:'Hur länge vill du åka?',o:[[2,'1–2 dagar'],[4,'3–5 dagar'],[7,'En vecka'],[9,'Mer än en vecka']]}]},
  {t:'Viktigast för dig',f:[
-  {k:'vikt',q:'Vad är viktigast för dig?',m:1,o:[['billig','Billig skidresa'],['varde','Mycket skidåkning för pengarna'],['fall','Stor fallhöjd'],['backar','Många backar'],['barn','Barnvänligt'],['nyb','Bra nybörjarområden'],['avanc','Avancerad skidåkning'],['nara','Kort restid'],['bo','Bra boendeutbud']],h:'Välj gärna flera. Det du väljer här väger tyngst i matchningen.'}]}
+  {k:'vikt',q:'Vad är viktigast för dig?',m:1,o:[['billig','Billig skidresa'],['varde','Mycket skidåkning för pengarna'],['fall','Stor fallhöjd'],['backar','Många backar'],['barn','Barnvänligt'],['nyb','Bra nybörjarområden'],['avanc','Avancerad skidåkning'],['nara','Kort restid'],['bo','Bra boendeutbud']],h:'Välj gärna flera. Det du väljer här väger tyngst i matchningen.'},
+  {k:'lage',q:'Ska dagsläget påverka matchningen?',o:[['nej','Nej, jag planerar framåt'],['ja','Ja, jag åker snart']],h:'Då räknas öppna pister och liftar, snödjup, nysnö och snö i prognosen. Orter där uppgiften saknas får varken plus eller minus för det.'}]}
 ];
-const PSTD={land:'alla',fran:'Göteborg',ort:'',satt:'bil',tid:0,niva:'bland',fh:0,stor:'alla',pris:0,barn:'nej',dagar:4,vikt:[],mjuk:[]};
+const PSTD={land:'alla',fran:'Göteborg',ort:'',satt:'bil',tid:0,niva:'bland',fh:0,stor:'alla',pris:0,barn:'nej',dagar:4,vikt:[],mjuk:[],lage:'nej'};
 const plan=()=>S.plan={...PSTD,...S.plan};
 const phem=r=>r.os?'no':'se',ptim=t=>t<1?Math.max(10,Math.round(t*6)*10)+' min':(Math.round(t*2)/2).toLocaleString('sv-SE')+' tim';
 
 /* Matchningen. p = svaren, orter = databasen, vag(r) = km med bil. Samma svar ger alltid samma resultat.
    Krav sorterar bort. Önskemål ger poäng 0–1 gånger en vikt. Saknad uppgift ger 0 poäng och klarar aldrig ett krav. */
-function matcha(p,orter,vag){
+function matcha(p,orter,vag,laget){
  const pr=orter.filter(r=>r.d).map(r=>r.d),lo=Math.min(...pr),hi=Math.max(...pr),vv=orter.filter(r=>r.d&&r.ba).map(r=>r.ba/r.d).sort((a,b)=>a-b);
  const krav=k=>p[k]&&p[k]!='alla'&&!p.mjuk.includes(k),mjuk=k=>p[k]&&p[k]!='alla'&&p.mjuk.includes(k),har=(r,t)=>r.t.length?r.t.includes(t):null;
  const stl=r=>r.ba==null?null:r.ba<=10?'liten':r.ba<30?'mellan':'stor',SL={liten:0,mellan:1,stor:2},kap=v=>Math.max(0,Math.min(1,v));
@@ -67,9 +68,16 @@ function matcha(p,orter,vag){
    if(v=='avanc')ons('avanc',w,...svar);
    if(v=='nara')ons('nara',w,kap(1.1-tim/10),`Kort resa, cirka ${ptim(tim)} med bil`,`Lång resa, cirka ${ptim(tim)} med bil`);
    if(v=='bo')ons('bo',w,r.b?1:null,'Boendetips finns för orten','','Uppgift om boende saknas')}
+  /* dagsläget: bara uppgifter som är aktuella räknas, saknade påverkar inte procenten */
+  const nyss=[];if(p.lage=='ja'&&laget){const u=laget(r.id),s=lny(u.s),n=lny(u.n),dj=ldjup(n),ny=n?.snowfall_7d??n?.snowfall_24h;
+   if(s?.open_slopes!=null&&s.total_slopes)ons('oppet',5,.6*kap(s.open_slopes/s.total_slopes)+.4*kap(s.open_slopes/25),`${s.open_slopes} av ${s.total_slopes} pister öppna nu`,`Bara ${s.open_slopes} av ${s.total_slopes} pister öppna nu`);else nyss.push('Öppna pister');
+   if(s?.open_lifts!=null&&s.total_lifts)ons('lnu',2,kap(s.open_lifts/s.total_lifts),`${s.open_lifts} av ${s.total_lifts} liftar öppna`,`Bara ${s.open_lifts} av ${s.total_lifts} liftar öppna`);
+   if(dj!=null)ons('djup',2,kap(dj/80),`${dj} cm snö i pisten`,`${dj} cm snö i pisten`);else nyss.push('snödjup');
+   if(ny!=null)ons('nysno',1,kap(ny/15),`${ny} cm nysnö`,ny?`${ny} cm nysnö`:'Ingen nysnö rapporterad');
+   if(u.p)ons('prog',2,kap(u.p.sno_3d/15),`${u.p.sno_3d} cm snö väntas på tre dagar`,u.p.sno_3d?`${u.p.sno_3d} cm snö väntas på tre dagar`:'Ingen snö i prognosen')}
   const L=Object.values(M),W=L.reduce((a,m)=>a+m.w,0),x={r,tim,pct:Math.round(L.reduce((a,m)=>a+m.w*(m.s||0),0)/W*100)};
   x.ja=L.filter(m=>m.s!=null&&m.s>=.6).sort((a,b)=>b.w*b.s-a.w*a.s).map(m=>m.ja);x.nej=L.filter(m=>m.s!=null&&m.s<.6).sort((a,b)=>b.w-a.w).map(m=>m.nej);x.sak=[...new Set(L.filter(m=>m.s==null).map(m=>m.sak))];
-  x.kr=K.map(k=>({tid:`cirka ${ptim(tim)} med bil`,fh:`${nf(r.fh)} m fallhöjd`,stor:B,pris:`dagskort ${r.d} kr`})[k]);
+  x.nyss=nyss;x.kr=K.map(k=>({tid:`cirka ${ptim(tim)} med bil`,fh:`${nf(r.fh)} m fallhöjd`,stor:B,pris:`dagskort ${r.d} kr`})[k]);
   ut.bra.push(x)}
  ut.bra.sort((a,b)=>b.pct-a.pct||a.r.q-b.r.q||(b.r.fh||0)-(a.r.fh||0)||a.r.n.localeCompare(b.r.n,'sv'));return ut}
 
@@ -105,14 +113,15 @@ const jrad=()=>{const n=S.cmp.length,v=$$('[data-jmf][aria-pressed=true]').lengt
 /* bokningsdelen, används både på resultatkorten och på ortens sida */
 function boka(r,rub='h4'){const L=boklank(r.id);if(!L.length)return'';const an=L.some(x=>x.annons);
  return `<div class="bo0"><${rub}>Boka din skidresa</${rub}><div class="bk0">${L.map(x=>`<a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer${x.annons?' sponsored nofollow':''}" data-bok="${r.id}/${x.k}">${x.namn}${x.annons?`<em>Annons${x.partner?', '+esc(x.partner):''}</em>`:''}<span class="vh"> (öppnas i ny flik)</span></a>`).join('')}</div>${an?'<p class="mu sm">Vi kan få ersättning när du bokar via länkar märkta Annons. Det påverkar inte matchningen.</p>':''}</div>`}
-function kort(x,i){const r=x.r,nd=[...x.nej,...x.sak.map(s=>s+' i databasen')];return `<article class="mk"><a class="mb" href="#${r.id}" tabindex="-1" aria-hidden="true">${bild(r)}</a><div class="mi"><div class="mt"><div><h3><a href="#${r.id}">${r.n}</a></h3><p class="mu sm">${r.os?'Norge':'Sverige'}, ${r.k==r.n||r.k==r.l?r.l:r.k+', '+r.l}</p></div><div class="mp" style="--p:${x.pct}" role="img" aria-label="${x.pct} procent matchning"><b>${x.pct}%</b></div></div>
- <dl class="ms"><div><dt>Fallhöjd</dt><dd>${nn(r.fh,' m')}</dd></div><div><dt>Liftar</dt><dd>${nn(r.li)}</dd></div><div><dt>Backar</dt><dd>${nn(r.ba)}</dd></div><div><dt>Liftkort från</dt><dd>${r.d?kr(r.d):'Uppgift saknas'}</dd></div><div><dt>Restid med bil</dt><dd>cirka ${ptim(x.tim)}</dd></div></dl>
+const lkort=r=>{if(!LAGE)return'';const{s,n,v}=lget(r.id),S=lny(s),d=ldjup(lny(n)),D=(a,b)=>`<div><dt>${a}</dt><dd>${b}</dd></div>`;return D('Temperatur nu',v?gr(v.temperature):'Uppgift saknas')+D('Öppna pister nu',S?.open_slopes!=null?`${S.open_slopes} av ${S.total_slopes}`:'Uppgift saknas')+D('Öppna liftar nu',S?.open_lifts!=null?`${S.open_lifts} av ${S.total_lifts}`:'Uppgift saknas')+D('Snödjup i pisten',d!=null?d+' cm':'Uppgift saknas')};
+function kort(x,i){const r=x.r,nd=[...x.nej,...x.sak.map(s=>s+' i databasen'),...(x.nyss.length?[x.nyss.join(' och ').replace(/^s/,'S')+' just nu: uppgift saknas, räknas inte']:[])];return `<article class="mk"><a class="mb" href="#${r.id}" tabindex="-1" aria-hidden="true">${bild(r)}</a><div class="mi"><div class="mt"><div><h3><a href="#${r.id}">${r.n}</a></h3><p class="mu sm">${r.os?'Norge':'Sverige'}, ${r.k==r.n||r.k==r.l?r.l:r.k+', '+r.l}</p></div><div class="mp" style="--p:${x.pct}" role="img" aria-label="${x.pct} procent matchning"><b>${x.pct}%</b></div></div>
+ <dl class="ms"><div><dt>Fallhöjd</dt><dd>${nn(r.fh,' m')}</dd></div><div><dt>Liftar</dt><dd>${nn(r.li)}</dd></div><div><dt>Backar</dt><dd>${nn(r.ba)}</dd></div><div><dt>Liftkort från</dt><dd>${r.d?kr(r.d):'Uppgift saknas'}</dd></div><div><dt>Restid med bil</dt><dd>cirka ${ptim(x.tim)}</dd></div>${lkort(r)}</dl>
  ${x.kr.length?`<p class="sm mkr"><b>Klarar dina krav:</b> ${x.kr.join(', ')}</p>`:''}
  <div class="mw">${x.ja.length?`<div><h4>Därför passar den</h4><ul class="ja">${x.ja.map(t=>`<li>${t}</li>`).join('')}</ul></div>`:''}${nd.length?`<div><h4>Stämmer sämre</h4><ul class="ne">${nd.map(t=>`<li>${t}</li>`).join('')}</ul></div>`:''}</div>
  ${boka(r)}<div class="ma0"><a class="b p" href="#${r.id}">Läs mer</a><button class="b" data-jmf="${r.id}" aria-pressed="${S.cmp.includes(r.id)}" aria-label="Jämför ${r.n}">${S.cmp.includes(r.id)?'Vald':'Jämför'}</button><button class="b" data-resa="${r.id}">Lägg till i Min resa</button></div></div></article>`}
 function resultat(){const p=plan();if(!p.klar){$('#prs').innerHTML='<h1>Sätt ihop min skidresa</h1><p>Svara på några frågor så hittar vi orterna som passar dig.</p><p><button class="b p" data-steg="0">Börja här</button></p>';return}
- const A=[...ALLA.se,...ALLA.no],m=matcha(p,A,r=>km(r)),L=m.bra,namn=(k,v)=>PF.flatMap(s=>s.f).find(f=>f.k==k).o.find(o=>String(o[0])==String(v))?.[1],st=k=>PF.findIndex(s=>s.f.some(f=>f.k==k));
- const kr0=[...(p.land=='se'||p.land=='no'?['land']:[]),...['tid','fh','stor','pris'].filter(k=>p[k]&&p[k]!='alla'&&!p.mjuk.includes(k))],on=[...p.mjuk.filter(k=>p[k]&&p[k]!='alla').map(k=>[k,PKRAV[k]+': '+namn(k,p[k]).toLowerCase()]),['niva',namn('niva',p.niva)],...(p.satt=='tag'?[['satt','Tåg eller buss']]:[]),...(p.barn=='ja'?[['barn','Med barn']]:[]),['dagar',namn('dagar',p.dagar)],...p.vikt.map(v=>['vikt',namn('vikt',v)])];
+ const A=[...ALLA.se,...ALLA.no],m=matcha(p,A,r=>km(r),lget),L=m.bra,namn=(k,v)=>PF.flatMap(s=>s.f).find(f=>f.k==k).o.find(o=>String(o[0])==String(v))?.[1],st=k=>PF.findIndex(s=>s.f.some(f=>f.k==k));
+ const kr0=[...(p.land=='se'||p.land=='no'?['land']:[]),...['tid','fh','stor','pris'].filter(k=>p[k]&&p[k]!='alla'&&!p.mjuk.includes(k))],on=[...p.mjuk.filter(k=>p[k]&&p[k]!='alla').map(k=>[k,PKRAV[k]+': '+namn(k,p[k]).toLowerCase()]),['niva',namn('niva',p.niva)],...(p.satt=='tag'?[['satt','Tåg eller buss']]:[]),...(p.barn=='ja'?[['barn','Med barn']]:[]),['dagar',namn('dagar',p.dagar)],...(p.lage=='ja'?[['lage','Dagsläget räknas']]:[]),...p.vikt.map(v=>['vikt',namn('vikt',v)])];
  const ch=(k,t)=>`<button data-steg="${st(k)}" aria-label="Ändra: ${esc(t)}">${t}</button>`,los=Object.keys(m.ensam).filter(k=>m.ensam[k]).sort((a,b)=>m.ensam[b]-m.ensam[a]),hin=Object.keys(m.bort).filter(k=>m.bort[k]).sort((a,b)=>m.bort[b]-m.bort[a]);
  const lossa=(l,t)=>l.length?`<p>${t}</p><div class="row">${l.map(k=>`<button class="b" data-lossa="${k}">Gör ${PKRAV[k].toLowerCase()} till önskemål${m.ensam[k]?` (+${m.ensam[k]})`:''}</button>`).join('')}</div>`:'';
  $('#prs').innerHTML=`<h1>${L.length?`Dina bästa skidorter`:'Ingen ort klarar alla krav'}</h1><p role="status">${L.length} av ${m.av} orter klarar dina krav. Restid från ${esc(fran())}.</p>

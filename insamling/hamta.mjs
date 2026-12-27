@@ -6,7 +6,7 @@ export const LEV={fnugg};/* ny leverantör för pister, liftar och snö: lägg t
 const ROT=path.join(path.dirname(fileURLToPath(import.meta.url)),'..'),UA='Skidplaner.se/1.0 (+https://kjs-spec.github.io/skidplaner/)';
 /* orterna läses ur webbplatsens egen databas */
 export function orter(){const las=f=>fs.readFileSync(path.join(ROT,f),'utf8'),app=las('app.js'),rad=app.slice(app.indexOf('const slug='),app.indexOf('/* ---- land'))+app.slice(app.indexOf('const rad='),app.indexOf('const ALLA='));
- return vm.runInNewContext(las('data.js')+las('norge.js')+rad+';JSON.stringify([...rad(RAW,G).map(r=>({...r,land:"se"})),...rad(NRAW,NG).map(r=>({...r,land:"no"}))].map(({id,n,lat,lon,to,fh,ba,li,u,land})=>({id,n,lat,lon,to,fh,ba,li,u,land})))',{}).valueOf()}
+ return vm.runInNewContext(las('data.js')+las('norge.js')+rad+';JSON.stringify([...rad(RAW,G).map(r=>({...r,land:"se"})),...rad(NRAW,NG).map(r=>({...r,land:"no"}))].map(({id,n,lat,lon,to,fh,ba,li,u,land,k,l,d,t})=>({id,n,lat,lon,to,fh,ba,li,u,land,k,l,d,t})))',{}).valueOf()}
 export function byggOrt(r,{lev,typ,man,vader,smhiV,serie,hist,nuTid}){
  const o={},iso=new Date(nuTid).toISOString();
  if(lev?.status)o.status={...lev.status,source:typ,last_updated:iso,data_quality:'rapporterad'};

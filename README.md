@@ -1,19 +1,20 @@
 # Skidplaner.se
 
-Webbapp med 241 alpina skidanläggningar i Sverige: fakta, karta, priser, jämförelse, offpist och reseplanerare. SkiBikeHike Ulricehamn har en egen fördjupning.
+Webbapp med 241 alpina skidanläggningar i Sverige och de 20 största skidorterna i Norge: fakta, karta, priser, jämförelse, matchning, reseplanerare och aktuella skidförhållanden.
 
-Ingen byggprocess behövs. Öppna `index.html` eller publicera mappen.
-
-- `data.js`: alla uppgifter. Ändra priser, datum och texter här.
-- `app.js`: funktioner.
-- `index.html`: sida och utseende.
+- `data.js` och `norge.js`: alla fasta uppgifter om orterna. Ändra priser, datum och texter här.
+- `bokning.js`: bokningslänkar, UTM-märkning och affiliate.
+- `lage.js`: skidförhållanden, väder och datakvalitet.
+- `plan.js`: "Sätt ihop min skidresa" och matchningen.
+- `app.js`: övriga funktioner. `index.html`: sida och utseende.
+- `bygg.py`: skapar undersidorna för sökmotorer och `sitemap.xml`. Kör `python3 bygg.py` efter ändringar i `index.html`, `data.js` eller `norge.js` (kräver node).
+- `insamling/`: automatisk insamling, se `insamling/README.md`.
 
 ## Källor och licenser
 
 - Anläggningslistan är bearbetad från svenska Wikipedia, "Lista över alpina skidanläggningar i Sverige", CC BY-SA 4.0. Den bearbetade listan delas under samma licens.
-- Karta © OpenStreetMap, ODbL. Pistlager från OpenSnowMap. Liftarna i Ulricehamn kommer från OpenStreetMap via OpenSkiMap.
-- Foton laddas från Flickr (CC BY och CC BY-SA) och Pexels. Upphov och licens står i `data.js` och på sidan.
-- Väder från Open-Meteo, CC BY 4.0.
-- Priser och datum kommer från Freeride, SkiStar och SkiBikeHike, sammanställda 27 december 2026.
+- Karta © OpenStreetMap, ODbL. Pistlager från OpenSnowMap.
+- Väder från MET Norway, CC BY 4.0. Uppmätt snödjup från SMHI, CC BY 4.0. Öppna pister och liftar i Norge från Fnugg.no.
+- Foton: upphov och licens står i `data.js`, `norge.js` och på sidan.
 
 Kartlägen är ungefärliga. Kontrollera alltid öppettider hos anläggningen.
