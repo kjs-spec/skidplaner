@@ -68,7 +68,7 @@ class LK{
  set(p,home){this.g.clearLayers();[...p].reverse().forEach(r=>{const big=r.id==home||r.q<3;window.L.circleMarker([r.lat,r.lon],{radius:big?9:6,color:'#fff',weight:2,fillColor:cv(col(r)),fillOpacity:1}).bindTooltip(r.n,{className:'lt'}).on('click',()=>this.cb&&this.cb(r)).addTo(this.g)})}}
 async function mk(el,cb){if(LIVE)try{await leaf();return new LK(el,cb)}catch(e){}return new VK(el,cb)}
 /* ---- hitta ---- */
-if(NO){$('#v-hitta h1').textContent='Planera skidresan i Norge';$('#hp').textContent='De 20 största skidorterna, från Sirdal i söder till Oppdal i norr. Priser, premiärer och pister för vintern 2026/27.';$('#lsl').firstChild.data='Fylke';$('#so2').options[0].text='Störst först';$('#q').placeholder='Till exempel Hemsedal';}else $('#cn').textContent=R.length;
+if(NO){$('#v-hitta h1').textContent='Planera skidresan i Norge';$('#hp').textContent='De 20 största skidorterna, från Sirdal i söder till Oppdal i norr. Priser, premiärer och pister för vintern 2026/27.';$('#lsl').firstChild.data='Fylke';$('#q').placeholder='Till exempel Hemsedal';}else $('#cn').textContent=R.length;
 $('#sen').textContent=ALLA.se.length;
 (()=>{const P=R.filter(r=>r.q<3&&r.to).sort((a,b)=>a.lat-b.lat),W=1500,H=300,st=(W-110)/(P.length-1),y=m=>262-m*(NO?.138:.158);let h='',tx='',lx=-99;
  P.forEach((r,i)=>{const x=55+i*st,t=y(r.to),b=y(r.to-r.fh),w=30+r.to*.035,f=(b-t)/(262-t),L=(a,s)=>`${(x+s*w*a).toFixed(1)}`;
@@ -114,7 +114,7 @@ $('#hb').innerHTML=prof({id:'fjallet-pa-forsta-sidan',fh:560,pal:2},1)+omsl(LD,1
 $$('.lv').forEach(e=>{const k=e.dataset.k;$('.bg',e).innerHTML=prof({id:'land-'+k,fh:560,pal:k=='se'?1:0},1)+omsl(k,1200);$('.fo',e).innerHTML=foto(k)});
 $('#hs').onclick=()=>$('#so').click();
 function list(){const q=$('#q').value.trim().toLowerCase(),l=$('#ls').value,s=$('#so2').value;let a=R.filter(r=>(!q||(r.n+' '+r.k+' '+r.l).toLowerCase().includes(q))&&(!l||r.l==l)&&[...tags].every(t=>ok(r,t)));
- const F={q:(a,b)=>NO?R.indexOf(a)-R.indexOf(b):a.q-b.q||(b.fh||0)-(a.fh||0),km:(a,b)=>km(a)-km(b),fh:(a,b)=>(b.fh||0)-(a.fh||0),ba:(a,b)=>(b.ba||0)-(a.ba||0),d:(a,b)=>(a.d||1e9)-(b.d||1e9),n:(a,b)=>a.n.localeCompare(b.n,'sv')};a.sort(F[s]);
+ const F={q:(a,b)=>a.u-b.u||(b.ba||0)-(a.ba||0)||(b.li||0)-(a.li||0)||(b.fh||0)-(a.fh||0),km:(a,b)=>km(a)-km(b),fh:(a,b)=>(b.fh||0)-(a.fh||0),d:(a,b)=>(a.d||1e9)-(b.d||1e9),n:(a,b)=>a.n.localeCompare(b.n,'sv')};a.sort(F[s]);
  $('#rc').textContent=a.length?`${a.length} ${a.length==1?'anläggning':'anläggningar'}. Avstånd från ${fran()}. Liftkort gäller en dag, vuxen.`:'Inget matchar. Ta bort ett filter eller sök på något annat.';
  const st=s=='q'&&!q&&!l&&!tags.size,mx=st?max-1:max;
  $('#gr').innerHTML=a.slice(0,mx).map((r,i)=>`<div class="cw${st&&!i?' st':''}"><a class="c${st&&!i?' st':''}" href="#${r.id}">${bild(r,st&&!i)}<div class="i"><div class="t"><div><h3>${r.n}</h3><div class="mu sm">${r.k==r.n||r.k==r.l?r.l:r.k+', '+r.l}</div></div></div>${r.u?'<div class="un">Osäkert om den är öppen</div>':''}${r.x||ME[r.n]?`<p>${r.x||ME[r.n]}</p>`:'<p></p>'}<div class="k"><span><b>${r.fh?r.fh+' m':'–'}</b> fallhöjd</span><span><b>${r.ba??'–'}</b> ${r.ba==1?'backe':'backar'}</span><span><b>${av(km(r)).replace(' ','</b> ')} bort</span>${r.d?`<span>liftkort från <b>${r.d} kr</b></span>`:''}</div>${lrad(r)}</div></a>${dknapp(r)}</div>`).join('');$('#mo').hidden=a.length<=mx}
