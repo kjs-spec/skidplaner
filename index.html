@@ -1,8 +1,8 @@
 <!doctype html><html lang="sv"><head><meta charset="utf-8">
 <title>Skidplaner.se</title>
-<meta name="claude:search" content="Skidplaner.se är en svensk webapp med 241 alpina skidanläggningar, från Åre och Sälen till små klubbackar, med SkiBikeHike Ulricehamn som egen fördjupning. Den visar fallhöjd, liftar, liftkortspriser vintern 2026/27, premiärdatum, boende, mat, offpist, lavinfakta, klickbar karta, jämförelse och en reseplanerare med budget och packlista.">
+<meta name="claude:search" content="Skidplaner.se är en svensk webapp med 241 alpina skidanläggningar i Sverige och de 20 största skidorterna i Norge, från Åre och Sälen till Trysil och Hemsedal, med SkiBikeHike Ulricehamn som egen fördjupning. Den visar fallhöjd, liftar, liftkortspriser vintern 2026/27, premiärdatum, boende, mat, offpist, lavinfakta, klickbar karta, jämförelse och en reseplanerare med budget och packlista.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Alla skidanläggningar i Sverige på karta, med fakta, priser, offpist och reseplanerare.">
+<meta name="description" content="Alla skidanläggningar i Sverige och de 20 största i Norge på karta, med fakta, priser, offpist och reseplanerare.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#0b1824" media="(prefers-color-scheme:dark)"><link rel="icon" type="image/png" href="img/ikon-180.png?v=5"><link rel="apple-touch-icon" href="img/ikon-180.png?v=5"><meta name="apple-mobile-web-app-title" content="Skidplaner">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Overpass:wght@400;600;700&display=swap">
 <style>
@@ -22,6 +22,14 @@ svg.ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-
 .sb{display:flex;align-items:center;gap:8px;border:0;background:var(--pb);border-radius:99px;min-height:42px;padding:8px 18px 8px 14px;color:var(--ink);font-weight:600}.sb svg{width:18px;height:18px}
 @media(max-width:760px){.nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--li);padding:0 6px env(safe-area-inset-bottom);z-index:40;justify-content:space-around;margin:0;gap:0}.nav a{display:grid;justify-items:center;padding:8px 6px 9px;font-size:.76rem;line-height:1.25;gap:2px;min-width:62px;border:0;border-top:3px solid transparent}.nav svg{display:block;width:23px;height:23px}.sb{margin-left:auto}}
 @media(min-width:761px){body{padding-bottom:0}}
+/* val av land */
+#v-start{display:flex;flex-direction:column;min-height:calc(100svh - 76px)}#v-start h1{font-size:clamp(1.55rem,5vw,2.6rem);letter-spacing:-.025em;line-height:1.1;padding:22px 20px 18px;margin:0 auto;width:100%;max-width:1180px}
+.lvs{flex:1;display:grid;gap:4px}@media(min-width:761px){.lvs{grid-template-columns:1fr 1fr}}
+.lv{position:relative;isolation:isolate;overflow:hidden;min-height:240px;background:#1d4568;color:#fff}.lv .bg,.lv .bg>*{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.lv .bg>img{object-fit:cover}.lv .bg:after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(#0b2a4414 30%,#0b2a44b8)}
+.lv>a{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:20px 20px 40px;color:#fff;text-decoration:none}.lv>a b{font:800 clamp(2.4rem,6vw,4.4rem)/1 Montserrat,sans-serif;letter-spacing:-.035em}.lv>a span{font-size:1.12rem;font-weight:600;margin-top:8px}.lv>a i{font-style:normal}.lv>a:hover b{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:.14em}.lv>a:focus-visible{outline:4px solid #fff;outline-offset:-8px}
+.lv .fo{position:absolute;right:0;bottom:0;margin:0;padding:8px 20px;font-size:.8rem;text-shadow:0 1px 3px #04121f}.lv .fo a{color:inherit}
+.st0 .nav,.st0 .ld,.st0 footer{display:none}.st0{padding-bottom:0}.st0 .sb{margin-left:auto}
+.ld{display:flex;justify-content:center;gap:4px;padding:7px 20px;border-bottom:1px solid var(--li)}.ld a{padding:9px 20px;border-radius:99px;text-decoration:none;font-weight:700;line-height:1.25;color:var(--mu)}.ld a[aria-current]{background:var(--pb);color:var(--ink)}.ld a:hover{color:var(--ink)}
 /* knappar och fält */
 .b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:9px 18px;border-radius:99px;border:1px solid var(--li);background:var(--pa);color:var(--ink);font-weight:700;text-decoration:none;text-align:center;line-height:1.25}.b:hover{border-color:var(--ink)}.b.p{background:var(--rb);border-color:var(--rb);color:light-dark(#fff,#08202f)}.b[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .ln{display:inline-block;font-weight:700;padding:8px 0;margin-right:16px}
@@ -80,7 +88,7 @@ footer{background:var(--pb);padding:44px 0;font-size:.9rem;color:var(--mu)}foote
 #to{width:max-content;max-width:calc(100vw - 36px);position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:99px;z-index:60;font-weight:600}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}#pd[open]{animation:upp .22s ease-out}@keyframes upp{from{transform:translateY(24px);opacity:.4}}}
 </style></head><body>
-<div class="top"><div class="w"><a class="logo" href="#hitta"><picture><source srcset="img/logga-mork.png?v=2" media="(prefers-color-scheme:dark)"><img src="img/logga.png?v=2" alt="Skidplaner.se" width="800" height="119"></picture></a>
+<div class="top"><div class="w"><a class="logo" href="#start"><picture><source srcset="img/logga-mork.png?v=2" media="(prefers-color-scheme:dark)"><img src="img/logga.png?v=2" alt="Skidplaner.se" width="800" height="119"></picture></a>
 <nav class="nav" aria-label="Huvudmeny">
 <a href="#hitta"><svg class="ic" viewBox="0 0 24 24"><path d="M2 20l7-13 4 7 3-4 6 10z"/></svg>Hitta</a>
 <a href="#karta"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/></svg>Karta</a>
@@ -88,22 +96,26 @@ footer{background:var(--pb);padding:44px 0;font-size:.9rem;color:var(--mu)}foote
 <a href="#fakta"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h7a2 2 0 0 1 2 2v13a3 3 0 0 0-3-2H4zM20 5h-5a2 2 0 0 0-2 2"/><path d="M20 5v13h-4a3 3 0 0 0-3 2"/></svg>Fakta</a>
 <a href="#resa"><svg class="ic" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 1.500-2M4 12l1 1 1.500-2M4 18l1 1 1.500-2"/></svg>Min resa</a></nav>
 <button class="sb" id="so" aria-label="Sök"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Sök</span></button></div></div>
+<div class="ld" role="navigation" aria-label="Land"><a data-land="se" href="?land=se#hitta">Sverige</a><a data-land="no" href="?land=no#hitta">Norge</a></div>
 <main>
-<div id="v-hitta">
-<div class="hero"><div class="bg" id="hb"></div><div class="w"><h1>Planera skidresan i Sverige</h1><p>Alla <span id="cn"></span> skidanläggningar från Österlen till Riksgränsen. Priser, premiärer och pister för vintern 2026/27.</p><div class="go"><button class="sk" id="hs"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Sök skidort eller kommun</button><button class="b gps" data-h="1"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span>Använd min plats</span></button></div></div><p class="fo" id="hf" hidden></p></div>
+<div id="v-start"><h1>Vart vill du åka skidor?</h1><div class="lvs">
+<div class="lv" data-k="se"><div class="bg"></div><a data-land="se" href="?land=se#hitta"><b>Sverige</b><span>Alla <i id="sen">241</i> skidanläggningar</span></a><p class="fo"></p></div>
+<div class="lv" data-k="no"><div class="bg"></div><a data-land="no" href="?land=no#hitta"><b>Norge</b><span>De 20 största skidorterna</span></a><p class="fo"></p></div></div></div>
+<div id="v-hitta" hidden>
+<div class="hero"><div class="bg" id="hb"></div><div class="w"><h1>Planera skidresan i Sverige</h1><p id="hp">Alla <span id="cn"></span> skidanläggningar från Österlen till Riksgränsen. Priser, premiärer och pister för vintern 2026/27.</p><div class="go"><button class="sk" id="hs"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Sök skidort eller kommun</button><button class="b gps" data-h="1"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span>Använd min plats</span></button></div></div><p class="fo" id="hf" hidden></p></div>
 <div class="kd"><div class="w"><h2>Från söder till norr</h2><p>Topparna står i rätt ordning och har rätt höjd över havet. Det vita är fallhöjden. Tryck på en topp.</p></div><div class="rng" id="rng" tabindex="0" aria-label="Skidorter från söder till norr"></div></div>
 <section id="lista"><div class="w"><div class="hh"><h2>Hitta rätt backe</h2><p class="mu sm" id="rc" role="status"></p></div>
-<div class="fl"><label class="f">Namn eller kommun<input id="q" type="search" placeholder="Till exempel Vemdalen"></label><label class="f">Jag åker från<select id="ci"></select></label><label class="f">Landskap<select id="ls"></select></label><label class="f">Sortera<select id="so2"><option value="q">Mest att läsa först</option><option value="km">Närmast</option><option value="fh">Störst fallhöjd</option><option value="ba">Flest backar</option><option value="d">Lägst dagspris</option><option value="n">Namn</option></select></label></div>
+<div class="fl"><label class="f">Namn eller kommun<input id="q" type="search" placeholder="Till exempel Vemdalen"></label><label class="f">Jag åker från<select id="ci"></select></label><label class="f" id="lsl">Landskap<select id="ls"></select></label><label class="f">Sortera<select id="so2"><option value="q">Mest att läsa först</option><option value="km">Närmast</option><option value="fh">Störst fallhöjd</option><option value="ba">Flest backar</option><option value="d">Lägst dagspris</option><option value="n">Namn</option></select></label></div>
 <div class="ch" id="tg" aria-label="Filter"></div>
 <div class="gr" id="gr"></div><p><button class="b" id="mo">Visa fler</button></p></div></section>
 </div>
 <div id="v-karta" hidden><section><div class="w"><h2>Karta</h2><p class="mu" id="mi"></p><p style="margin:0 0 10px"><button class="b gps" data-k="1"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span>Använd min plats</span></button></p><div class="ch" id="ml" style="margin-bottom:10px"></div><div class="map" id="big"></div></div></section></div>
 <div id="v-jamfor" hidden><section><div class="w"><h2>Jämför skidorter</h2><p class="mu">Välj upp till fyra orter och se dem sida vid sida.</p><div class="row" id="jv"></div><div id="jt" style="margin-top:14px"></div>
-<div class="tva"><div><h2>Vad kostar en dag?</h2><p class="mu">Vuxen, en dag, vecka 8 vintern 2026/27. SkiBikeHike visar pris på plats.</p><div id="pb"></div><p class="sm" id="ps"></p>
-</div><div><h2>Störst fallhöjd</h2><p class="mu">De 20 högsta, i meter från topp till dal.</p><div id="fb"></div></div></div></div></section></div>
+<div class="tva"><div><h2>Vad kostar en dag?</h2><p class="mu" id="pbt">Vuxen, en dag, vecka 8 vintern 2026/27. SkiBikeHike visar pris på plats.</p><div id="pb"></div><p class="sm" id="ps"></p>
+</div><div><h2>Störst fallhöjd</h2><p class="mu" id="fbt">De 20 högsta, i meter från topp till dal.</p><div id="fb"></div></div></div></div></section></div>
 <div id="v-fakta" hidden><section><div class="w"><h2>Bra att veta</h2><div class="fk"><nav id="fn"></nav><div id="fc"></div></div></div></section></div>
 <div id="v-resa" hidden><section><div class="w"><h2>Min resa</h2><div class="pg"><div id="rb"></div><div id="rs" role="status"></div><div id="rl"></div><div class="ck" id="rc2"></div></div></div></section></div>
 </main>
 <footer><div class="w" id="ft"></div></footer>
 <dialog id="pd" aria-labelledby="pt"></dialog><dialog id="sd" aria-label="Sök"><input id="sq" type="search" placeholder="Sök skidort, kommun eller fakta" autocomplete="off"><div id="sr"></div></dialog><div id="to" role="status" hidden></div>
-<script src="data.js?v=18"></script><script src="app.js?v=18"></script></body></html>
+<script src="data.js?v=19"></script><script src="norge.js?v=19"></script><script src="app.js?v=19"></script></body></html>
