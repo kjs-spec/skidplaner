@@ -19,5 +19,21 @@
  "rauland": {"typ": "fnugg", "id": 75},
  "oppdal": {"typ": "fnugg", "id": 78},
  "sogn-skisenter": {"typ": "fnugg", "id": 94},
- "bjorli": {"typ": "fnugg", "id": 177}
+ "bjorli": {"typ": "fnugg", "id": 177},
+ "are": {"typ": "egen", "id": "are"},
+ "duved-och-tegefjall": {"typ": "egen", "id": "are"},
+ "lindvallen": {"typ": "egen", "id": "salen"},
+ "hogfjallet": {"typ": "egen", "id": "salen"},
+ "tandadalen": {"typ": "egen", "id": "salen"},
+ "hundfjallet": {"typ": "egen", "id": "salen"},
+ "vemdalsskalet": {"typ": "egen", "id": "vemdalen"},
+ "bjornrike": {"typ": "egen", "id": "vemdalen"},
+ "klovsjo-och-storhogna": {"typ": "egen", "id": "vemdalen"},
+ "ramundberget": {"typ": "egen", "id": "ramundberget"},
+ "idre-fjall": {"typ": "egen", "id": "idre"},
+ "klappen": {"typ": "egen", "id": "klappen"},
+ "bydalsfjallen": {"typ": "egen", "id": "bydalen"},
+ "branas": {"typ": "egen", "id": "branas"},
+ "romme-alpin": {"typ": "egen", "id": "romme"},
+ "idre-himmelfjall": {"typ": "egen", "id": "himmelfjall"}
 }
