@@ -54,7 +54,7 @@ svg.ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-
 #pj{position:sticky;bottom:0;z-index:20;display:flex;justify-content:center;align-items:center;gap:16px;padding:10px 20px;background:var(--bg);border-top:1px solid var(--li);font-weight:700}@media(max-width:760px){#pj{bottom:calc(64px + env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){.pb0 i{transition:none}}
 /* skidförhållanden */
-.fkl{display:none}@media(max-width:760px){.nav .nf0{display:none}.fkl{display:block;margin-left:8px;border-radius:0!important;border-left:1px solid var(--li)}}
+@media(max-width:760px){.nav .nf0{display:none}}
 .st1{display:block;margin:0 20px 18px;padding:13px 18px;border-radius:var(--r);background:var(--pb);color:var(--ink);text-decoration:none;line-height:1.35}.st1 b{display:block;font:800 1.12rem/1.3 Montserrat,sans-serif}.st1 span{font-size:.95rem;color:var(--mu)}
 @media(min-width:761px){.ctas{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:1180px;margin:0 auto 18px;padding:0 20px}.ctas a{margin:0;width:auto;max-width:none}}
 .vi{display:block;flex:none;overflow:visible}.vi .so{fill:#f5b400}.vi .sr path{stroke:#f5b400;stroke-width:2.600;stroke-linecap:round}.vi .mn{fill:light-dark(#5f7f99,#c9d8e4)}.vi .mo{fill:light-dark(#a9c1d3,#7f99ad)}.vi .di{stroke:light-dark(#8aa3b5,#9fb4c4);stroke-width:2.600;stroke-linecap:round}.vi .dr{stroke:light-dark(#1b7fbe,#5bbcf4);stroke-width:2.800;stroke-linecap:round}.vi .fl0{stroke:light-dark(#1b7fbe,#cfe9fb);stroke-width:1.900;stroke-linecap:round;fill:none}.vi .as{fill:#f5b400}
@@ -141,7 +141,7 @@ footer{background:var(--pb);padding:44px 0;font-size:.9rem;color:var(--mu)}foote
 <a href="#fakta" class="nf0"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h7a2 2 0 0 1 2 2v13a3 3 0 0 0-3-2H4zM20 5h-5a2 2 0 0 0-2 2"/><path d="M20 5v13h-4a3 3 0 0 0-3 2"/></svg>Fakta</a>
 <a href="#resa"><svg class="ic" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 1.500-2M4 12l1 1 1.500-2M4 18l1 1 1.500-2"/></svg>Min resa</a></nav>
 <button class="sb" id="so" aria-label="Sök"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Sök</span></button></div></div>
-<div class="ld" role="navigation" aria-label="Land"><a data-land="se" href="?land=se#hitta">Sverige</a><a data-land="no" href="?land=no#hitta">Norge</a><a class="fkl" href="#fakta">Bra att veta</a></div>
+<div class="ld" role="navigation" aria-label="Land"><a data-land="se" href="?land=se#hitta">Sverige</a><a data-land="no" href="?land=no#hitta">Norge</a></div>
 <main>
 <div id="v-start"><h1>Vart vill du åka skidor?</h1><div class="ctas"><a class="sr0" href="#planera"><b>Sätt ihop min skidresa</b><span>Svara på några frågor så hittar vi orterna som passar dig</span></a><a class="st1" href="#lage"><b>Aktuella skidförhållanden</b><span>Väder, snö och öppna pister just nu</span></a></div><div class="lvs">
 <div class="lv" data-k="se"><div class="bg"></div><a data-land="se" href="?land=se#hitta"><b>Sverige</b><span>Alla <i id="sen">241</i> skidanläggningar</span></a><p class="fo"></p></div>
@@ -170,4 +170,4 @@ footer{background:var(--pb);padding:44px 0;font-size:.9rem;color:var(--mu)}foote
 </main>
 <footer><div class="w" id="ft"></div></footer>
 <dialog id="pd" aria-labelledby="pt"></dialog><dialog id="sd" aria-label="Sök"><input id="sq" type="search" placeholder="Sök skidort, kommun eller fakta" autocomplete="off"><div id="sr"></div></dialog><div id="to" role="status" hidden></div>
-<script src="data.js?v=26"></script><script src="norge.js?v=26"></script><script src="bokning.js?v=26"></script><script src="plan.js?v=26"></script><script src="lage.js?v=26"></script><script src="app.js?v=26"></script></body></html>
+<script src="data.js?v=27"></script><script src="norge.js?v=27"></script><script src="bokning.js?v=27"></script><script src="plan.js?v=27"></script><script src="lage.js?v=27"></script><script src="app.js?v=27"></script></body></html>
