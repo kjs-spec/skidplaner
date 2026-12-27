@@ -7,6 +7,7 @@ Körs av GitHub Actions (`.github/workflows/insamling.yml`) en gång i timmen. R
 | MET Norway | väder nu och prognos, alla orter | CC BY 4.0. Egen User-Agent, `Expires` och `If-Modified-Since` följs, stopp vid 403 och 429 |
 | SMHI | uppmätt snödjup vid närmaste station, Sverige | CC BY 4.0. Hämtas högst var femte timme |
 | Fnugg.no | öppna pister, liftar och snödjup, 20 norska orter | öppet API, källan ska anges, tjänsten får inte vara en kopia av fnugg.no |
+| Orternas egna webbplatser | öppna pister, liftar och ibland snödjup, 17 svenska orter | öppna sidor, robots.txt kontrolleras vid varje hämtning, högst var tredje timme kl. 6–22, källa och länk visas vid varje ort. Vid nej från sidan pausas hämtningen ett dygn |
 
 Snörapporten.se används inte. Innehållet får inte kopieras utan tillstånd av SLAO.
 
@@ -33,3 +34,9 @@ Lägg till en rad i `kallor.json`: `"ortens-id": {"typ": "fnugg", "id": 4}`. Ort
 ## Rätta en uppgift för hand
 
 Skriv i `manuell.json`, exempel finns i filen. Datum och källa krävs. Ändringen loggas och märks som manuell på sidan.
+
+## Orternas egna sidor
+
+Sidorna finns i `leverantorer/egen.mjs`, kopplingen till orterna i `kallor.json`. Vill en ort inte vara med: ta bort ortens rad i `kallor.json`. Stöten har robotskydd och Orsa Grönklitt stänger ute hämtning i robots.txt, så de två hämtas inte utan ortens ja.
+
+Genomgången gjordes 27 december 2026. Byggs en sida om hittas inte siffrorna, då loggas ett fel och det gamla värdet åldras ut.
