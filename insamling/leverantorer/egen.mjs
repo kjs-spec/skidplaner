@@ -36,7 +36,7 @@ export function tolka(k,t,nu,t2){const s=SIDOR[k],x={...s.las(t),...(t2&&s.las2?
  return{status:{open_slopes:po,total_slopes:pt,closed_slopes:pt-po,open_lifts:lo,total_lifts:lt,closed_lifts:lt-lo,resort_open:null,...(s.omrade?{omrade:s.omrade}:{}),source_timestamp:iso,andrad:a&&Date.parse(a)<=nu+36e5?a:null},
   sno:djup!=null||cm(x.terrang)!=null?{snow_depth_top:djup,snow_depth_base:null,snow_depth_terrain:cm(x.terrang),snowfall_24h:cm(x.dygn),snowfall_7d:null,...(x.ospec&&djup!=null?{ospec:1}:{}),source_timestamp:iso}:null}}
 export async function hamta(ids,{raw,logg,vanta,forra={},nu=Date.now()}){const ut={},R={},t=+new Date(nu).toLocaleString('sv-SE',{timeZone:'Europe/Stockholm',hour:'2-digit',hour12:false}).slice(0,2);
- for(const k of new Set(ids)){const s=SIDOR[k],f=forra[k];if(!s){logg('fel','egen','okänd sida: '+k);continue}const bas={...f,kalla:'egen_'+k};
+ for(const k of new Set(ids)){const s=SIDOR[k],f=forra[k];if(!s){logg('fel','egen','okänd sida: '+k);continue}const bas={...f,kalla:'egen_'+k,...(f?.status&&s.omrade?{status:{...f.status,omrade:s.omrade}}:{})};
   if(f?.paus>nu||f?.status&&(nu-f.h<2.8*36e5||t<6||t>=22)){ut[k]=bas;continue}
   try{const o=new URL(s.u).origin;if(!R[o]){const r=await raw(o+'/robots.txt');if(!r.ok&&r.status!=404)throw Error('robots.txt gav '+r.status);R[o]=r.ok?tolkaRobots(await r.text()):[];await vanta(400)}
    const las=async u=>{if(!farHamtas(R[o],u))throw Object.assign(Error('robots.txt tillåter inte längre hämtning'),{stopp:1});const r=await raw(u);if([401,403,429].includes(r.status))throw Object.assign(Error('HTTP '+r.status+', väntar ett dygn'),{stopp:1});if(!r.ok)throw Error('HTTP '+r.status);await vanta(600);return text(await r.text())};
