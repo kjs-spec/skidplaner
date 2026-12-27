@@ -17,36 +17,36 @@ Björnrike|Härjedalen|Härjedalen|62.408|13.960|15|16|468|948|J|A|skistar.com
 Klövsjö och Storhogna|Berg|Jämtland|62.500|14.080|16|21|415|876|J|A|skistar.com
 Lofsdalen|Härjedalen|Härjedalen|62.112|13.290|9|25|492|1125|J|A|lofsdalen.com
 Ramundberget|Härjedalen|Härjedalen|62.705|12.385|10|47|300|1000|J|A|ramundberget.se
-Tänndalen|Härjedalen|Härjedalen|62.548|12.320|15|52|264|1038|J|A|
+Tänndalen|Härjedalen|Härjedalen|62.548|12.320|15|52|264|1038|J|A|tanndalen.com
 Funäsdalsberget|Härjedalen|Härjedalen|62.552|12.560|5|18|314|940|J|A|funasfjallen.se
 Bydalsfjällen|Åre|Jämtland|63.105|13.770|17|40|420|1010|J|A|bydalsfjallen.se
 Trillevallen|Åre|Jämtland|63.250|13.190|8|22|250|990|J|A|
 Storlien|Åre|Jämtland|63.310|12.110|12|23|190|780|J|A|
 Hemavan|Storuman|Lappland|65.815|15.095|9|29|665|1135|J|A|hemavantarnaby.com
 Tärnaby|Storuman|Lappland|65.718|15.290|5|13|350|813|J|A|hemavantarnaby.com
-Kittelfjäll|Vilhelmina|Lappland|65.257|15.500|4|34|420|917|N|A|
+Kittelfjäll|Vilhelmina|Lappland|65.257|15.500|4|34|420|917|N|A|kittelfjall.com
 Borgafjäll|Dorotea|Lappland|64.835|15.030|3|15|289|803|N|A|
 Riksgränsen|Kiruna|Lappland|68.427|18.125|6|17|409|909|N|A|riksgransen.se
 Björkliden|Kiruna|Lappland|68.407|18.670|5|21|510|929|N|A|bjorkliden.com
 Abisko, Nuolja|Kiruna|Lappland|68.360|18.720|1|2|501|902|N|U|
-Dundret|Gällivare|Lappland|67.115|20.590|5|12|326|786|J|A|
+Dundret|Gällivare|Lappland|67.115|20.590|5|12|326|786|J|A|dundretgallivare.se
 Kåbdalis|Jokkmokk|Lappland|66.150|19.990|4|14|210|570|J|A|
 Branäs|Torsby|Värmland|60.655|12.930|33|35|415|567|J|A|branas.se
 Hovfjället|Torsby|Värmland|60.290|12.980|6|13|152|542|J|A|hovfjallet.se
 Järvsöbacken|Ljusdal|Hälsingland|61.705|16.150|9|20|200|370|J|A|jarvsobacken.se
-Hassela Ski Resort|Nordanstig|Hälsingland|62.080|16.560|8|18|310|443|J|A|
+Hassela Ski Resort|Nordanstig|Hälsingland|62.080|16.560|8|18|310|443|J|A|hasselaski.se
 Romme Alpin|Borlänge|Dalarna|60.395|15.390|14|34|275|407|J|A|rommealpin.se
 Bjursås|Falun|Dalarna|60.745|15.470|10|21|152|370|J|A|
 Orsa Grönklitt|Orsa|Dalarna|61.215|14.530|13|24|145|555|J|A|orsagronklitt.se
-Säfsen|Ludvika|Dalarna|60.145|14.430|7|19|150|470|J|A|
+Säfsen|Ludvika|Dalarna|60.145|14.430|7|19|150|470|J|A|safsen.se
 Kungsberget|Sandviken|Gästrikland|60.765|16.470|15|18|200|309|J|A|kungsberget.se
 Isaberg|Gislaved|Småland|57.434|13.612|9|12|150|308|J|A|isaberg.com
 SkiBikeHike Ulricehamn|Ulricehamn|Västergötland|57.8208|13.4105|7|8|140|304|J|A|skibikehike.se
 Vallåsen|Laholm|Halland|56.390|13.080|6|7|140|185|J|A|vallasen.se
 Hammarbybacken|Stockholm|Södermanland|59.299|18.095|4|4|82|91|J|A|skistar.com
 Gesundaberget|Mora|Dalarna|60.895|14.560|4|11|270|514|J|A|
-Tännäskröket|Härjedalen|Härjedalen|62.440|12.690|4|17|245|825|-|A|
-Kappruet|Härjedalen|Härjedalen|62.700|12.850|2|7|164|856|-|A|
+Tännäskröket|Härjedalen|Härjedalen|62.440|12.690|4|17|245|825|-|A|funasfjallen.se
+Kappruet|Härjedalen|Härjedalen|62.700|12.850|2|7|164|856|-|A|funasfjallen.se
 Klimpfjäll|Vilhelmina|Lappland|65.055|14.800|3|20|200|812|N|A|
 Stora Blåsjön|Strömsund|Jämtland|64.830|14.140|4|9|475|924|N|A|
 Edsåsdalen|Åre|Jämtland|63.315|13.090|5|13|180|986|-|A|
@@ -97,7 +97,7 @@ Hedebacken, Hudiksvall|Hudiksvall|Hälsingland|61.740|17.110|1|3|50|86|J|A|
 Koldemoåsen, Arbrå|Bollnäs|Hälsingland|61.480|16.360|2|2|135|335|J|A|
 Björnberget, Sveg|Härjedalen|Härjedalen|62.040|14.300|2|5|200|635|-|A|
 Hedebacken, Hede|Härjedalen|Härjedalen|62.420|13.510|1|1|86|527|-|A|
-Tänndalsvallen|Härjedalen|Härjedalen|62.540|12.260|1|2|114|874|N|A|
+Tänndalsvallen|Härjedalen|Härjedalen|62.540|12.260|1|2|114|874|N|A|funasfjallen.se
 Vargen|Härjedalen|Härjedalen|62.650|12.440|1||200|913|-|A|
 Dunsjöliften, Ljungdalen|Berg|Jämtland|62.850|12.790|2|9|240|865|-|A|
 Forsbacken, Bispfors|Ragunda|Jämtland|63.020|16.610|1|1|70|227|N|U|
