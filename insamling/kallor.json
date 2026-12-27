@@ -34,6 +34,7 @@
  "klappen": {"typ": "egen", "id": "klappen"},
  "bydalsfjallen": {"typ": "egen", "id": "bydalen"},
  "branas": {"typ": "egen", "id": "branas"},
+ "lofsdalen": {"typ": "egen", "id": "lofsdalen"},
  "romme-alpin": {"typ": "egen", "id": "romme"},
  "idre-himmelfjall": {"typ": "egen", "id": "himmelfjall"}
 }

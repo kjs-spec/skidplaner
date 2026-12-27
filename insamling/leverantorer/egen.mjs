@@ -17,14 +17,15 @@ export function andrad(t,nu,re=/(?:Uppdaterad|Uppdaterat|Senast uppdaterad)\s*:?
  return null}
 const S='https://www.skistar.com/sv/vara-skidorter/',skistar=(namn,k,omrade)=>({namn,omrade,u:`${S}${k}/vinter-i-${k}/vader-och-backar/`,las:t=>({pister:par(t,/(\d+) ?\/ ?(\d+) Öppna pister/i),liftar:par(t,/(\d+) ?\/ ?(\d+) Öppna liftar/i)})});
 export const SIDOR={
- are:skistar('SkiStar Åre','are','Åre, Duved och Tegefjäll'),
- salen:skistar('SkiStar Sälen','salen','hela SkiStar Sälen'),
- vemdalen:skistar('SkiStar Vemdalen','vemdalen','hela SkiStar Vemdalen'),
+ are:skistar('SkiStar Åre','are','Åre och Duved'),
+ salen:skistar('SkiStar Sälen','salen','Sälen'),
+ vemdalen:skistar('SkiStar Vemdalen','vemdalen','Vemdalen'),
  ramundberget:{namn:'Ramundberget',u:'https://www.ramundberget.se/sv/information/liftstatus-vinter',las:t=>({pister:par(t,/Nedfarter (\d+) ?\/ ?(\d+)/),liftar:par(t,/Liftar (\d+) ?\/ ?(\d+)/),terrang:tal(t,/Natursnödjup (\d+) cm/),dygn:tal(t,/Snöat senaste 24 h (\d+) cm/)}),utan:1},
  idre:{namn:'Idre Fjäll',u:'https://www.idrefjall.se/',las:t=>({pister:par(t,/Pister (\d+) ?\/ ?(\d+)/),liftar:par(t,/Liftar (\d+) ?\/ ?(\d+)/),djup:tal(t,/Snödjup (\d+) ?cm/i),ospec:1})},
  klappen:{namn:'Kläppen',u:'https://www.klappen.se/klappen-idag/',las:t=>({pister:par(t,/Öppna backar (\d+) ?\/ ?(\d+)/),liftar:par(t,/Öppna liftar (\d+) ?\/ ?(\d+)/),djup:tal(t,/I pisten (\d+) cm/),terrang:tal(t,/Terräng (\d+) cm/),dygn:tal(t,/Nysnö (\d+) cm/)})},
  bydalen:{namn:'Bydalsfjällen',u:'https://www.bydalsfjallen.se/',las:t=>({pister:par(t,/Pister (\d+) ?\/ ?(\d+)/),liftar:par(t,/Liftar (\d+) ?\/ ?(\d+)/)}),u2:'https://www.bydalsfjallen.se/liftar-pister-vader/',las2:t=>({djup:tal(t,/Pist: (\d+) cm/),terrang:tal(t,/Terräng: (\d+) cm/),dygn:tal(t,/Nysnö: (\d+) cm/)})},
- branas:{namn:'Branäs',u:'https://www.branas.se/skidakning-i-branas/backar-och-vader/',las:t=>({pister:par(t,/Backar (\d+) ?\/ ?(\d+)/),liftar:par(t,/Liftar (\d+) ?\/ ?(\d+)/),djup:tal(t,/Snödjup\W*(\d+) cm/),ospec:1})},
+ branas:{namn:'Branäs',u:'https://www.branas.se/skidakning-i-branas/backar-och-vader/',las:t=>({pister:par(t,/Backar (\d+) ?\/ ?(\d+)/),liftar:par(t,/Liftar (\d+) ?\/ ?(\d+)/),djup:tal(t,/Längdspår [\d,]+ ?\/ ?[\d,]+ km [−-]?\d+ ?° ?(\d+) cm/)??tal(t,/(\d+) cm Aktuellt snödjup/i),ospec:1})},
+ lofsdalen:{namn:'Lofsdalen',u:'https://www.lofsdalen.com/sv/webbkamera-pist',las:t=>{const l=t.match(/ÖPPETTIDER LIFTAR(.*?)(?:fr\.o\.m|Webbkamera)/)?.[1]||'',p=t.match(/Nedfart Status(.*?)Pistkarta/)?.[1]||'',n=(s,re)=>(s.match(re)||[]).length;return{liftar:[n(l,/Öppet/g),n(l,/\d\.\d\d-\d/g)],pister:[n(p,/Öppet/g),n(p,/\d+\. [A-ZÅÄÖ]/g)]}}},
  romme:{namn:'Romme Alpin',u:'https://www.rommealpin.se/sv/romme-idag',las:t=>({pister:par(t,/Öppna nedfarter:? (\d+) ?(?:\/|av) ?(\d+)/i),liftar:par(t,/Öppna liftar:? (\d+) ?(?:\/|av) ?(\d+)/i),djup:tal(t,/Snödjup (\d+)/i),ospec:1})},
  himmelfjall:{namn:'Idre Himmelfjäll',u:'https://www.idrehimmelfjall.se/',las:t=>({pister:par(t,/Pister (\d+) ?\/ ?(\d+)/),liftar:par(t,/Liftar (\d+) ?\/ ?(\d+)/),djup:tal(t,/Snödjup - Pist (\d+) cm/),terrang:tal(t,/Snödjup - Terräng (\d+) cm/)}),re:/Fjällfallet \S+ Uppdaterad\s*:\s*/}
 };

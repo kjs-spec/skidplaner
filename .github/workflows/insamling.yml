@@ -28,8 +28,6 @@ jobs:
         run: sleep $((RANDOM % 240))
       - run: node insamling/test.mjs
       - run: node insamling/hamta.mjs ut
-      - run: node insamling/prova.mjs ut
-        continue-on-error: true
       - name: Publicera till grenen data
         env:
           TOKEN: ${{ github.token }}
