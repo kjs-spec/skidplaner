@@ -5,6 +5,7 @@ Webbapp med 241 alpina skidanläggningar i Sverige och de 20 största skidortern
 - `data.js` och `norge.js`: alla fasta uppgifter om orterna. Ändra priser, datum och texter här.
 - `bokning.js`: bokningslänkar, UTM-märkning och affiliate.
 - `lage.js`: skidförhållanden, väder och datakvalitet.
+- `gang.js`: omröstningen "Vart ska vi åka?". Databasen ligger i Supabase och skapas av `databas/uppsattning.sql`.
 - `guider.js`: reseguiden. Kör `bygg.py` efter ändring.
 - `plan.js`: "Sätt ihop min skidresa" och matchningen.
 - `app.js`: övriga funktioner. `index.html`: sida och utseende.

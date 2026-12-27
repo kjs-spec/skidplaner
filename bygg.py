@@ -20,6 +20,7 @@ def sida(mapp,T,D,vy,attr='',byt=(),ld=None):
     os.makedirs(mapp,exist_ok=True);open(mapp+'/index.html','w',encoding='utf8').write(t);sidor.append(mapp+'/')
 fr=re.findall(r'<h3>([^<]*\?)</h3><p>(.*?)</p>',MALL[MALL.index('id="v-planera"'):MALL.index('id="v-resultat"')])
 sida('satt-ihop-min-skidresa','Hitta din perfekta skidresa – jämför skidorter i Sverige och Norge | Skidplaner.se','Svara på några frågor om restid, budget, fallhöjd och nivå, så får du skidorterna i Sverige och Norge som passar dig bäst, med matchning i procent.','planera',ld={'@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in fr]})
+sida('vart-ska-vi-aka','Vart ska vi åka? Rösta om skidresan | Skidplaner.se','Välj några skidorter, skicka länken och låt familjen eller kompisgänget rösta. Se restiden för alla. Gratis och utan konto.','gang')
 # sidor med dagsläget: listan fylls med aktuella uppgifter i webbläsaren, texten förklarar hur den ska läsas
 rub=re.search(r'<div id="lgh">.*?</div>',MALL).group(0)
 def lage(mapp,T,D,h,ing,sort,land,txt):

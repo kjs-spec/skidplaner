@@ -104,7 +104,7 @@ function planBind(){const F=$('#pf');
  $('#prs').onclick=e=>{const b=e.target.closest('button,a');if(!b)return;const d=b.dataset,p=plan();
   if(d.lossa){p.mjuk=[...new Set([...p.mjuk,d.lossa])];keep();return resultat()}
   if(d.steg){psteg=+d.steg;location.hash='planera';return}
-  if(d.fler){pmax+=12;return resultat()}
+  if(d.fraga)return gfraga(d.fraga.split(','),p.barn=='ja'?'familj':'kompis');if(d.fler){pmax+=12;return resultat()}
   if(d.jmf){const std=['are,lindvallen,idre-fjall','trysil,hemsedal,hafjell'];if(std.includes(S.cmp.join()))S.cmp=[];const h=S.cmp.includes(d.jmf);if(!h&&S.cmp.length>3)return toast('Du kan jämföra fyra orter. Ta bort en först.');S.cmp=h?S.cmp.filter(i=>i!=d.jmf):[...S.cmp,d.jmf];keep();jam();$$('[data-jmf]').forEach(x=>jknapp(x));jrad();return}
   if(d.resa){const l=iland(d.resa),t=S.trip;t.days=p.dagar;if(l==LD){t.o=d.resa;keep();resa();location.hash='resa'}else{if(NO)SE.o=d.resa;else S.no={...S.no,o:d.resa};keep();location.href=adr(l)+'#resa'}}
   if(d.bok&&window.goatcounter?.count)window.goatcounter.count({path:'bokning/'+d.bok,title:'Klick på bokning',event:true})}}
@@ -127,7 +127,7 @@ function resultat(){const p=plan();if(!p.klar){$('#prs').innerHTML='<h1>Sätt ih
  $('#prs').innerHTML=`<h1>${L.length?`Dina bästa skidorter`:'Ingen ort klarar alla krav'}</h1><p role="status">${L.length} av ${m.av} orter klarar dina krav. Restid från ${esc(fran())}.</p>
  <div class="pv"><div><h2>Krav</h2><div class="ch">${kr0.length?kr0.map(k=>ch(k,k=='land'?namn(k,p[k]):PKRAV[k]+': '+namn(k,p[k]).toLowerCase())).join(''):'<span class="mu">Inga</span>'}</div><p class="mu sm">Orter som inte klarar kraven visas inte.</p></div><div><h2>Önskemål</h2><div class="ch">${on.map(a=>ch(...a)).join('')}</div><p class="mu sm">Påverkar matchningen i procent. Tryck för att ändra.</p></div></div>
  ${p.satt=='flyg'?'<p class="im">Uppgifter om flyg finns inte i databasen, så ditt val av flyg påverkar inte resultatet. Restiden gäller bil.</p>':p.satt=='tag'?'<p class="im">Restiden gäller bil. Tider för tåg och buss finns inte i databasen, men orter med tågstation nära får högre matchning.</p>':''}
- <div class="ml0">${L.slice(0,pmax).map(kort).join('')}</div>${L.length>pmax?'<p><button class="b" data-fler="1">Visa fler</button></p>':''}
+ ${L.length>1?`<div class="gcta"><div><b>Ska ni åka flera?</b><span>Låt alla rösta på de bästa orterna.</span></div><button class="b p" data-fraga="${L.slice(0,4).map(x=>x.r.id).join()}">Fråga gänget</button></div>`:''}<div class="ml0">${L.slice(0,pmax).map(kort).join('')}</div>${L.length>pmax?'<p><button class="b" data-fler="1">Visa fler</button></p>':''}
  ${L.length<4?lossa(L.length?los:(los.length?los:hin),L.length?'Vill du se fler? Lätta på ett krav:':'Prova att lätta på ett krav:'):''}
  ${m.saknar.length?`<details><summary>${m.saknar.length} ${m.saknar.length==1?'ort kan passa, men uppgift':'orter kan passa, men uppgifter'} saknas</summary><p class="mu sm">Vi kan inte bekräfta att de klarar kraven, därför får de ingen matchning.</p><ul>${m.saknar.sort((a,b)=>a.r.q-b.r.q||(b.r.fh||0)-(a.r.fh||0)).slice(0,60).map(({r,k})=>`<li><a href="#${r.id}">${r.n}</a> <span class="mu">${k.map(x=>PKRAV[x].toLowerCase()).join(' och ')} saknas</span></li>`).join('')}</ul></details>`:''}
  ${m.stangda?`<p class="mu sm">${m.stangda} anläggningar är inte med eftersom det är osäkert om de är öppna.</p>`:''}<p><button class="b" data-steg="0">Ändra svaren</button></p>`;jrad()}
