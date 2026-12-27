@@ -3,7 +3,7 @@ const slug=s=>s.toLowerCase().replace(/[åä]/g,'a').replace(/ö/g,'o').replace(
 const R=RAW.split('\n').map(l=>{const a=l.split('|'),n=v=>v===''?null:+v;return{n:a[0],id:slug(a[0]),k:a[1],l:a[2],lat:+a[3],lon:+a[4],li:n(a[5]),ba:n(a[6]),fh:n(a[7]),to:n(a[8]),sn:a[9],u:a[10]=='U',web:a[11],q:9,t:[],...G[a[0]],l:a[2]}});
 const by=Object.fromEntries(R.map(r=>[r.id,r]));
 const LIVE=/\.github\.io$|^localhost$|^127\./.test(location.hostname);
-let S={city:'Göteborg',fav:[],cmp:['skibikehike-ulricehamn','isaberg','kungsberget'],trip:{o:'salen',days:6,vux:2,ung:2,bo:1800,hy:250,mat:900,mil:25},ck:{}};
+let S={city:'Göteborg',fav:[],cmp:['are','lindvallen','idre-fjall'],trip:{o:'salen',days:6,vux:2,ung:2,bo:1800,hy:250,mat:900,mil:25},ck:{}};
 try{S={...S,...JSON.parse(localStorage.skidplaner||localStorage.skidguiden||'{}')}}catch(e){}
 const keep=()=>{try{localStorage.skidplaner=JSON.stringify(S)}catch(e){}};
 if(!CITY[S.city])S.city='Göteborg';if(!by[S.trip.o])S.trip.o='lindvallen';S.cmp=S.cmp.filter(i=>by[i]);
@@ -18,7 +18,7 @@ let tt;const toast=t=>{$('#to').textContent=t;$('#to').hidden=false;clearTimeout
 /* ---- karta: egen vektorkarta, eller Leaflet med pistlager när sidan ligger på egen adress ---- */
 const X=lon=>(lon-10.5)*46,Y=lat=>(69.3-lat)*100,NS='http://www.w3.org/2000/svg';
 const pth=a=>'M'+a.map(p=>X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('L')+'z';
-const col=r=>r.id=='skibikehike-ulricehamn'?'var(--red)':r.u?'var(--mu)':'var(--blu)';
+const col=r=>r.u?'var(--mu)':'var(--blu)';
 class VK{
  constructor(el,cb){this.el=el;this.cb=cb;el.innerHTML='';const s=this.s=document.createElementNS(NS,'svg');s.setAttribute('class','m');s.innerHTML=`<path class="la" d="${pth(LAND)}${ISL.map(pth).join('')}"/><path class="lk" d="${LAKE.map(pth).join('')}"/><g></g>`;el.append(s);this.g=$('g',s);
   const z=document.createElement('div');z.className='zo';z.innerHTML='<button aria-label="Zooma in">+</button><button aria-label="Zooma ut">−</button><button aria-label="Visa hela Sverige">⤢</button>';el.append(z);const b=$$('button',z);b[0].onclick=()=>this.zoom(.6);b[1].onclick=()=>this.zoom(1.7);b[2].onclick=()=>this.all();
@@ -38,7 +38,7 @@ class VK{
  at(r,sp){this.v=[X(r.lon)-sp/2,Y(r.lat)-sp/2,sp,sp];this.fix();this.draw()}
  set(p,home){this.p=[...p].sort((a,b)=>a.q-b.q);this.home=home;this.fix();this.draw()}
  draw(){if(!this.p||!this.el.clientWidth)return;this.s.setAttribute('viewBox',this.v.map(n=>n.toFixed(2)).join(' '));const k=this.k(),bx=[],o=[];
-  for(const r of this.p){const x=(X(r.lon)-this.v[0])/k,y=(Y(r.lat)-this.v[1])/k;if(x<-20||y<-20||x>this.el.clientWidth+20||y>this.el.clientHeight+20)continue;const big=r.id==this.home||r.q<3||r.id=='skibikehike-ulricehamn',R0=big?7:4.5,w=r.n.length*6.9+10;let left=x+w+12>this.el.clientWidth,a=left?[x-w-8,y-8,w,17]:[x+8,y-8,w,17],lab='';
+  for(const r of this.p){const x=(X(r.lon)-this.v[0])/k,y=(Y(r.lat)-this.v[1])/k;if(x<-20||y<-20||x>this.el.clientWidth+20||y>this.el.clientHeight+20)continue;const big=r.id==this.home||r.q<3,R0=big?7:4.5,w=r.n.length*6.9+10;let left=x+w+12>this.el.clientWidth,a=left?[x-w-8,y-8,w,17]:[x+8,y-8,w,17],lab='';
    if((k<.35||r.q<5)&&!bx.some(b=>a[0]<b[0]+b[2]&&a[0]+a[2]>b[0]&&a[1]<b[1]+b[3]&&a[1]+a[3]>b[1])){bx.push(a);lab=`<text x="${left?-R0-4:R0+4}" y="4" ${left?'text-anchor="end"':''}>${r.n}</text>`}
    bx.push([x-5,y-5,10,10]);
    o.push(`<g class="pin" data-id="${r.id}" transform="translate(${X(r.lon)} ${Y(r.lat)}) scale(${k})"><circle r="17" fill="transparent" style="stroke:none"/><circle r="${R0}" style="fill:${col(r)}"/>${lab}</g>`)}
@@ -52,17 +52,16 @@ class LK{
   this.g=L.layerGroup().addTo(m);this.all();new ResizeObserver(()=>el.clientWidth&&m.invalidateSize()).observe(el)}
  all(){this.m.fitBounds([[55.3,11],[68.6,23.8]])}
  at(r,sp){this.m.setView([r.lat,r.lon],sp<20?14:10)}
- set(p,home){this.g.clearLayers();[...p].reverse().forEach(r=>{const big=r.id==home||r.q<3||r.id=='skibikehike-ulricehamn';window.L.circleMarker([r.lat,r.lon],{radius:big?9:6,color:'#fff',weight:2,fillColor:cv(col(r)),fillOpacity:1}).bindTooltip(r.n,{className:'lt'}).on('click',()=>this.cb&&this.cb(r)).addTo(this.g)})}}
+ set(p,home){this.g.clearLayers();[...p].reverse().forEach(r=>{const big=r.id==home||r.q<3;window.L.circleMarker([r.lat,r.lon],{radius:big?9:6,color:'#fff',weight:2,fillColor:cv(col(r)),fillOpacity:1}).bindTooltip(r.n,{className:'lt'}).on('click',()=>this.cb&&this.cb(r)).addTo(this.g)})}}
 async function mk(el,cb){if(LIVE)try{await leaf();return new LK(el,cb)}catch(e){}return new VK(el,cb)}
 /* ---- hitta ---- */
 $('#cn').textContent=R.length;
 (()=>{const P=R.filter(r=>r.q<3&&r.to).sort((a,b)=>a.lat-b.lat),W=1500,H=300,st=(W-110)/(P.length-1),y=m=>262-m*.158;let h='',tx='',lx=-99;
- P.forEach((r,i)=>{const x=55+i*st,t=y(r.to),b=y(r.to-r.fh),w=30+r.to*.035,f=(b-t)/(262-t),L=(a,s)=>`${(x+s*w*a).toFixed(1)}`;const me=r.id=='skibikehike-ulricehamn';
- h+=`<a href="#${r.id}" data-id="${r.id}" aria-label="${r.n}, topp ${r.to} meter, fallhöjd ${r.fh} meter"><path class="ba" ${me?'style="fill:#c42a18"':''} d="M${x-w} 262L${x} ${t.toFixed(1)}L${x+w} 262z"/><path class="pk" d="M${x} ${t.toFixed(1)}L${L(f,1)} ${b.toFixed(1)}l${(-w*f*.5).toFixed(1)} -5 ${(-w*f*.5).toFixed(1)} 6 ${(-w*f*.5).toFixed(1)} -6L${L(f,-1)} ${b.toFixed(1)}z"/><path class="sk" d="M${x} ${t.toFixed(1)}L${L(f,1)} ${b.toFixed(1)}l${(-w*f*.5).toFixed(1)} -5z"/><path class="ou" d="M${x-w} 262L${x} ${t.toFixed(1)}L${x+w} 262"/></a>`;if(me||(x-lx>82&&P[i+1]?.id!='skibikehike-ulricehamn')){lx=x;tx+=`<text x="${x}" y="${(t-8).toFixed(1)}" text-anchor="middle" pointer-events="none">${r.n.replace('SkiBikeHike ','').split(' och ')[0]}</text>`}});h+=tx;
+ P.forEach((r,i)=>{const x=55+i*st,t=y(r.to),b=y(r.to-r.fh),w=30+r.to*.035,f=(b-t)/(262-t),L=(a,s)=>`${(x+s*w*a).toFixed(1)}`;
+ h+=`<a href="#${r.id}" data-id="${r.id}" aria-label="${r.n}, topp ${r.to} meter, fallhöjd ${r.fh} meter"><path class="ba" d="M${x-w} 262L${x} ${t.toFixed(1)}L${x+w} 262z"/><path class="pk" d="M${x} ${t.toFixed(1)}L${L(f,1)} ${b.toFixed(1)}l${(-w*f*.5).toFixed(1)} -5 ${(-w*f*.5).toFixed(1)} 6 ${(-w*f*.5).toFixed(1)} -6L${L(f,-1)} ${b.toFixed(1)}z"/><path class="sk" d="M${x} ${t.toFixed(1)}L${L(f,1)} ${b.toFixed(1)}l${(-w*f*.5).toFixed(1)} -5z"/><path class="ou" d="M${x-w} 262L${x} ${t.toFixed(1)}L${x+w} 262"/></a>`;if(x-lx>82){lx=x;tx+=`<text x="${x}" y="${(t-8).toFixed(1)}" text-anchor="middle" pointer-events="none">${r.n.replace('SkiBikeHike ','').split(' och ')[0]}</text>`}});h+=tx;
  $('#rng').innerHTML=`<svg viewBox="0 0 ${W} ${H}"><rect y="258" width="${W}" height="42" fill="#0f3a56"/>${h}<text class="g" x="20" y="284">Söder</text><text class="g" x="${W-20}" y="284" text-anchor="end">Norr</text></svg>`})();
 function liftkarta(){const c=Math.cos(57.82*Math.PI/180),px=p=>[(p[0]-13.4045)*c*60000+20,(57.8243-p[1])*60000+24];
  return `<svg viewBox="0 0 390 385" role="img" aria-label="Liftarnas läge i Ulricehamn" style="width:100%;height:auto;background:var(--sea);border-radius:10px;display:block">${[...Array(9)].map((_,i)=>`<path d="M${40+i*42} 0Q${95+i*38} 190 ${120+i*36} 385" fill="none" stroke="var(--land)" stroke-width="2" opacity=".8"/>`).join('')}${SBH.map(([n,a,b],i)=>{const p=px(a),q=px(b),s=i<3;return `<path d="M${p}L${q}" stroke="var(--red)" stroke-width="3.500"/><circle cx="${p[0]}" cy="${p[1]}" r="5" fill="var(--ink)"/><circle cx="${q[0]}" cy="${q[1]}" r="5" fill="var(--ink)"/><text x="${s?p[0]+10:n=='Vist'?p[0]-62:(p[0]*.45+q[0]*.55)+8}" y="${s?p[1]+5:n=='Vist'?p[1]+8:(p[1]*.45+q[1]*.55)-9}" style="font:700 13px Overpass,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--sea);stroke-width:4px">${n}</text>`}).join('')}</svg><p class="mu sm">Liftarna i rätt läge, dalstationerna till höger. Norr är uppåt. Data © OpenStreetMap, ODbL.</p>`}
-$('#sbh').innerHTML=(()=>{const r=by['skibikehike-ulricehamn'];return `<div><h2>${r.n}</h2><p>${r.x}</p><div class="num"><div><b>8</b><span>backar</span></div><div><b>7</b><span>liftar</span></div><div><b>480 kr</b><span>dag, vuxen, förbokat</span></div></div><p>${nu()}</p><div class="row"><a class="b p" href="#${r.id}">Allt om SkiBikeHike</a>${ext('https://skibikehike.se/skidor/pistkarta/','Pistkarta')}</div></div><div>${liftkarta()}</div>`})();
 function nu(){const d=new Date(),y=d.getFullYear(),m=d.getMonth()+1,g=d.getDate(),v=d.getDay(),t=y*1e4+m*100+g;if(t<20261221||t>20270331)return 'Se öppettiderna innan du åker.';
  if(t==20261224)return '<b>I dag, julafton: stängt.</b>';const lov=t<=20270110||(t>=20270215&&t<=20270228);if(!lov&&(v==1||v==2))return '<b>I dag: stängt</b> enligt ordinarie öppettider.';
  const kv=(v==3||v==5)&&![20261223,20261225,20270101].includes(t);return `<b>I dag: 9–${kv?20:16}</b> enligt ordinarie öppettider. Väder och snö kan ändra dem.`}
@@ -92,7 +91,7 @@ function jam(){$('#jv').innerHTML=S.cmp.map(i=>`<button class="b" data-rm="${i}"
  const c=S.cmp.map(i=>by[i]),rw=[['Fallhöjd',r=>nn(r.fh,' m')],['Toppen över havet',r=>nn(r.to,' m')],['Backar',r=>nn(r.ba)],['Liftar',r=>nn(r.li)],['Konstsnö',r=>r.sn=='J'?'Ja':r.sn=='N'?'Nej':'Okänt'],['Dagskort vuxen',r=>r.d?kr(r.d):'Okänt'],['Sex dagar vuxen',r=>r.v?kr(r.v):'Okänt'],['Säsong',r=>r.p||'Okänt'],['Från '+S.city,r=>`${nf(km(r)/10)} mil, cirka ${tid(km(r))}`],['Passar',r=>r.t.map(t=>T[t]).join(', ')||'Lokal backe']];
  $('#jt').innerHTML=c.length?`<div class="tw"><table><thead><tr><td></td>${c.map(r=>`<th scope="col"><a href="#${r.id}">${r.n}</a></th>`).join('')}</tr></thead><tbody>${rw.map(([t,f])=>`<tr><th scope="row">${t}</th>${c.map(r=>`<td>${f(r)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<p>Lägg till en ort för att börja jämföra.</p>'}
 $('#jv').onclick=e=>{const b=e.target.closest('[data-rm]');if(b){S.cmp=S.cmp.filter(i=>i!=b.dataset.rm);keep();jam()}};$('#jv').onchange=e=>{const v=e.target.value;if(v&&!S.cmp.includes(v)){S.cmp.push(v);keep()}jam()};
-const bars=(a,f,u)=>{const m=Math.max(...a.map(f));return a.map(r=>`<div class="br"><a href="#${r.id}">${r.n}</a><i style="width:${f(r)/m*100}%;${r.id=='skibikehike-ulricehamn'?'background:var(--red)':''}"></i><b>${nf(f(r))} ${u}</b></div>`).join('')};
+const bars=(a,f,u)=>{const m=Math.max(...a.map(f));return a.map(r=>`<div class="br"><a href="#${r.id}">${r.n}</a><i style="width:${f(r)/m*100}%;"></i><b>${nf(f(r))} ${u}</b></div>`).join('')};
 $('#pb').innerHTML=bars(R.filter(r=>r.d).sort((a,b)=>a.d-b.d),r=>r.d,'kr');$('#ps').innerHTML='Källor: '+src(['fr','om','sp']);$('#fb').innerHTML=bars(R.filter(r=>r.fh).sort((a,b)=>b.fh-a.fh).slice(0,20),r=>r.fh,'m');
 /* ---- fakta ---- */
 $('#fn').innerHTML=FAKTA.map(f=>`<a href="#f-${f.id}">${f.n}</a>`).join('');
