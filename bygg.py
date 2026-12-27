@@ -11,7 +11,7 @@ def sida(mapp,T,D,vy,attr='',byt=(),ld=None):
     def r(a,b):
         nonlocal t
         assert t.count(a)==1,(mapp,a);t=t.replace(a,b)
-    t=re.sub(r'<title>.*?</title>',lambda m:'<base href="../"><title>'+T+'</title>',t,count=1)
+    t=re.sub(r'<title>.*?</title>',lambda m:'<base href="'+'../'*(mapp.count('/')+1)+'"><title>'+T+'</title>',t,count=1)
     t=re.sub(r'<meta name="description" content="[^"]*">',lambda m:'<meta name="description" content="'+D+'"><meta property="og:title" content="'+T+'"><meta property="og:description" content="'+D+'"><meta property="og:type" content="website"><meta property="og:url" content="'+BAS+mapp+'/"><meta property="og:image" content="'+BAS+'img/sverige-2.jpg">',t,count=1)
     r('<link rel="canonical" href="'+BAS+'">','<link rel="canonical" href="'+BAS+mapp+'/">')
     r('<body>','<body data-vy="'+vy+'" class="pl0"'+attr+'>');r('<div id="v-start">','<div id="v-start" hidden>');r('<div id="v-'+vy+'" hidden>','<div id="v-'+vy+'">')
@@ -50,5 +50,11 @@ lista('storst-fallhojd','Störst fallhöjd – skidorter i Sverige och Norge | S
 B=sorted([r for r in R if 'barn' in r['t']],key=lambda r:(r['land']!='se',-(r['ba'] or 0)))
 sista=B[:30]
 lista('skidorter-for-barn','Skidorter för barnfamiljer i Sverige och Norge | Skidplaner.se','Skidorter i Sverige och Norge som brukar passa barnfamiljer, med antal backar, fallhöjd och pris på liftkort.','Skidorter för barnfamiljer','Orter som är utpekade som familjevänliga i vår databas. Svenska först, sedan norska, med flest backar överst.',sista,lambda r:f'<b>{bk(r)}</b>, {nf(r["fh"]) if r["fh"] else "okänd"} m fallhöjd'+(f', liftkort från {r["d"]} kr' if r.get('d') else ''),[('Tänk på det här med barn','Kontrollera barnområde, skidskola och om små barn åker gratis hos orten. Bo gärna nära backen, det gör pauserna enklare.')])
+# reseguiden: färdig text i sidorna
+G=json.loads(subprocess.check_output(['node','orter.mjs','guider']))
+tom='<div id="v-%s"><section><div class="w" id="%s">'
+sida('guide','Reseguide för skidresan i Sverige och Norge | Skidplaner.se','Reseguider för skidresan: tåg och bil till fjällen, liftkort och budget, offpist och laviner, skidresa med barn och säkerhet i backen.','guider',byt=[(tom%('guider','gdo'),tom%('guider','gdo')+G['o'])])
+for g in G['g']:
+    sida('guide/'+g['slug'],g['n']+' | Skidplaner.se',g['i'],'guide',f' data-guide="{g["id"]}"',[(tom%('guide','gda'),tom%('guide','gda')+g['h'])],{'@type':'Article','headline':g['n'],'description':g['i'],'image':BAS+g['b'],'dateModified':'2026-12-27','inLanguage':'sv','author':{'@type':'Organization','name':'Skidplaner.se'},'mainEntityOfPage':BAS+'guide/'+g['slug']+'/'})
 open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BAS}{u}</loc></url>' for u in sidor)+'</urlset>\n')
 print(len(sidor),'sidor',len(P),'med pris',len(B),'för barn')
