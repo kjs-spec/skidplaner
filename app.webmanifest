@@ -1,0 +1,17 @@
+{
+ "id": "./",
+ "name": "Skidplaner.se",
+ "short_name": "Skidplaner",
+ "description": "Planera skidresan i Sverige och Norge: väder, snö, öppna pister och jämförelser.",
+ "lang": "sv",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#ffffff",
+ "icons": [
+  {"src": "img/ikon-192.png", "sizes": "192x192", "type": "image/png"},
+  {"src": "img/ikon-512.png", "sizes": "512x512", "type": "image/png"},
+  {"src": "img/ikon-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ]
+}
