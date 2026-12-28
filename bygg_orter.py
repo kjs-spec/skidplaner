@@ -5,7 +5,7 @@ import http.server,threading,functools,json,os,sys
 from playwright.sync_api import sync_playwright
 H=functools.partial(http.server.SimpleHTTPRequestHandler,directory='.');http.server.SimpleHTTPRequestHandler.log_message=lambda*a:None
 s=http.server.ThreadingHTTPServer(('127.0.0.1',8199),H);threading.Thread(target=s.serve_forever,daemon=True).start()
-EGNA={'stoten':('img/stoten-1.jpg','50% 45%'),'hemsedal':('img/hemsedal-1.jpg','50% 55%')}
+EGNA={'trysil':('img/trysil-1.jpg','50% 45%'),'stoten':('img/stoten-1.jpg','50% 45%'),'hemsedal':('img/hemsedal-1.jpg','50% 55%')}
 JS='''()=>R.map(r=>({id:r.id,n:r.n,k:r.k,l:r.l,lat:r.lat,lon:r.lon,u:!!r.u,land:LD,plats:(r.k==r.n||r.k==r.l?r.l:r.k+', '+r.l)+', '+LN,
  text:[r.x,ME[r.n],om(r)].filter(Boolean),kort:r.x||`${r.n.split(',')[0]} i ${r.l}${r.ba?`, ${r.ba==1?'en backe':r.ba+' backar'}`:''}${r.fh?` och ${r.fh} meters fallhöjd`:''}. Se väder, snö, pistkarta, boende och restid.`,
  fakta:[['Fallhöjd',r.fh&&nf(r.fh)+' m'],['Topp',r.to&&nf(r.to)+' m över havet'],['Backar',r.ba],['Liftar',r.li],['Säsong',r.p],['Liftkort från',r.d&&kr(r.d)]].filter(x=>x[1]).map(x=>[x[0],String(x[1])]),
