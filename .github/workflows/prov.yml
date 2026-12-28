@@ -1,0 +1,4 @@
+name: Prov
+on: {push: {branches: [prov]}}
+permissions: {contents: read}
+jobs: {p: {runs-on: ubuntu-latest, steps: [{uses: actions/checkout@v4}, {run: node prov.mjs}]}}
