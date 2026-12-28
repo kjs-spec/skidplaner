@@ -2,7 +2,7 @@
 """Skapar undersidorna för sökmotorer och sitemap.xml ur index.html och ortsdatabasen. Kör efter varje ändring: python3 bygg.py (kräver node).
 Byt BAS när domänen skidplaner.se är kopplad (och canonical i index.html)."""
 import re,os,json,subprocess
-BAS='https://kjs-spec.github.io/skidplaner/'
+BAS='https://skidplaner.se/'
 MALL=open('index.html',encoding='utf8').read()
 # undersidorna delar en stilfil, så att de blir små
 VER=re.search(r'app\.js\?v=(\d+)',MALL).group(1);STIL=re.search(r'<style>\n(.*?)</style>',MALL,re.S).group(1).replace('url(img/','url(../img/')
