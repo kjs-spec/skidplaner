@@ -3,7 +3,7 @@
 import fs from'node:fs';import path from'node:path';import{fileURLToPath}from'node:url';import vm from'node:vm';
 import * as fnugg from'./leverantorer/fnugg.mjs';import * as met from'./leverantorer/met.mjs';import * as smhi from'./leverantorer/smhi.mjs';import * as egen from'./leverantorer/egen.mjs';
 export const LEV={fnugg,egen};/* ny leverantör för pister, liftar och snö: lägg till modulen här och peka på den i kallor.json */
-const ROT=path.join(path.dirname(fileURLToPath(import.meta.url)),'..'),UA='Skidplaner.se/1.0 (+https://kjs-spec.github.io/skidplaner/)';
+const ROT=path.join(path.dirname(fileURLToPath(import.meta.url)),'..'),UA='Skidplaner.se/1.0 (+https://skidplaner.se/)';
 /* orterna läses ur webbplatsens egen databas */
 export function orter(){const las=f=>fs.readFileSync(path.join(ROT,f),'utf8'),app=las('app.js'),rad=app.slice(app.indexOf('const slug='),app.indexOf('/* ---- land'))+app.slice(app.indexOf('const rad='),app.indexOf('const ALLA='));
  return vm.runInNewContext(las('data.js')+las('norge.js')+rad+';JSON.stringify([...rad(RAW,G).map(r=>({...r,land:"se"})),...rad(NRAW,NG).map(r=>({...r,land:"no"}))].map(({id,n,lat,lon,to,fh,ba,li,u,land,k,l,d,t})=>({id,n,lat,lon,to,fh,ba,li,u,land,k,l,d,t})))',{}).valueOf()}
@@ -35,7 +35,7 @@ async function main(){
  await kor('met',()=>met.hamta(R,C.met,hj));
  const O={},D={};for(const r of R){const k=kal[r.id],lev=k&&C.lev[k.typ]?.[k.id],sv=C.smhi.val?.[r.id],serie=sv&&C.smhi.serie?.[sv.st],v=C.met[r.id];
   const arg={lev,typ:k?.typ,man:man[r.id],vader:v,smhiV:sv,serie,hist:H[r.id],nuTid};let o=byggOrt(r,arg);if(lev)for(const x of['status','sno'])if(o[x]&&o[x].source!='manuell')o[x].last_updated=new Date(lev.h).toISOString();
-  skrivHistorik(H,r.id,o,dag);O[r.id]=o;D[r.id]={dagar:v?.dagar,liftar:lev?.liftar?.length?lev.liftar:undefined,serie:serie?.slice(-45),hist:H[r.id]?.slice(-60)}}
+  skrivHistorik(H,r.id,o,dag);O[r.id]=o;D[r.id]={dagar:v?.dagar,liftar:lev?.liftar?.length?lev.liftar:undefined,pister:lev?.pister?.length?lev.pister:undefined,serie:serie?.slice(-45),hist:H[r.id]?.slice(-60)}}
  LOGG.rader=LOGG.rader.slice(0,250);const kallor={met:met.info,smhi:smhi.info};for(const[k,l]of Object.entries(LEV))kallor[k]=l.info;for(const k in kallor)kallor[k]={...kallor[k],ok:LOGG.kallor[k]?.ok||null,fel:LOGG.kallor[k]?.fel||null};
  delete kallor.egen;Object.assign(kallor,egen.kallor(C.lev.egen,Object.values(kal).filter(x=>x.typ=='egen').map(x=>x.id)));
  skriv('lage.json',{generated:iso,kallor,orter:O});skriv('detalj.json',{generated:iso,orter:D});skriv('historik.json',H);skriv('cache.json',C);skriv('logg.json',LOGG);
