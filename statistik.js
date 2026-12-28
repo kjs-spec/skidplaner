@@ -7,7 +7,8 @@ function mat(path,title,varje){const g=window.goatcounter;if(!g)return;const v={
 function statKlar(){const g=window.goatcounter;g.bind_events?.();statko.splice(0).forEach(v=>g.count(v))}
 const statland=r=>r.os?'norge':'sverige';
 /* länkar som ritas om av sidan: ett enda lyssnarpar för hela dokumentet, så att inget räknas dubbelt */
-const statklick=e=>{if(e.type=='auxclick'&&e.button!=1)return;const a=e.target.closest?.('a[href^="#"],[data-fraga]');if(!a||a.dataset.goatcounterClick)return;
+const statklick=e=>{if(e.type=='auxclick'&&e.button!=1)return;const k=e.target.closest?.('[data-bok]');if(k){const[i,v]=k.dataset.bok.split('/');return mat('bokning/'+k.dataset.bok,`Bokning: ${alt[i].n}, ${BNA[v].toLowerCase()}`)}
+ const a=e.target.closest?.('a[href^="#"],[data-fraga]');if(!a||a.dataset.goatcounterClick)return;
  if(a.dataset.fraga)return mat('vart_ska_vi_aka/resultat','Vart ska vi åka? från planerarens resultat');
  const h=a.getAttribute('href').slice(1),r=alt[h];if(r)return mat(`oppna_skidort/${statland(r)}/${r.id}`,`Öppna skidort: ${r.n} (${r.os?'Norge':'Sverige'})`);
  if(h=='planera')mat('start_skidresa/ovrigt','Sätt ihop min skidresa, övriga länkar');else if(h=='lage')mat('aktuella_skidforhallanden/ovrigt','Aktuella skidförhållanden, övriga länkar');else if(h=='gang'&&!a.closest('#v-gang'))mat('vart_ska_vi_aka/ovrigt','Vart ska vi åka?, övriga länkar')};
