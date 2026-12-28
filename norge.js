@@ -88,7 +88,7 @@ for(const [id,b,txt,av,lic,pos] of [
 ['sogn-skisenter',CM('d/d9','Sogn_skisenter_2022-2.jpg'),'Vid liften i Sogn Skisenter','Bjørn Erik Pedersen, Wikimedia Commons','CC BY-SA 4.0','50% 75%'],
 ['sirdal',CM('1/10','Sirdal_skiloeyper.jpg'),'Skidspår i Sirdal','Ronny B. Hagen, Wikimedia Commons','CC BY-SA 2.0','50% 55%'],
 ['tyin-filefjell',CM('3/32','Delicate_ski_trail_down_Storutladalen.jpg'),'Skidspår i Jotunheimen, en bit norr om Tyin-Filefjell','Frankemann, Wikimedia Commons','CC BY-SA 4.0','50% 40%'],
-['trysil',['https://live.staticflickr.com/65535/52199724686_36f7eef8f0_b.jpg','https://www.flickr.com/photos/skistar/52199724686/'],'Morgon i Trysil','Ola Matsson/SkiStar, Flickr','CC BY-NC-ND 2.0','1024/683'],
+['trysil',['img/trysil-1.jpg',''],'Trysilfjellet från pisten','Skidplaner.se','','50% 45%'],
 ['hemsedal',['img/hemsedal-1.jpg',''],'Vinterfjäll i Hemsedal','Skidplaner.se','','50% 75%'],
 ['norefjell',PX(31190011,'scenic-winter-ski-slopes-in-norefjell-norway'),'Pisterna på Norefjell','Barnabas Davoti, Pexels','','50% 45%'],
 ['geilo',PX(28338187,'snowy-mountain-cabins-in-a-serene-winter-landscape'),'Stugor på fjället vid Geilo','Simon R. Minshall, Pexels','','50% 45%'],
@@ -96,4 +96,5 @@ for(const [id,b,txt,av,lic,pos] of [
 ])FOTO[id]={src:b[0],sida:b[1],txt,av,lic,pos,nd:lic.includes('ND')};
 /* omslag till landsvalet */
 const OMSL={se:{src:"img/sverige-2.jpg",sida:"",av:"Skidplaner.se",pos:"50% 38%",hp:"60% 32%"},no:{src:"img/norge.jpg?v=1",sida:"",av:"Skidplaner.se",pos:"50% 62%",hp:"50% 66%"}};
+FLER.trysil=[['img/trysil-3.jpg','Första svängarna i Trysil','Skidplaner.se'],['img/trysil-2.jpg','Vinterkväll i Trysil','Skidplaner.se']];
 FLER.hemsedal=[['img/hemsedal-2.jpg','Utsikt över fjället i Hemsedal','Skidplaner.se'],['img/hemsedal-3.jpg','Norrsken över Hemsedal','Skidplaner.se'],['https://live.staticflickr.com/65535/53106429824_3d2defa438_b.jpg','Skidåkning i Hemsedal','','Foto: <a href="https://www.flickr.com/photos/skistar/53106429824/" target="_blank" rel="noopener">SkiStar, Flickr</a>, <a href="https://creativecommons.org/licenses/by-nc-nd/2.0/" target="_blank" rel="noopener">CC BY-NC-ND 2.0</a>']];
