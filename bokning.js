@@ -36,7 +36,7 @@ bydalsfjallen:{boende:'https://www.bydalsfjallen.se/boende-bydalen/',liftkort:'h
 kittelfjall:{boende:'https://kittelfjall.com/bo/boende',liftkort:'https://kittelfjall.axess.shop/',hyra:'https://kittelfjall.axess.shop/sv/Rental'},
 hemavan:{boende:'https://boka.hemavan.nu/stays',liftkort:'https://hemavan.nu/skidakning/liftkort/',hyra:'https://hemavan.nu/skidakning/skidhyra/',skidskola:'https://hemavan.nu/skidakning/skidskola/'},
 tarnaby:{boende:'https://hemavan.nu/bo/',liftkort:'https://hemavan.nu/skidakning/liftkort/'},
-storlien:{boende:'https://boende.storlienhogfjallshotell.se/accommodation',hyra:'https://boka.storlienhogfjallshotell.se/sv/skiduthyrning',liftkort:'https://www.storlienhogfjallshotell.se/skipass.html',paket:'https://boende.storlienhogfjallshotell.se/package'},
+storlien:{boende:'https://boende.storlienhogfjallshotell.se/accommodation',liftkort:'https://www.storlienhogfjallshotell.se/skipass.html',paket:'https://boende.storlienhogfjallshotell.se/package'},
 trillevallen:{boende:'https://trillevallen.se/boende/',liftkort:'https://trillevallen.skiperformance.com/sv/',hyra:'https://trillevallen.se/boka/hyra-skidor-trillevallen/',skidskola:'https://trillevallen.se/boka/bokningsforfragan-skidskola/',paket:'https://trillevallen.se/utbud/skidresa-familjepaket/'},
 bjursas:{boende:'https://boka.bjursas.com/stays',liftkort:'https://www.bjursas.com/vinter/skidakning/skipass/',hyra:'https://www.bjursas.com/vinter/skidakning/skiduthyrning/',skidskola:'https://www.bjursas.com/vinter/skidakning/skidskola/'},
 klimpfjall:{boende:'https://klimpfjall.se/boende-for-din-fjallsemester/',paket:'https://klimpfjall.se/paket-erbjudanden/'},
