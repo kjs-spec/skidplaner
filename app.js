@@ -7,7 +7,7 @@ const LAGT=(()=>{try{return JSON.parse(localStorage.skidplaner||localStorage.ski
 const DORT=document.body.dataset.ort;$('#v-ort')?.remove();
 const LD=(()=>{const p=new URLSearchParams(location.search).get('land');return iland(HASH()||DORT)||(ALLA[p]?p:ALLA[LAGT.land]?LAGT.land:'se')})(),NO=LD=='no',AN=NO?'se':'no',R=ALLA[LD],GG=NO?NG:G,ME=NO?NMER:MER,LO=NO?NLOV:LOV,STAD=NO?NSTAD:CITY,LN=NO?'Norge':'Sverige';
 const by=Object.fromEntries(R.map(r=>[r.id,r]));
-const LIVE=/\.github\.io$|^localhost$|^127\./.test(location.hostname);
+const LIVE=/\.github\.io$|(^|\.)skidplaner\.se$|^localhost$|^127\./.test(location.hostname);
 let S={city:'Göteborg',fav:[],cmp:['are','stoten','trysil'],trip:{o:'salen',days:6,vux:2,ung:2,bo:1800,hy:250,mat:900,mil:25},ck:{}};
 S={...S,...LAGT};if(['are,lindvallen,idre-fjall','trysil,hemsedal,hafjell'].includes(S.cmp.join()))S.cmp=['are','stoten','trysil'];const SE={o:S.trip.o};if(NO){S.trip={...S.trip,o:S.no?.o||'trysil'}}S.land=LD;
 const keep=()=>{try{localStorage.skidplaner=JSON.stringify(NO?{...S,trip:{...S.trip,o:SE.o},no:{o:S.trip.o}}:S)}catch(e){}};
