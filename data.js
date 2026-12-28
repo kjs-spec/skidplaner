@@ -312,6 +312,8 @@ for(const [id,b,txt,av,lic,pos] of [
 ['duved-och-tegefjall',PX(15948354,'forest-and-hills-in-winter'),'Vinterutsikt i Åre','Pexels','','50% 62%'],
 ['hemavan',PX(36915432,'skiers-enjoying-winter-in-hemavan-sweden'),'Skidåkare i Hemavan','Pexels','','50% 62%'],
 ['idre-fjall',PX(32075082,'reindeer-in-snowy-tromso-landscape'),'Ren i vinterfjäll (genrebild från Tromsø, inte Idre)','Efrem Efre, Pexels','','50% 34%'],
+['idre-himmelfjall',['https://live.staticflickr.com/151/436835534_43863610b6_b.jpg','https://www.flickr.com/photos/mprinke/436835534/'],'Vinter på Städjan, fjället nära Idre Himmelfjäll','m.prinke, Flickr','CC BY-SA 2.0','50% 36%'],
+['orsa-gronklitt',['https://live.staticflickr.com/7018/6831861449_02903cd58e_b.jpg','https://www.flickr.com/photos/andreasivarsson/6831861449/'],'Vinter i Orsa Grönklitt','Andreas Ivarsson, Flickr','CC BY 2.0','50% 55%'],
 ['branas',PX(30185568,'scenic-winter-landscape-in-branas-sweden'),'Stugor i Branäs','Pexels','','50% 74%'],
 ['bjorkliden',PX(31867125,'crescent-moon-over-snowy-abisko-mountains'),'Lapporten, sedd från Abisko','Francis Joseph Serina, Pexels','','50% 78%'],
 ['abisko-nuolja',PX(31867125,'crescent-moon-over-snowy-abisko-mountains'),'Lapporten, sedd från Abisko','Francis Joseph Serina, Pexels','','50% 78%'],
