@@ -113,7 +113,7 @@ const fav=a=>/^Bild/.test(a)?a:'Foto av '+a;
 const omsl=(k,b,h)=>LIVE?`<img src="${OMSL[k].src.replace('w=1000','w='+b)}" alt="" style="object-position:${h&&OMSL[k].hp||OMSL[k].pos}" onerror="this.remove()">`:'',foto=k=>LIVE?`${OMSL[k].sida?`Foto: <a href="${OMSL[k].sida}" target="_blank" rel="noopener">${OMSL[k].av}</a>`:'Foto av '+OMSL[k].av}`:'';
 $('#hb').innerHTML=prof({id:'fjallet-pa-forsta-sidan',fh:560,pal:2},1)+omsl(LD,1900,1);$('#hf').innerHTML=foto(LD);$('#hf').hidden=!LIVE;
 $$('.lv').forEach(e=>{const k=e.dataset.k;$('.bg',e).innerHTML=prof({id:'land-'+k,fh:560,pal:k=='se'?1:0},1)+omsl(k,1200);$('.fo',e).innerHTML=foto(k)});
-$('#hs').onclick=()=>$('#so').click();
+$('#hs').onclick=()=>$('#so').onclick();
 function list(){const q=$('#q').value.trim().toLowerCase(),l=$('#ls').value,s=$('#so2').value;let a=R.filter(r=>(!q||(r.n+' '+r.k+' '+r.l).toLowerCase().includes(q))&&(!l||r.l==l)&&[...tags].every(t=>ok(r,t)));
  const F={q:(a,b)=>a.u-b.u||(b.ba||0)-(a.ba||0)||(b.li||0)-(a.li||0)||(b.fh||0)-(a.fh||0),km:(a,b)=>km(a)-km(b),fh:(a,b)=>(b.fh||0)-(a.fh||0),d:(a,b)=>(a.d||1e9)-(b.d||1e9),n:(a,b)=>a.n.localeCompare(b.n,'sv')};a.sort(F[s]);
  $('#rc').textContent=a.length?`${a.length} ${a.length==1?'anläggning':'anläggningar'}. Avstånd från ${fran()}. Liftkort gäller en dag, vuxen.`:'Inget matchar. Ta bort ett filter eller sök på något annat.';
@@ -224,6 +224,6 @@ if(/\.github\.io$|(^|\.)skidplaner\.se$/.test(location.hostname)){
   window.goatcounter={no_onload:true};
   let sist='';
   const rakna=()=>{const h=HASH()||DORT||(document.body.dataset.guide?'g-'+document.body.dataset.guide:document.body.dataset.vy)||'start',r=by[h],pl=h=='start'||/^g(-|ang)/.test(h)||EJLAND.includes(h);if(!r&&iland(h))return;if(h==sist||!window.goatcounter.count)return;sist=h;window.goatcounter.count({path:(NO&&!pl?'norge/':'')+(r?'ort/'+h:h.startsWith('gang-')?'gang/rosta':h),title:r?r.n:'Sida: '+(h.startsWith('gang-')?'omröstning':h)+(NO&&!pl?' (Norge)':'')})};
-  const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://skiplaner.goatcounter.com/count';s.onload=rakna;document.head.append(s);
+  const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://skiplaner.goatcounter.com/count';s.onload=()=>{rakna();statKlar()};document.head.append(s);
   addEventListener('hashchange',rakna);
 }

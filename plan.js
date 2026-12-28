@@ -93,17 +93,17 @@ function planera(flytta){const p=plan(),s=PF[psteg],n=PF.length;
  if(flytta){const l=$('#pf .pt0');l.tabIndex=-1;l.focus({preventScroll:true});scrollTo(0,l.getBoundingClientRect().top+scrollY-92)}}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 function planBind(){const F=$('#pf');
- F.onchange=e=>{const t=e.target,p=plan();if(t.dataset.krav){p.mjuk=t.checked?p.mjuk.filter(k=>k!=t.dataset.krav):[...p.mjuk,t.dataset.krav];return keep()}if(t.id=='pi'){p.ort=t.value;return keep()}
+ F.onchange=e=>{statborja();const t=e.target,p=plan();if(t.dataset.krav){p.mjuk=t.checked?p.mjuk.filter(k=>k!=t.dataset.krav):[...p.mjuk,t.dataset.krav];return keep()}if(t.id=='pi'){p.ort=t.value;return keep()}
   const k=t.name.slice(2),f=PF[psteg].f.find(f=>f.k==k);if(!f)return;const v=f.o.find(o=>String(o[0])==t.value)[0];p[k]=f.m?(t.checked?[...p[k],v]:p[k].filter(x=>x!=v)):v;keep();
   if(k=='fran'){$('#po').hidden=v!='annan';if(v=='annan')$('#pi').focus()}const x=t.closest('fieldset').querySelector('.pk');if(x)x.hidden=!v||v=='alla'};
  F.oninput=e=>{if(e.target.id=='pi')$('#pe').textContent=''};
  F.onkeydown=e=>{if(e.key=='Enter'&&e.target.id=='pi'){e.preventDefault();F.querySelector('[data-p=fram]').click()}};
  F.onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=plan();if(b.dataset.p=='bak'){psteg--;return planera(1)}
   if(psteg==0){let o;if(p.fran=='annan'){p.ort=$('#pi').value;o=hittaOrt(p.ort);if(!o){$('#pe').textContent=p.ort.trim()?'Vi hittar inte orten. Prova närmaste större stad.':'Skriv en ort först.';$('#pi').focus();return}p.ort=o[0];S.egen=o;CITY[o[0]]=o[1]}S.city=o?o[0]:p.fran;nyStad()}
-  if(psteg<PF.length-1){psteg++;return planera(1)}p.klar=1;pmax=8;keep();psteg=0;location.hash='resultat'};
+  statsteg(psteg);if(psteg<PF.length-1){psteg++;return planera(1)}statslut();p.klar=1;pmax=8;keep();psteg=0;location.hash='resultat'};
  $('#prs').onclick=e=>{const b=e.target.closest('button,a');if(!b)return;const d=b.dataset,p=plan();
   if(d.lossa){p.mjuk=[...new Set([...p.mjuk,d.lossa])];keep();return resultat()}
-  if(d.steg){psteg=+d.steg;location.hash='planera';return}
+  if(d.steg){statandring();psteg=+d.steg;location.hash='planera';return}
   if(d.fraga)return gfraga(d.fraga.split(','),p.barn=='ja'?'familj':'kompis');if(d.fler){pmax+=12;return resultat()}
   if(d.jmf){const std=['are,stoten,trysil'];if(std.includes(S.cmp.join()))S.cmp=[];const h=S.cmp.includes(d.jmf);if(!h&&S.cmp.length>3)return toast('Du kan jämföra fyra orter. Ta bort en först.');S.cmp=h?S.cmp.filter(i=>i!=d.jmf):[...S.cmp,d.jmf];keep();jam();$$('[data-jmf]').forEach(x=>jknapp(x));jrad();return}
   if(d.resa){const l=iland(d.resa),t=S.trip;t.days=p.dagar;if(l==LD){t.o=d.resa;keep();resa();location.hash='resa'}else{if(NO)SE.o=d.resa;else S.no={...S.no,o:d.resa};keep();location.href=adr(l)+'#resa'}}
