@@ -25,9 +25,9 @@ fr=re.findall(r'<h3>([^<]*\?)</h3><p>(.*?)</p>',MALL[MALL.index('id="v-planera"'
 sida('satt-ihop-min-skidresa','Hitta din perfekta skidresa – jämför skidorter i Sverige och Norge | Skidplaner.se','Svara på några frågor om restid, budget, fallhöjd och nivå, så får du skidorterna i Sverige och Norge som passar dig bäst, med matchning i procent.','planera',ld={'@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in fr]})
 sida('vart-ska-vi-aka','Vart ska vi åka? Rösta om skidresan | Skidplaner.se','Välj några skidorter, skicka länken och låt familjen eller kompisgänget rösta. Se restiden för alla. Gratis och utan konto.','gang')
 # sidor med dagsläget: listan fylls med aktuella uppgifter i webbläsaren, texten förklarar hur den ska läsas
-rub=re.search(r'<div id="lgh">.*?</div>',MALL).group(0)
+rub=re.search(r'(?<=id="lgh">).*?</h1><p>.*?</p>',MALL).group(0)
 def lage(mapp,T,D,h,ing,sort,land,txt):
-    sida(mapp,T,D,'lage',f' data-lsort="{sort}" data-lland="{land}"',[(rub,f'<div id="lgh"><h1>{h}</h1><p class="mu">{ing}</p></div>'),('<div id="lgt"></div>','<div id="lgt" class="pi0">'+''.join(f'<h2>{a}</h2><p>{b}</p>' for a,b in txt)+'</div>')])
+    sida(mapp,T,D,'lage',f' data-lsort="{sort}" data-lland="{land}"',[(rub,rub[:rub.index('<h1>')]+f'<h1>{h}</h1><p>{ing}</p>'),('<div id="lgt"></div>','<div id="lgt" class="pi0">'+''.join(f'<h2>{a}</h2><p>{b}</p>' for a,b in txt)+'</div>')])
 lage('skidforhallanden','Skidförhållanden just nu i Sverige och Norge – väder, snö och pister | Skidplaner.se','Aktuellt skidväder, snödjup och prognos för svenska och norska skidorter, med öppna pister och liftar där orten rapporterar. Uppdateras varje timme.','Skidförhållanden just nu','Väder, snö och öppna pister på skidorter i Sverige och Norge. Hämtas automatiskt varje timme.','prog','alla',[
  ('Så läser du listan','Temperatur och prognos gäller toppen av backen och kommer från MET Norway. Snödjup i pisten är ortens egen rapport. Snödjup på marken är uppmätt av SMHI vid en station i närheten, och är oftast lägre än i pister med konstsnö.'),
  ('Uppmätt snö och prognos är olika saker','Snö i prognosen har inte fallit än. Den räknas om från millimeter nederbörd till centimeter, och mängden kan bli både större och mindre beroende på hur kall snön är.'),
