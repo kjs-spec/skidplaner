@@ -71,14 +71,14 @@ const NSTAD={'Oslo':[59.91,10.75],'Bergen':[60.39,5.32],'Trondheim':[63.43,10.4]
 /* Norges kontur, förenklad, world.geo.json */
 const NLAND=[[28.166,71.185],[31.293,70.454],[30.005,70.186],[31.101,69.558],[29.4,69.157],[28.592,69.065],[29.016,69.766],[27.732,70.164],[26.18,69.825],[25.689,69.092],[24.736,68.65],[23.662,68.891],[22.356,68.842],[21.245,69.37],[20.646,69.106],[20.025,69.065],[19.879,68.407],[17.994,68.567],[17.729,68.011],[16.769,68.014],[16.109,67.302],[15.108,66.194],[13.556,64.787],[13.92,64.445],[13.572,64.049],[12.58,64.066],[11.931,63.128],[11.992,61.8],[12.631,61.294],[12.3,60.118],[11.468,59.432],[11.027,58.856],[10.357,59.47],[8.382,58.313],[7.049,58.079],[5.666,58.588],[5.308,59.663],[4.992,61.971],[5.913,62.614],[8.553,63.454],[10.528,64.486],[12.358,65.88],[14.761,67.811],[16.436,68.563],[19.184,69.817],[21.378,70.255],[23.024,70.202],[24.547,71.03],[26.37,70.986]];
 /* foton från Wikimedia Commons: [mapp, filnamn], hel=1 när originalet är högst 960 bildpunkter brett. Tom licens betyder CC0, public domain, Pexels eller Unsplash. */
-const CM=(p,f,hel)=>{const e=encodeURIComponent(f).replace(/\(/g,'%28').replace(/\)/g,'%29');return[hel?`https://upload.wikimedia.org/wikipedia/commons/${p}/${e}`:`https://thumb.wikimedia.org/wikipedia/commons/thumb/${p}/${e}/960px-${e}`,'https://commons.wikimedia.org/wiki/File:'+e]};
+const CM=(p,f,hel)=>{const e=encodeURIComponent(f).replace(/\(/g,'%28').replace(/\)/g,'%29');return[hel?`https://upload.wikimedia.org/wikipedia/commons/${p}/${e}`:`https://thumb.wikimedia.org/wikipedia/commons/thumb/${p}/${e}/960px-${e.length>160?'thumbnail.jpg':e}`,'https://commons.wikimedia.org/wiki/File:'+e]};
 for(const [id,b,txt,av,lic,pos] of [
-['voss-resort',['https://images.unsplash.com/photo-1669155285300-54c957706be8?fm=jpg&q=70&w=1000','https://unsplash.com/photos/JaI9_GtwzfM'],'Gondolen i Voss','Barnabas Davoti, Unsplash','','78% 40%'],
+['voss-resort',CM('a/a8','Voss_Gondol_Aerial_gondola_passenger_lift_(taubane)_Summit_station_top_terminal_at_the_Hanguren_Hangurstoppen_mountain_820_m_Cableway_Cabin_Ski_resort_Snow_etc_Voss_Norway_2019-11-20_DSC00709.jpg'),'Gondolen i Voss vid toppstationen','Wolfmann, Wikimedia Commons','CC BY-SA 4.0','70% 50%'],
 ['oppdal',CM('6/6e','Vangslia.jpg',1),'Liften i Vangslia, Oppdal','KS-U92, Wikimedia Commons','CC BY-SA 3.0','50% 55%'],
 ['hafjell',CM('b/b1','Hafjell_Alpinsenter,_Oyer,_Norway_(Unsplash).jpg'),'Solnedgång över Hafjell','invisiblepower, Wikimedia Commons','','50% 60%'],
 ['hovden',CM('3/3c','Bykle_Hovden_IMG_7220.JPG'),'Hovden en vårvinterdag','Bjoertvedt, Wikimedia Commons','CC BY-SA 4.0','50% 45%'],
 ['kvitfjell',CM('1/13','Kvitfjell_Ski_Center_(Lillehammer,_NOR)_2010.jpg'),'Pist i Kvitfjell','Jan-Tore Egge, Wikimedia Commons','CC BY-SA 4.0','50% 55%'],
-['gausta',CM('4/47','Gaustatoppen_(2012.10.06).jpg'),'Gaustatoppen efter höstens första snö','Geir Hval, Wikimedia Commons','CC BY-SA 4.0','50% 35%'],
+['gausta',CM('f/fe','Rjukan_from_Gausta_20190316.jpg'),'Gaustatoppen och Rjukan, sedda från Gausta skisenter','Bengt-Inge Larsson, Wikimedia Commons','CC BY-SA 4.0','15% 50%'],
 ['uvdal',CM('0/05','Nore_og_Uvdal_IMG_5264_uvdal_alpinsenter_nordnuten_1268_m_from_north.JPG'),'Pisterna i Uvdal, sedda över dalen','Bjoertvedt, Wikimedia Commons','CC BY-SA 3.0','50% 45%'],
 ['strandafjellet',CM('3/3d','Strandafjellet_Skiingcenter_at_Sunnmøre_in_Norway.jpg'),'Vintersol på Strandafjellet','Johannes Ødegård, Wikimedia Commons','','50% 60%'],
 ['skeikampen',CM('f/f9','Skeikampen_(2010)_I.jpg'),'Skeikampen i mars','Jan-Tore Egge, Wikimedia Commons','CC BY-SA 4.0','50% 50%'],
@@ -87,7 +87,7 @@ for(const [id,b,txt,av,lic,pos] of [
 ['bjorli',CM('f/f9','Romsdalen_25dec2022_nr2.jpg'),'Vinter i Romsdalen, sedd från Åndalsnes en bit väster om Bjorli','Erik den yngre, Wikimedia Commons','','50% 60%'],
 ['sogn-skisenter',CM('d/d9','Sogn_skisenter_2022-2.jpg'),'Vid liften i Sogn Skisenter','Bjørn Erik Pedersen, Wikimedia Commons','CC BY-SA 4.0','50% 75%'],
 ['sirdal',CM('1/10','Sirdal_skiloeyper.jpg'),'Skidspår i Sirdal','Ronny B. Hagen, Wikimedia Commons','CC BY-SA 2.0','50% 55%'],
-['tyin-filefjell',CM('1/17','Tyin_2.jpg'),'Sjön Tyin i juni, när isen släpper','Tore Urnes, Wikimedia Commons','CC BY 2.0','50% 35%'],
+['tyin-filefjell',CM('3/32','Delicate_ski_trail_down_Storutladalen.jpg'),'Skidspår i Jotunheimen, en bit norr om Tyin-Filefjell','Frankemann, Wikimedia Commons','CC BY-SA 4.0','50% 40%'],
 ['trysil',['https://live.staticflickr.com/65535/52199724686_36f7eef8f0_b.jpg','https://www.flickr.com/photos/skistar/52199724686/'],'Morgon i Trysil','Ola Matsson/SkiStar, Flickr','CC BY-NC-ND 2.0','1024/683'],
 ['hemsedal',['img/hemsedal-1.jpg',''],'Vinterfjäll i Hemsedal','Skidplaner.se','','50% 75%'],
 ['norefjell',PX(31190011,'scenic-winter-ski-slopes-in-norefjell-norway'),'Pisterna på Norefjell','Barnabas Davoti, Pexels','','50% 45%'],
