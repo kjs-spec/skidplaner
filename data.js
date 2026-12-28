@@ -331,6 +331,7 @@ for(const [id,b,txt,av,lic,pos] of [
 ['hovfjallet',['https://live.staticflickr.com/1632/24142964250_c5dc6bb2ea_b.jpg','https://www.flickr.com/photos/joakim-v/24142964250/'],'Skicross på Hovfjället','ba7b0y, Flickr','CC BY-NC-SA 2.0','50% 60%'],
 ['vallasen',['https://live.staticflickr.com/3394/3411398054_bd2da08739_b.jpg','https://www.flickr.com/photos/84554176@N00/3411398054/'],'Vallåsen','Giåm, Flickr','CC BY 2.0','50% 45%'],
 ['hammarbybacken',['https://live.staticflickr.com/793/40863664362_f91aa834c4_b.jpg','https://www.flickr.com/photos/ulfbodin/40863664362/'],'Hammarbybacken från Saltsjön','Ulf Bodin, Flickr','CC BY-NC-SA 2.0','62% 50%'],
+['klappen',['img/klappen-1.jpg',''],'Stolslift i solnedgång','Bild: Skidplaner.se','','50% 60%'],
 ['stoten',['img/stoten-1.jpg',''],'Nypistat i Stöten med utsikt över stugbyn','Skidplaner.se','','50% 45%']
 ])FOTO[id]={src:b[0],sida:b[1],txt,av,lic,pos,nd:lic.includes('ND')};
 /* Längre beskrivningar */
