@@ -83,7 +83,7 @@ for(const [id,b,txt,av,lic,pos] of [
 ['strandafjellet',CM('3/3d','Strandafjellet_Skiingcenter_at_Sunnmøre_in_Norway.jpg'),'Vintersol på Strandafjellet','Johannes Ødegård, Wikimedia Commons','','50% 60%'],
 ['skeikampen',CM('f/f9','Skeikampen_(2010)_I.jpg'),'Skeikampen i mars','Jan-Tore Egge, Wikimedia Commons','CC BY-SA 4.0','50% 50%'],
 ['rauland',CM('e/e4','Snowy_mountain_in_Telemark.jpg'),'Snöfjäll vid Rauland i Telemark','Randi Hausken, Wikimedia Commons','CC BY-SA 2.0','50% 45%'],
-['gala',CM('f/fa','Skiing_gålå.jpg'),'Skidspår på Gålå i påsk','Øyvind Holmstad, Wikimedia Commons','CC BY-SA 4.0','50% 45%'],
+['gala',CM('f/fc','Fjell_omkring_gålå_03.jpg'),'Rondanefjällen, sedda från Gålå','Øyvind Holmstad, Wikimedia Commons','CC BY-SA 4.0','50% 96%'],
 ['bjorli',CM('f/f9','Romsdalen_25dec2022_nr2.jpg'),'Vinter i Romsdalen, sedd från Åndalsnes en bit väster om Bjorli','Erik den yngre, Wikimedia Commons','','50% 60%'],
 ['sogn-skisenter',CM('d/d9','Sogn_skisenter_2022-2.jpg'),'Vid liften i Sogn Skisenter','Bjørn Erik Pedersen, Wikimedia Commons','CC BY-SA 4.0','50% 75%'],
 ['sirdal',CM('1/10','Sirdal_skiloeyper.jpg'),'Skidspår i Sirdal','Ronny B. Hagen, Wikimedia Commons','CC BY-SA 2.0','50% 55%'],
