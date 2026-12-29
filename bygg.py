@@ -44,7 +44,7 @@ lage('mest-sno','Mest snö just nu och i prognosen – skidorter i Sverige och N
 nf=lambda v:f'{v:,}'.replace(',','\u00a0')
 def lista(mapp,T,D,h,ing,rader,rad,txt):
     li=''.join(f'<li><a href="#{r["id"]}">{r["n"]}</a><span>{rad(r)}</span><span class="mu sm">{r["k"] if r["k"]==r["l"] else r["k"]+", "+r["l"]}, {"Norge" if r["land"]=="no" else "Sverige"}</span></li>' for r in rader)
-    sida(mapp,T,D,'topp','',[('<div id="v-topp">',f'<div id="v-topp"><section><div class="w pw"><h1>{h}</h1><p>{ing}</p><ol class="tl0">{li}</ol>'+''.join(f'<h2>{a}</h2><p>{b}</p>' for a,b in txt)+'<p><a class="b p" href="#planera">Sätt ihop min skidresa</a></p></div></section>')],
+    sida(mapp,T,D,'topp','',[('<div id="v-topp">',f'<div id="v-topp"><div class="tb"><img src="img/sverige-2.jpg" alt="" style="object-position:60% 40%"><div class="w"><h1>{h}</h1><p>{ing}</p></div><p class="fo">Foto av Skidplaner.se</p></div><section><div class="w pw"><ol class="tl0">{li}</ol>'+''.join(f'<h2>{a}</h2><p>{b}</p>' for a,b in txt)+'<p><a class="b p" href="#planera">Sätt ihop min skidresa</a></p></div></section>')],
       {'@type':'ItemList','name':h,'itemListElement':[{'@type':'ListItem','position':i+1,'name':r['n'],'url':BAS+'#'+r['id']} for i,r in enumerate(rader)]})
 P=sorted([r for r in R if r.get('d')],key=lambda r:(r['d'],-(r['fh'] or 0)))
 bk=lambda r:f'{r["ba"]} backar' if r['ba']!=1 else '1 backe'
@@ -59,7 +59,7 @@ G=json.loads(subprocess.check_output(['node','orter.mjs','guider']))
 tom='<div id="v-%s"><section><div class="w" id="%s">'
 sida('guide','Reseguide för skidresan i Sverige och Norge | Skidplaner.se','Reseguider för skidresan: tåg och bil till fjällen, liftkort och budget, offpist och laviner, skidresa med barn och säkerhet i backen.','guider',byt=[('<div class="w" id="gdo">','<div class="w" id="gdo">'+G['o'])])
 for g in G['g']:
-    sida('guide/'+g['slug'],g['n']+' | Skidplaner.se',g['i'],'guide',f' data-guide="{g["id"]}"',[(tom%('guide','gda'),tom%('guide','gda')+g['h'])],{'@type':'Article','headline':g['n'],'description':g['i'],'image':BAS+g['b'],'dateModified':'2026-12-27','inLanguage':'sv','author':{'@type':'Organization','name':'Skidplaner.se'},'mainEntityOfPage':BAS+'guide/'+g['slug']+'/'})
+    sida('guide/'+g['slug'],g['n']+' | Skidplaner.se',g['i'],'guide',f' data-guide="{g["id"]}"',[('<div id="gda">','<div id="gda">'+g['h'])],{'@type':'Article','headline':g['n'],'description':g['i'],'image':BAS+g['b'],'dateModified':'2026-12-27','inLanguage':'sv','author':{'@type':'Organization','name':'Skidplaner.se'},'mainEntityOfPage':BAS+'guide/'+g['slug']+'/'})
 # en sida per skidort. Text och bild kommer från bygg_orter.py
 import html as H_
 KAM=dict(re.findall(r"^'([^']+)':'([^']+)'",open('kamera.js',encoding='utf8').read(),re.M));TIPS=json.loads(re.search(r'const TIPS=(.*);\s*$',open('tips.js',encoding='utf8').read(),re.S).group(1));KIK=re.search(r"const KIK='(.*?)';",open('lage.js',encoding='utf8').read()).group(1);O=json.load(open('ort/data.json',encoding='utf8'));SALEN=[('lindvallen','Lindvallen'),('hogfjallet','Högfjället'),('tandadalen','Tandådalen'),('hundfjallet','Hundfjället')]
