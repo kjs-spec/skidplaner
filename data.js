@@ -314,7 +314,7 @@ for(const [id,b,txt,av,lic,pos] of [
 ['idre-fjall',PX(32075082,'reindeer-in-snowy-tromso-landscape'),'Ren i vinterfjäll (genrebild från Tromsø, inte Idre)','Efrem Efre, Pexels','','50% 34%'],
 ['idre-himmelfjall',['https://live.staticflickr.com/151/436835534_43863610b6_b.jpg','https://www.flickr.com/photos/mprinke/436835534/'],'Vinter på Städjan, fjället nära Idre Himmelfjäll','m.prinke, Flickr','CC BY-SA 2.0','50% 36%'],
 ['orsa-gronklitt',['https://live.staticflickr.com/7018/6831861449_02903cd58e_b.jpg','https://www.flickr.com/photos/andreasivarsson/6831861449/'],'Vinter i Orsa Grönklitt','Andreas Ivarsson, Flickr','CC BY 2.0','50% 55%'],
-['branas',PX(30185568,'scenic-winter-landscape-in-branas-sweden'),'Stugor i Branäs','Pexels','','50% 74%'],
+['branas',['img/branas-1.jpg',''],'Låg sol över dalen i Branäs','Skidplaner.se','','38% 50%'],
 ['bjorkliden',PX(31867125,'crescent-moon-over-snowy-abisko-mountains'),'Lapporten, sedd från Abisko','Francis Joseph Serina, Pexels','','50% 78%'],
 ['abisko-nuolja',PX(31867125,'crescent-moon-over-snowy-abisko-mountains'),'Lapporten, sedd från Abisko','Francis Joseph Serina, Pexels','','50% 78%'],
 ['rattviksbacken',PX(30165965,'winter-scene-in-rattvik-dalarna-county-sweden'),'Rättvik med backen i bakgrunden','Pexels','','50% 55%'],
@@ -335,7 +335,7 @@ for(const [id,b,txt,av,lic,pos] of [
 ['hammarbybacken',['https://live.staticflickr.com/793/40863664362_f91aa834c4_b.jpg','https://www.flickr.com/photos/ulfbodin/40863664362/'],'Hammarbybacken från Saltsjön','Ulf Bodin, Flickr','CC BY-NC-SA 2.0','62% 50%'],
 ['klappen',['img/klappen-1.jpg',''],'Stolslift i solnedgång','Bild: Skidplaner.se','','50% 60%'],
 ['skibikehike-ulricehamn',['img/ulricehamn-1.jpg',''],'Nypistat i Ulricehamn med solen över dalen','Skidplaner.se','','50% 30%'],
-['stoten',['img/stoten-1.jpg',''],'Nypistat i Stöten med utsikt över stugbyn','Skidplaner.se','','50% 45%']
+['stoten',['img/stoten-3.jpg',''],'Stolslift i solen i Stöten','Skidplaner.se','','50% 36%']
 ])FOTO[id]={src:b[0],sida:b[1],txt,av,lic,pos,nd:lic.includes('ND')};
 /* Längre beskrivningar */
 const MER={
@@ -463,4 +463,4 @@ const MER={
 "Salbohed": "Sala är känt för sin silvergruva, som i dag går att besöka långt under jord."
 };
 // Extra bilder som visas på ortens sida
-const FLER={stoten:[['img/stoten-2.jpg','Sol över orörd snö i Stöten','Skidplaner.se']]};
+const FLER={stoten:[['img/stoten-1.jpg','Nypistat i Stöten med utsikt över stugbyn','Skidplaner.se'],['img/stoten-2.jpg','Sol över orörd snö i Stöten','Skidplaner.se']]};
