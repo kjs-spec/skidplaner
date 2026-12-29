@@ -57,7 +57,7 @@ lista('skidorter-for-barn','Skidorter för barnfamiljer i Sverige och Norge | Sk
 # reseguiden: färdig text i sidorna
 G=json.loads(subprocess.check_output(['node','orter.mjs','guider']))
 tom='<div id="v-%s"><section><div class="w" id="%s">'
-sida('guide','Reseguide för skidresan i Sverige och Norge | Skidplaner.se','Reseguider för skidresan: tåg och bil till fjällen, liftkort och budget, offpist och laviner, skidresa med barn och säkerhet i backen.','guider',byt=[(tom%('guider','gdo'),tom%('guider','gdo')+G['o'])])
+sida('guide','Reseguide för skidresan i Sverige och Norge | Skidplaner.se','Reseguider för skidresan: tåg och bil till fjällen, liftkort och budget, offpist och laviner, skidresa med barn och säkerhet i backen.','guider',byt=[('<div class="w" id="gdo">','<div class="w" id="gdo">'+G['o'])])
 for g in G['g']:
     sida('guide/'+g['slug'],g['n']+' | Skidplaner.se',g['i'],'guide',f' data-guide="{g["id"]}"',[(tom%('guide','gda'),tom%('guide','gda')+g['h'])],{'@type':'Article','headline':g['n'],'description':g['i'],'image':BAS+g['b'],'dateModified':'2026-12-27','inLanguage':'sv','author':{'@type':'Organization','name':'Skidplaner.se'},'mainEntityOfPage':BAS+'guide/'+g['slug']+'/'})
 # en sida per skidort. Text och bild kommer från bygg_orter.py

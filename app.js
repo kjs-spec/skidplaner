@@ -112,7 +112,6 @@ function prof(r,wd){let s=7;for(const c of r.id)s=(s*31+c.charCodeAt(0))>>>0;con
 const fav=a=>/^Bild/.test(a)?a:'Foto av '+a;
 const omsl=(k,b,h)=>LIVE?`<img src="${OMSL[k].src.replace('w=1000','w='+b)}" alt="" style="object-position:${h&&OMSL[k].hp||OMSL[k].pos}" onerror="this.remove()">`:'',foto=k=>LIVE?`${OMSL[k].sida?`Foto: <a href="${OMSL[k].sida}" target="_blank" rel="noopener">${OMSL[k].av}</a>`:'Foto av '+OMSL[k].av}`:'';
 $('#hb').innerHTML=prof({id:'fjallet-pa-forsta-sidan',fh:560,pal:2},1)+omsl(LD,1900,1);$('#hf').innerHTML=foto(LD);$('#hf').hidden=!LIVE;
-$$('.lv').forEach(e=>{const k=e.dataset.k;$('.bg',e).innerHTML=prof({id:'land-'+k,fh:560,pal:k=='se'?1:0},1)+omsl(k,1200);$('.fo',e).innerHTML=foto(k)});
 $('#hs').onclick=()=>$('#so').onclick();
 function list(){const q=$('#q').value.trim().toLowerCase(),l=$('#ls').value,s=$('#so2').value;let a=R.filter(r=>(!q||(r.n+' '+r.k+' '+r.l).toLowerCase().includes(q))&&(!l||r.l==l)&&[...tags].every(t=>ok(r,t)));
  const F={q:(a,b)=>a.u-b.u||(b.ba||0)-(a.ba||0)||(b.li||0)-(a.li||0)||(b.fh||0)-(a.fh||0),km:(a,b)=>km(a)-km(b),fh:(a,b)=>(b.fh||0)-(a.fh||0),d:(a,b)=>(a.d||1e9)-(b.d||1e9),n:(a,b)=>a.n.localeCompare(b.n,'sv')};a.sort(F[s]);
