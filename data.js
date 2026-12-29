@@ -463,4 +463,4 @@ const MER={
 "Salbohed": "Sala är känt för sin silvergruva, som i dag går att besöka långt under jord."
 };
 // Extra bilder som visas på ortens sida
-const FLER={stoten:[['img/stoten-1.jpg','Nypistat i Stöten med utsikt över stugbyn','Skidplaner.se'],['img/stoten-4.jpg','Lössnö och utsikt över skogen i Stöten','Skidplaner.se'],['img/stoten-2.jpg','Sol över orörd snö i Stöten','Skidplaner.se']]};
+const FLER={'skibikehike-ulricehamn':[['img/ulricehamn-2.jpg','Utsikt från backen i Ulricehamn','Skidplaner.se']],stoten:[['img/stoten-1.jpg','Nypistat i Stöten med utsikt över stugbyn','Skidplaner.se'],['img/stoten-4.jpg','Lössnö och utsikt över skogen i Stöten','Skidplaner.se'],['img/stoten-2.jpg','Sol över orörd snö i Stöten','Skidplaner.se']]};
