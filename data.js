@@ -281,14 +281,14 @@ const G={
 'Bjursås':{q:3,t:['barn','langd','dag'],d:545,v:2225,p:'18 december 2026, preliminärt',x:'Överskådligt familjeberg utanför Falun.',b:'Stugor, hotell och camping.',m:'Restauranger på berget.',r:'Två mil från Falun.'},
 'Orsa Grönklitt':{q:2,t:['barn','langd'],d:615,v:2710,p:'5 december 2026, preliminärt',x:'Snäll åkning, mycket längd och stugor nära både backe och spår.',b:'Stugor, vandrarhem och camping.',m:'Värdshus på området.',r:'Tåg till Mora, sedan bil eller buss.',l:'Tillhör landets bättre system.'},
 'Säfsen':{q:3,t:['barn','dag','langd'],d:535,v:2097,x:'Familjeort i södra Dalarna med både backar och längdspår.',b:'Stugby och hotell.',m:'Restauranger i anläggningen.',r:'Cirka tre timmar från Stockholm.'},
-'Kungsberget':{q:1,t:['dag','barn'],d:575,v:2205,p:'11 december 2026',x:'Två timmar från Stockholm med expresslift och välskötta pister. Sara Hectors hemmaberg.',b:'Lägenheter och stugor vid berget.',m:'Restauranger och matsäcksstugor.',r:'Dagsbussar från Stockholm. Bil via Sandviken.'},
+'Kungsberget':{q:1,ps:'Helgdag. Vardag 540 kr.',t:['dag','barn'],d:575,v:2205,p:'11 december 2026',x:'Två timmar från Stockholm med expresslift och välskötta pister. Sara Hectors hemmaberg.',b:'Lägenheter och stugor vid berget.',m:'Restauranger och matsäcksstugor.',r:'Dagsbussar från Stockholm. Bil via Sandviken.'},
 'Isaberg':{q:1,t:['dag','barn'],d:535,v:2675,x:'Södra Sveriges klassiska skidanläggning vid Hestra, med expresslift och hyrstugor.',b:'Stugor, camping och hotell i närheten.',m:'Restauranger på området.',r:'Cirka en timme från Jönköping och två från Göteborg. Tåg till Hestra.'},
 'SkiBikeHike Ulricehamn':{q:1,t:['dag','barn','park'],d:600,ps:'Vuxen på plats. Förbokat 480 kr. Ungdom 7–14 år 410 kr och barn 1–6 år 150 kr förbokat.',p:'I drift, säsongen 2026/27',x:'Skidanläggningen strax norr om Ulricehamn, i västgötsk skogsbygd. Åtta backar från gröna till röda, stor snowpark, funride, pulkabacke och skidskola. På sommaren blir berget cykelpark.',f:[['Backar','Lilla Gläntan, Stora Gläntan, Soldagsbacken, Kullabacken, Vist, Fun Ride, Ulricabacken och Bogebacken (snowpark)'],['Liftar','Gläntan, Ätran, Vist, Bogeliften, Parken och Stigen (rullband)'],['Jullov, 21 dec till 10 jan','Alla dagar 9–16, onsdag och fredag till 20. Stängt på julafton. Ingen kvällsåkning 23 och 25 december eller 1 januari.'],['Från 11 januari','Onsdag och fredag 9–20, torsdag, lördag och söndag 9–16. Måndag och tisdag stängt.'],['Sportlov, vecka 7–8','Alla dagar 9–16, onsdag och fredag till 20.'],['Kvällspass vuxen','400 kr på plats, 320 kr förbokat. På onsdagar halva priset av det du betalar på plats. Barn 1–6 år åker gratis på fredagskvällar.'],['Kortet','Alla skipass laddas på ett Ski Data Card, 60 kr.'],['Hyra helt paket, en dag','Vuxen 395 kr, ungdom 295 kr, barn 235 kr.'],['Evenemang','SM i skicross 3–4 april 2027.'],['Telefon','0321-345 245']],b:'Samarbetshotell några minuter bort, paket från 1 580 kr enligt anläggningen. Ställplatser finns vid backen.',m:'Restaurang Dalstugan mitt i backen, snabbmat i Dalfickan, värmestuga och grillplatser för egen mat.',r:'Cirka tio mil från Göteborg via riksväg 40, en till en och en halv timme med bil.',l:'Lassalyckans skidstadion ligger i Ulricehamn.',w:'Fallhöjden är 140 meter enligt anläggningen. Andra mätningar anger omkring 110 meter.'},
 'Vallåsen':{q:2,t:['dag'],x:'Sydsveriges stora backe på Hallandsåsen. Säsongen beror helt på kylan.',b:'Stugor och hotell i Våxtorp och Laholm.',m:'Restaurang vid backen.',r:'Cirka en och en halv timme från Malmö.'},
 'Hammarbybacken':{q:2,t:['dag','tag'],d:354,x:'Skidåkning med utsikt över Stockholm, perfekt efter jobbet.',b:'Stockholms hela hotellutbud.',m:'Servering vid backen, krogar i Hammarby sjöstad.',r:'Tvärbana eller tunnelbana och promenad.'},
 'Gesundaberget':{q:3,t:['barn','dag','bill'],d:425,v:1925,x:'Storslagen utsikt över Siljan. Öppnade igen 2025.',b:'Stugor och hotell i Mora.',m:'Servering vid backen.',r:'Cirka två mil från Mora.'},
 'Tännäskröket':{q:3,t:['lugn'],d:655,v:3130,p:'19 december 2026, preliminärt',x:'Funäsfjällens lugnaste område, på samma liftkort.',b:'Stugor och hotell vid backen.',m:'Restaurang på hotellet.',r:'Söder om Funäsdalen.'},
-'Kappruet':{q:4,t:['lugn','bill'],d:440,v:1895,x:'Litet och personligt i Messlingen, med enkel charm.',b:'Stugor i Messlingen.',m:'Våffelstuga.',r:'Öster om Funäsdalen.'},
+'Kappruet':{q:4,t:['lugn','bill'],d:465,v:1995,x:'Litet och personligt i Messlingen, med enkel charm.',b:'Stugor i Messlingen.',m:'Våffelstuga.',r:'Öster om Funäsdalen.'},
 'Klimpfjäll':{q:4,t:['off','lugn'],x:'Snörik by vid Vildmarksvägen, nära gränsen till Norge.',b:'Stugor och hotell.',m:'Hotellrestaurang.',r:'Väster om Vilhelmina.'},
 'Stora Blåsjön':{q:4,t:['off','lugn','sno'],p:'1 februari 2027, preliminärt',x:'Stor fallhöjd och natursnö längst upp i Jämtland.',b:'Stugor vid sjön.',m:'Enkel servering.',r:'Längs Vildmarksvägen, norr om Gäddede.'},
 'Galtis':{q:4,t:['lugn','bill'],d:400,v:1650,p:'27 december 2026, preliminärt',x:'Liten fjällanläggning vid Arjeplog.',r:'Drygt en mil från Arjeplog.'},
@@ -519,3 +519,25 @@ const MER={
 };
 // Extra bilder som visas på ortens sida
 const FLER={'skibikehike-ulricehamn':[['img/ulricehamn-2.jpg','Utsikt från backen i Ulricehamn','Skidplaner.se']],stoten:[['img/stoten-1.jpg','Nypistat i Stöten med utsikt över stugbyn','Skidplaner.se'],['img/stoten-4.jpg','Lössnö och utsikt över skogen i Stöten','Skidplaner.se'],['img/stoten-2.jpg','Sol över orörd snö i Stöten','Skidplaner.se']]};
+
+/* Orter där liftkortspriset är kontrollerat på ortens egen prissida (29 december 2026). Övriga priser kommer från Freeride. */
+const PRISK={"klappen": "https://www.klappen.se/skidakning/skipass/",
+"idre-himmelfjall": "https://www.idrehimmelfjall.se/skidakning/skipass",
+"stoten": "https://www.stoten.se/skidakning/skipass/",
+"lofsdalen": "https://www.lofsdalen.com/sv/skipass",
+"ramundberget": "https://www.ramundberget.se/sv/skidakning/liftkort",
+"tanndalen": "https://www.tanndalen.com/skidaakning/liftkort",
+"funasdalsberget": "https://funasdalen.se/vinter/skidakning/liftkort/",
+"tannaskroket": "https://funasdalen.se/vinter/skidakning/liftkort/",
+"bjorkliden": "https://bjorkliden.com/utbud-upplevelser/skidakning-spar/skidpass-arctic-skipass/",
+"riksgransen": "https://riksgransen.se/utbud-upplevelser/skidakning-spar/liftkort-arctic-skipass/",
+"branas": "https://www.branas.se/skidakning-i-branas/liftkort/",
+"hassela-ski-resort": "https://hasselaski.se/skipass/",
+"isaberg": "https://www.isaberg.com/sv/aktiviteter/skidakning/skipass-priser/",
+"gesundaberget": "https://gesundaberget.se/liftkort/",
+"kungsberget": "https://www.kungsberget.se/skidakning-i-kungsberget/liftkort/",
+"trillevallen": "https://trillevallen.se/utbud/utforsakning/",
+"kappruet": "https://kappruet.se/anlaggningen/priser/",
+"skeikampen": "https://skeikampen.no/praktisk-info/aapningstider-og-priser/",
+"strandafjellet": "https://www.strandafjellet.no/en/priser-og-villkar",
+"skibikehike-ulricehamn": "https://skibikehike.se/skidor/priser-skipass-liftkort/"};
