@@ -156,7 +156,7 @@ const bars=(a,f,u)=>{const m=Math.max(...a.map(f));return a.map(r=>`<div class="
 const BADA=[...ALLA.se,...ALLA.no].filter(r=>!r.u);$('#pb').innerHTML=bars(BADA.filter(r=>r.d).sort((a,b)=>a.d-b.d).slice(0,20),r=>r.d,'kr');$('#ps').innerHTML='Källor: '+src(['fr','om','sp','kp','kh']);$('#fb').innerHTML=bars(BADA.filter(r=>r.fh).sort((a,b)=>b.fh-a.fh).slice(0,20),r=>r.fh,'m');
 /* ---- reseguide ---- */
 $('#gdo').innerHTML=goversikt();$('#hgg').innerHTML=GUIDER.filter(g=>['resa','boka','barn'].includes(g.id)).map(g=>gkort(g)).join('');
-let gnu=null;function guide(id){const g=gnu=GUIDER.find(g=>g.id==id);$('#gda').innerHTML=gartikel(g);if(!g.o)return;const A=[...ALLA.se,...ALLA.no].filter(r=>!r.u&&g.o[1](r)).sort(g.o[2]||((a,b)=>a.q-b.q||(b.fh||0)-(a.fh||0))),L=g.o[2]?A.slice(0,4):[...A.filter(r=>!r.os).slice(0,2),...A.filter(r=>r.os).slice(0,2)];
+let gnu=null;function guide(id){const g=gnu=GUIDER.find(g=>g.id==id);$('#gda').innerHTML=gartikel(g);if(!g.o)return;const A=[...ALLA.se,...ALLA.no].filter(r=>!r.u&&g.o[1](r)).sort(g.o[2]||((a,b)=>a.q-b.q||(b.fh||0)-(a.fh||0))),L=g.o[2]?A.slice(0,g.o[3]||4):[...A.filter(r=>!r.os).slice(0,2),...A.filter(r=>r.os).slice(0,2)];
  $('.gor',$('#gda')).innerHTML=`<h2>${g.o[0]}</h2><div class="na">${(L.length<4?A.slice(0,4):L).map(r=>`<a href="#${r.id}">${bild(r)}${r.n}<small>${r.os?'Norge':'Sverige'}</small></a>`).join('')}</div>`}
 /* ---- min resa ---- */
 function resa(){const t=S.trip,r=by[t.o],N=(k,l,m=0,x=99999)=>`<label class="f">${l}<input type="number" inputmode="numeric" data-k="${k}" min="${m}" max="${x}" value="${t[k]}"></label>`;

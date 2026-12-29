@@ -1,6 +1,6 @@
 /* Reseguiden. Varje guide: id och adress (guide/<slug>/), rubrik, ingress, bild, tre korta punkter och avsnitt [rubrik, [stycken], källor ur SRC, viktigt].
    Efter ändring: kör python3 bygg.py så att de färdiga sidorna för sökmotorer följer med. */
-const GDATUM='27 december 2026';
+const GDATUM='27 december 2026',NYTT=['are','vemdalsskalet','stoten','idre-himmelfjall','hemsedal','geilo'];
 const GUIDER=[
 {id:'resa',slug:'resa-till-fjallen',k:'Resan',n:'Så tar du dig till fjällen',i:'Tåg, bil och gränspassage. Så kommer du till skidorterna i Sverige och Norge, och det här behöver du ha koll på när det är vinter på vägarna.',
  b:['img/norge.jpg?v=1','Sol över vinterfjället','50% 62%'],
@@ -57,14 +57,15 @@ const GUIDER=[
  ['Ställ in bindningarna',['Låt en verkstad ställa in bindningarna efter vikt, längd och nivå. Det minskar risken för knäskador.'],[],1]]},
 {id:'nytt',slug:'nytt-i-skidbackarna',k:'Vintern 2026/27',n:'Nytt i backarna i vinter',i:'Nya liftar, snökanoner och snögarantier i Sverige och Norge vintern 2026/27.',
  b:['img/hemsedal-3.jpg','Norrsken över Hemsedal','50% 55%'],
- p:['1000-metersliften i Åre är tillbaka','Vemdalen har fått 202 nya snökanoner','Snögaranti i Åre, Vemdalen och Hemsedal till 4 april'],
+ p:['1000-metersliften i Åre är tillbaka','Vemdalen har fått 202 nya snökanoner','Idre Himmelfjäll har byggt sju nya nedfarter','Snögaranti i Åre, Vemdalen och Hemsedal till 4 april'],
  a:[['Åre',['1000-metersliften är tillbaka på Åreskutan. Snögarantin lovar minst 30 öppna nedfarter från 18 december till 4 april.'],['ar']],
  ['Vemdalen',['202 nya snökanoner och en garanti om minst 20 öppna backar från 18 december till 4 april.'],['ny']],
  ['Sälen',['Stöten bygger om Skidtorget och får en ny sexstolslift. I Lindvallen blir Ulla och Johan en enda bred pist som heter Jullan.'],['da']],
+ ['Idre Himmelfjäll',['Ett nytt område i söder med sju nya nedfarter och sexstolsliften Sydexpressen, som är 1 240 meter lång. Orten har nu 31 nedfarter, mot 24 förra vintern.'],['ih','siln']],
  ['Hemsedal',['13 nya snökanoner och en starkare snögaranti, med minst 13 öppna backar från 18 december till 4 april. Det finns också en ny resa med Snälltåget från Sverige och Danmark till Oslo utan byte, med buss vidare till Hemsedal.'],['kn']],
  ['Geilo',['Från 5 februari har liftarna öppet en timme längre, till 16.30.'],['kg']],
  ['Tidig start i Norge',['Tolv av de 20 största norska orterna planerade premiär sista helgen i november. Bjorli och Uvdal var redan i gång.'],['kb']]],
- l:['#lage','Se skidförhållandena just nu'],o:['Orterna i guiden',r=>['are','vemdalsskalet','stoten','lindvallen','hemsedal','geilo'].includes(r.id)]}
+ l:['#lage','Se skidförhållandena just nu'],o:['Orterna i guiden',r=>NYTT.includes(r.id),(a,b)=>NYTT.indexOf(a.id)-NYTT.indexOf(b.id),6],d:'29 december 2026'}
 ];
 const gimg=(g,c='',lat=1)=>`<img class="${c}" src="${g.b[0]}" alt="${g.b[1]}" ${lat?'loading="lazy" ':''}style="object-position:${g.b[2]}">`;
 const gkort=(g,c='')=>`<a class="gc ${c}" href="#g-${g.id}">${gimg(g)}<div><span class="gka">${g.k}</span><h3>${g.n}</h3><p>${g.i}</p></div></a>`;
@@ -73,5 +74,5 @@ const gkalla=k=>`<a href="${SRC[k][1]}" target="_blank" rel="noopener">${SRC[k][
 const goversikt=()=>`<div class="gh"><h1>Reseguide</h1><p>Allt du behöver inför skidresan till Sverige och Norge, från tågbiljett till lavinprognos.</p></div>${gkort(GUIDER[0],'gst')}<div class="gg">${GUIDER.slice(1).map(g=>gkort(g)).join('')}</div>`;
 const gartikel=g=>{const K=[...new Set(g.a.flatMap(x=>x[2]))];return `<article class="ga"><nav class="gb" aria-label="Du är här"><a href="#guider">Reseguide</a></nav><h1>${g.n}</h1><p class="gi">${g.i}</p><figure>${gimg(g,'',0)}<figcaption>${g.b[1]}. Foto av Skidplaner.se</figcaption></figure>
 <div class="gl0"><aside><div class="gk0"><h2>I korthet</h2><ul>${g.p.map(x=>`<li>${x}</li>`).join('')}</ul></div></aside><div class="gt">${g.a.map(([h,p,s,v])=>`<section${v?' class="gv"':''}><h2>${h}</h2>${p.map(x=>`<p>${x}</p>`).join('')}</section>`).join('')}
-${g.l?`<p><a class="b p" href="${g.l[0]}">${g.l[1]}</a></p>`:''}<p class="mu sm gs">Uppdaterad ${GDATUM}.${K.length?` Källor: ${K.map(gkalla).join(', ')}.`:''} Priser och regler kan ändras, så kontrollera alltid innan du åker.</p></div></div><div class="gor"></div><div class="gmer"><h2>Läs också</h2><div class="gg">${[1,2,3].map(i=>gkort(GUIDER[(GUIDER.indexOf(g)+i)%GUIDER.length])).join('')}</div></div></article>`};
+${g.l?`<p><a class="b p" href="${g.l[0]}">${g.l[1]}</a></p>`:''}<p class="mu sm gs">Uppdaterad ${g.d||GDATUM}.${K.length?` Källor: ${K.map(gkalla).join(', ')}.`:''} Priser och regler kan ändras, så kontrollera alltid innan du åker.</p></div></div><div class="gor"></div><div class="gmer"><h2>Läs också</h2><div class="gg">${[1,2,3].map(i=>gkort(GUIDER[(GUIDER.indexOf(g)+i)%GUIDER.length])).join('')}</div></div></article>`};
 const glank=(id,t)=>`<p><a class="gll" href="#g-${id}">${t}</a></p>`;
