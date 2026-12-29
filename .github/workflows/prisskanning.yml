@@ -1,0 +1,16 @@
+name: Läs orternas öppna prissidor
+on:
+  push:
+    branches: [main]
+    paths: ['insamling/prisskanning.mjs']
+jobs:
+  las:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update -q >/dev/null; sudo apt-get install -y -q poppler-utils >/dev/null
+      - run: node insamling/prisskanning.mjs
