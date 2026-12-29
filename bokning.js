@@ -61,6 +61,12 @@ kabdalis:{boende:'https://www.kabdalis.com/boende/'},
 rauland:{boende:'https://www.rauland.no/overnatting'},
 hovfjallet:{boende:'https://hovfjallet.se/hovfjallstoppen'}
 };
+/* Vem som driver sidan. Fyll i när sidan ska tjäna pengar, då krävs namn, adress, e-post och organisationsnummer.
+   Så länge namn är tomt visas inget. När det är ifyllt visas raden längst ner på alla sidor och under Integritet. */
+const AGARE={namn:'',orgnr:'',adress:'',epost:''};
+const agare=()=>AGARE.namn?['Skidplaner.se drivs av '+AGARE.namn,AGARE.orgnr&&'org.nr '+AGARE.orgnr,AGARE.adress,AGARE.epost].filter(Boolean).join(', ')+'.':'';
+/* sant så fort någon länk är en annons, då byts texten om hur sidan finansieras */
+const harAnnons=()=>Object.keys(AFFILIATE).length>0||Object.values(BOKNING).some(b=>Object.values(b).some(f=>f?.annons));
 /* Affiliate: lägg in en rad per webbplats när avtalet är klart, så blir alla länkar dit spårade och märkta "Annons".
    {url} byts mot den vanliga adressen. Exempel: 'www.stoten.se':{mall:'https://spar.exempel.se/?id=123&url={url}',partner:'Stöten'} */
 const AFFILIATE={};

@@ -21,3 +21,11 @@ Webbapp med 241 alpina skidanläggningar i Sverige och de 20 största skidortern
 - Foton: upphov och licens står i `data.js`, `norge.js` och på sidan.
 
 Kartlägen är ungefärliga. Kontrollera alltid öppettider hos anläggningen.
+
+## Innan sidan börjar tjäna pengar
+
+1. Fyll i `AGARE` i `bokning.js` (namn, organisationsnummer, adress, e-post). Raden visas då på alla sidor och under Integritet.
+2. Flytta sidan från gratis GitHub Pages till en värd som tillåter företag. Alla filer är statiska, så det räcker att peka om domänen.
+3. Lägg in avtalen i `AFFILIATE` i `bokning.js`. Länkarna märks "Annons" och texten om hur sidan finansieras byts av sig själv.
+4. Byt karttjänst om trafiken växer. OpenStreetMaps egen server ger ingen garanti för företag.
+5. Alla foton är antingen egna eller får användas kommersiellt. Lägg aldrig in bilder med NC eller ND i licensen.
