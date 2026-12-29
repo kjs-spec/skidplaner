@@ -6,7 +6,7 @@ BAS='https://skidplaner.se/'
 MALL=open('index.html',encoding='utf8').read()
 # undersidorna delar en stilfil, så att de blir små
 VER=re.search(r'app\.js\?v=(\d+)',MALL).group(1);STIL=re.search(r'<style>\n(.*?)</style>',MALL,re.S).group(1).replace('url(img/','url(../img/')
-open('stil.css','w',encoding='utf8').write(STIL);MALL=re.sub(r'<style>\n.*?</style>',lambda m:f'<link rel="stylesheet" href="stil.css?v={VER}">',MALL,count=1,flags=re.S)
+open('stil.css','w',encoding='utf8').write(STIL);MALL=re.sub(r'<!--dela-->.*?<!--/dela-->','',MALL,flags=re.S);MALL=re.sub(r'<style>\n.*?</style>',lambda m:f'<link rel="stylesheet" href="stil.css?v={VER}">',MALL,count=1,flags=re.S)
 R=[r for r in json.loads(subprocess.check_output(['node','orter.mjs'])) if not r['u']]
 sidor=['']
 def sida(mapp,T,D,vy,attr='',byt=(),ld=None,bild='img/sverige-2.jpg',index=True,pl=True):

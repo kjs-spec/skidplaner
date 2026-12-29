@@ -12,9 +12,9 @@ const steg=()=>INNE?`<p>Du är inne i en annan app. Öppna Skidplaner.se i ${IOS
  :IOS?`<ol class="ins"><li>Tryck på ${DELA} <b>Dela</b>. Syns den inte, tryck först på ${PR}</li><li>Rulla ner och välj ${PLUS} <b>Lägg till på hemskärmen</b></li><li>Tryck på <b>Lägg till</b>.</li></ol>`
  :`<ol class="ins"><li>Tryck på ${PRL} i webbläsaren.</li><li>Välj <b>Lägg till på startskärmen</b> eller <b>Installera app</b>.</li><li>Bekräfta.</li></ol>`;
 const visa=async()=>{rk('klick');if(fraga){const f=fraga;fraga=null;f.prompt();const v=await f.userChoice.catch(()=>null);if(v?.outcome=='accepted')bort();return}
- const D=$('#dd');D.setAttribute('aria-label','Lägg till som app');D.innerHTML=`<div class="insh"><img src="img/ikon-192.png" alt=""><h2>Skidplaner på hemskärmen</h2></div>${steg()}<p class="mu sm">Du får en egen ikon och sidan öppnas i helskärm. Den behöver internet, precis som vanligt.</p><div class="row"><button class="gtx" data-stang="1">Stäng</button></div>`;D.showModal();D.scrollTop=0};
+ const D=$('#dd');D.setAttribute('aria-label','Lägg till som app');D.innerHTML=`<div class="insh"><img src="img/ikon-192.png?v=66" alt=""><h2>Skidplaner på hemskärmen</h2></div>${steg()}<p class="mu sm">Du får en egen ikon och sidan öppnas i helskärm. Den behöver internet, precis som vanligt.</p><div class="row"><button class="gtx" data-stang="1">Stäng</button></div>`;D.showModal();D.scrollTop=0};
 const bort=()=>$$('[data-insr]').forEach(e=>e.hidden=true);
 $('#ft').insertAdjacentHTML('afterbegin','<p data-insr hidden></p>');
-$$('[data-insr]').forEach(e=>{e.innerHTML=e.dataset.insr?`<button class="insk"><img src="img/ikon-192.png" alt=""><span><b>Skidplaner som app</b><small>Lägg till på hemskärmen</small></span>${LADDA}</button>`:`<button class="insb">${HEM}Lägg till som app</button>`;e.hidden=false;e.firstChild.onclick=visa});
+$$('[data-insr]').forEach(e=>{e.innerHTML=e.dataset.insr?`<button class="insk"><img src="img/ikon-192.png?v=66" alt=""><span><b>Skidplaner som app</b><small>Lägg till på hemskärmen</small></span>${LADDA}</button>`:`<button class="insb">${HEM}Lägg till som app</button>`;e.hidden=false;e.firstChild.onclick=visa});
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();fraga=e});
 addEventListener('appinstalled',()=>{rk('klar');bort();toast('Appen är tillagd')})})();
