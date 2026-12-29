@@ -334,6 +334,7 @@ for(const [id,b,txt,av,lic,pos] of [
 ['vallasen',['https://live.staticflickr.com/3394/3411398054_bd2da08739_b.jpg','https://www.flickr.com/photos/84554176@N00/3411398054/'],'Vallåsen','Giåm, Flickr','CC BY 2.0','50% 45%'],
 ['hammarbybacken',['https://live.staticflickr.com/793/40863664362_f91aa834c4_b.jpg','https://www.flickr.com/photos/ulfbodin/40863664362/'],'Hammarbybacken från Saltsjön','Ulf Bodin, Flickr','CC BY-NC-SA 2.0','62% 50%'],
 ['klappen',['img/klappen-1.jpg',''],'Stolslift i solnedgång','Bild: Skidplaner.se','','50% 60%'],
+['isaberg',['img/isaberg-1.jpg',''],'Utsikt över vinterskogen från Isaberg','Skidplaner.se','','50% 58%'],
 ['skibikehike-ulricehamn',['img/ulricehamn-1.jpg',''],'Nypistat i Ulricehamn med solen över dalen','Skidplaner.se','','50% 30%'],
 ['stoten',['img/stoten-3.jpg',''],'Stolslift i solen i Stöten','Skidplaner.se','','50% 36%']
 ])FOTO[id]={src:b[0],sida:b[1],txt,av,lic,pos,nd:lic.includes('ND')};
