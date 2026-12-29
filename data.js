@@ -9,7 +9,7 @@ Hundfjället|Malung-Sälen|Dalarna|61.163|12.965|21|20|252|831|J|A|skistar.com
 Stöten|Malung-Sälen|Dalarna|61.267|12.880|23|51|398|853|J|A|stoten.se
 Kläppen|Malung-Sälen|Dalarna|61.030|13.340|22|41|315|657|J|A|klappen.se
 Idre Fjäll|Älvdalen|Dalarna|61.888|12.840|24|41|305|890|J|A|idrefjall.se
-Idre Himmelfjäll|Älvdalen|Dalarna|61.915|12.900|13|24|323|870|J|A|idrehimmelfjall.se
+Idre Himmelfjäll|Älvdalen|Dalarna|61.915|12.900|12|31|323|870|J|A|idrehimmelfjall.se
 Fjätervålen|Älvdalen|Dalarna|61.975|13.130|4|18|317|1002|J|A|fjatervalen.se
 Grövelfjäll|Älvdalen|Dalarna|62.070|12.400|6|12|160|910|-|A|
 Vemdalsskalet|Härjedalen|Härjedalen|62.480|13.960|13|21|354|944|J|A|skistar.com
@@ -253,7 +253,7 @@ const G={
 'Stöten':{q:2,t:['barn','natt'],d:636,v:2995,p:'10 december 2026 till 11 april 2027',x:'Familjeägt berg med Sälens största fallhöjd. En ny sexstolslift och ett ombyggt skidtorg är nyheter i vinter.',b:'Ski Lodge Stöten och stugor nära pisten.',m:'Restauranger på torget och i backen, Granfjällsstugan nås på längdskidor.',r:'Längst norrut i Sälen, nära norska gränsen och flygplatsen.'},
 'Kläppen':{q:2,t:['park','barn'],d:690,v:3290,p:'11 december 2026 till 4 april 2027',x:'En av Europas mest kända snowparker och samtidigt ett omtyckt familjeberg.',b:'Lägenheter och stugor med korta avstånd.',m:'Restauranger och pizzeria vid torget.',r:'Söder om Sälens by, därför några mil kortare från söder.'},
 'Idre Fjäll':{q:1,t:['barn','langd','sno'],d:671,v:2827,p:'19 december 2026 till 4 april 2027',x:'Fyra väderstreck runt samma berg, så det finns nästan alltid lä. Allt nås från hotell och stugor.',b:'Pernilla Wiberg Hotel och stugor, mycket ski-in ski-out.',m:'Restauranger på torget och värmestugor runt berget.',r:'Bil sex till sju timmar från Stockholm. Tåg till Mora och buss.',l:'Mycket välskött system med konstsnö tidigt på säsongen.'},
-'Idre Himmelfjäll':{q:2,t:['barn'],d:560,v:2420,p:'19 december 2026 till 4 april 2027',x:'Sveriges nyaste större skidort med moderna liftar och breda pister. Öppnade vintern 2019/20.',b:'Nybyggda stugor och lägenheter vid pisten.',m:'Restaurang vid torget.',r:'Någon mil från Idre Fjäll.'},
+'Idre Himmelfjäll':{q:2,t:['barn'],d:560,v:2420,p:'19 december 2026 till 4 april 2027',x:'Sveriges nyaste större skidort med moderna liftar och breda pister. Inför i vinter har orten byggt ut med ett nytt område i söder: sju nya nedfarter och sexstolsliften Sydexpressen.',b:'Nybyggda stugor och lägenheter vid pisten.',m:'Restaurang vid torget.',r:'Någon mil från Idre Fjäll.'},
 'Fjätervålen':{q:3,t:['lugn','bill','off'],d:441,v:2151,p:'19 december 2026, preliminärt',x:'Litet, brant och naturskönt med gott om skog.',b:'Stugor och ställplatser.',m:'Värmestuga och restaurang vid liften.',r:'Cirka två mil nordost om Idre.'},
 'Vemdalsskalet':{q:1,t:['natt','langd','barn'],d:721,v:3512,p:'21 november 2026 till 18 april 2027',x:'Mitten i Vemdalens tre områden, med genuin afterski och bra skidskola.',b:'Vemdalsskalets Högfjällshotell och stugor.',m:'Högfjällshotellets afterski är en institution.',r:'Snälltågets nattåg till Röjan med transfer, eller tåg till Östersund och buss 164.',l:'Välskötta fjällspår mot Björnrike och Klövsjö.'},
 'Björnrike':{q:2,t:['barn'],d:721,v:3512,p:'18 december 2026 till 11 april 2027',x:'Familjeområde med snälla pister och stort barnområde.',b:'Stugor och lägenheter med liften utanför dörren.',m:'Restauranger vid Björntorget.',r:'Samma liftkort som Vemdalsskalet, skidbuss mellan områdena.'},
@@ -365,7 +365,7 @@ const MER={
 "Stöten": "Stöten har stått på egna ben medan grannorterna gått samman. Från toppen ser man in i Norge. Närmaste flygplats, Scandinavian Mountains Airport, öppnade 2019.",
 "Kläppen": "Parken är riksanläggning för slopestyle och har format många svenska landslagsåkare. Berget ligger för sig självt vid Västerdalälven, och nästan alla pister leder ned mot samma centrum.",
 "Idre Fjäll": "Anläggningen öppnade 1968 och ägs av en stiftelse, så överskottet går tillbaka till fjället. Idre är Sveriges sydligaste sameby. I närheten finns Städjan med sin tydliga kon, Nipfjället och vattenfallet Njupeskär i Fulufjället.",
-"Idre Himmelfjäll": "Himmelfjäll byggdes från grunden i sen tid. Därför är pisterna breda, liftarna moderna och husen placerade nära backen.",
+"Idre Himmelfjäll": "Himmelfjäll byggdes från grunden och öppnade 2019. Därför är pisterna breda, liftarna moderna och husen placerade nära backen. Till vintern 2026/27 växte orten från 24 till 31 nedfarter, med ett nytt område i söderläge mot Idre Fjäll. Dit går den nya sexstolsliften Sydexpressen, som är 1 240 meter lång.",
 "Fjätervålen": "Berget ligger ensamt med utsikt mot Städjan och Långfjället. Fallhöjden är stor i förhållande till antalet liftar, så det blir långa åk och få köer.",
 "Grövelfjäll": "Backarna ligger vid Grövelsjön, längst upp i Dalarna. Härifrån når man Långfjällets naturreservat och norska Femundsmarka på turskidor. Carl von Linné kom förbi på sin dalaresa 1734.",
 "Lövåsliften, Grövelsjön": "En liten lift högt över havet, nära Grövelsjöns fjällstation. Den passar bäst som en paus mellan turerna på Långfjället.",
