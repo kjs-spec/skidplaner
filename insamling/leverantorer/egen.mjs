@@ -35,13 +35,15 @@ export const SIDOR={
  branas:{namn:'Branäs',u:'https://www.branas.se/skidakning-i-branas/backar-och-vader/',las:t=>({pister:par(t,/Backar (\d+) ?\/ ?(\d+)/),liftar:par(t,/Liftar (\d+) ?\/ ?(\d+)/),djup:tal(t,/Längdspår [\d,]+ ?\/ ?[\d,]+ km [−-]?\d+ ?° ?(\d+) cm/)??tal(t,/(\d+) cm Aktuellt snödjup/i),ospec:1})},
  lofsdalen:{namn:'Lofsdalen',u:'https://www.lofsdalen.com/sv/webbkamera-pist',las:t=>{const l=t.match(/ÖPPETTIDER LIFTAR(.*?)(?:fr\.o\.m|Webbkamera)/)?.[1]||'',p=t.match(/Nedfart Status(.*?)Pistkarta/)?.[1]||'',n=(s,re)=>(s.match(re)||[]).length;return{liftar:[n(l,/Öppet/g),n(l,/\d\.\d\d-\d/g)],pister:[n(p,/Öppet/g),n(p,/\d+\. [A-ZÅÄÖ]/g)]}}},
  romme:{namn:'Romme Alpin',u:'https://www.rommealpin.se/sv/romme-idag',las:t=>({pister:par(t,/Öppna nedfarter:? (\d+) ?(?:\/|av) ?(\d+)/i),liftar:par(t,/Öppna liftar:? (\d+) ?(?:\/|av) ?(\d+)/i),djup:tal(t,/Snödjup (\d+)/i),ospec:1})},
- himmelfjall:{namn:'Idre Himmelfjäll',u:'https://www.idrehimmelfjall.se/',las:t=>({pister:par(t,/Pister (\d+) ?\/ ?(\d+)/),liftar:par(t,/Liftar (\d+) ?\/ ?(\d+)/),djup:tal(t,/Snödjup - Pist (\d+) cm/),terrang:tal(t,/Snödjup - Terräng (\d+) cm/)}),re:/Fjällfallet \S+ Uppdaterad\s*:\s*/}
+ himmelfjall:{namn:'Idre Himmelfjäll',u:'https://www.idrehimmelfjall.se/',las:t=>({pister:par(t,/Pister (\d+) ?\/ ?(\d+)/),liftar:par(t,/Liftar (\d+) ?\/ ?(\d+)/),djup:tal(t,/Snödjup - Pist (\d+) cm/),terrang:tal(t,/Snödjup - Terräng (\d+) cm/)}),re:/Fjällfallet \S+ Uppdaterad\s*:\s*/,
+  /* tiden på sidan är när en pist eller lift senast bytte status, inte när uppgiften kontrollerades */
+  senast:1}
 };
 const rimlig=p=>p&&p[1]>0&&p[1]<400&&p[0]>=0&&p[0]<=p[1];
 export function tolka(k,t,nu,t2){const s=SIDOR[k],x={...s.las(t),...(t2&&s.las2?Object.fromEntries(Object.entries(s.las2(t2)).filter(a=>a[1]!=null)):{})};
  if(!rimlig(x.pister)||!rimlig(x.liftar))throw Error('hittar inte pister och liftar på sidan');
  const iso=new Date(nu).toISOString(),a=s.utan?null:andrad(t,nu,s.re),cm=v=>v!=null&&v>=0&&v<700?v:null,[po,pt]=x.pister,[lo,lt]=x.liftar,djup=cm(x.djup)||null;
- return{status:{open_slopes:po,total_slopes:pt,closed_slopes:pt-po,open_lifts:lo,total_lifts:lt,closed_lifts:lt-lo,resort_open:null,...(s.omrade?{omrade:s.omrade}:{}),...(x.kategorier?{kategorier:x.kategorier}:{}),source_timestamp:iso,andrad:a&&Date.parse(a)<=nu+36e5?a:null},
+ return{status:{open_slopes:po,total_slopes:pt,closed_slopes:pt-po,open_lifts:lo,total_lifts:lt,closed_lifts:lt-lo,resort_open:null,...(s.omrade?{omrade:s.omrade}:{}),...(x.kategorier?{kategorier:x.kategorier}:{}),source_timestamp:iso,andrad:a&&Date.parse(a)<=nu+36e5?a:null,...(s.senast?{senast:1}:{})},
   sno:djup!=null||cm(x.terrang)!=null?{snow_depth_top:djup,snow_depth_base:null,snow_depth_terrain:cm(x.terrang),snowfall_24h:cm(x.dygn),snowfall_7d:null,...(x.ospec&&djup!=null?{ospec:1}:{}),...(x.plats&&djup!=null?{plats:x.plats}:{}),source_timestamp:iso}:null,...(x.listor||{})}}
 export async function hamta(ids,{raw,logg,vanta,forra={},nu=Date.now()}){const ut={},R={},t=+new Date(nu).toLocaleString('sv-SE',{timeZone:'Europe/Stockholm',hour:'2-digit',hour12:false}).slice(0,2);
  for(const k of new Set(ids)){const s=SIDOR[k],f=forra[k];if(!s){logg('fel','egen','okänd sida: '+k);continue}const bas={...f,kalla:'egen_'+k,...(f?.status&&s.omrade?{status:{...f.status,omrade:s.omrade}}:{})};
