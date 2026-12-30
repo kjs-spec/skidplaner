@@ -57,9 +57,9 @@ lista('skidorter-for-barn','Skidorter för barnfamiljer i Sverige och Norge | Sk
 # reseguiden: färdig text i sidorna
 G=json.loads(subprocess.check_output(['node','orter.mjs','guider']))
 tom='<div id="v-%s"><section><div class="w" id="%s">'
-sida('guide','Reseguide för skidresan i Sverige och Norge | Skidplaner.se','Reseguider för skidresan: tåg och bil till fjällen, liftkort och budget, offpist och laviner, skidresa med barn och säkerhet i backen.','guider',byt=[('<div class="w" id="gdo">','<div class="w" id="gdo">'+G['o'])])
+sida('guide','Reseguide för skidresan i Sverige och Norge | Skidplaner.se','Reseguider för skidresan: boka rätt, försäkring, tåg och bil till fjällen, liftkort och budget, offpist och laviner, skidresa med barn och säkerhet i backen.','guider',byt=[('<div class="w" id="gdo">','<div class="w" id="gdo">'+G['o'])])
 for g in G['g']:
-    sida('guide/'+g['slug'],g['n']+' | Skidplaner.se',g['i'],'guide',f' data-guide="{g["id"]}"',[('<div id="gda">','<div id="gda">'+g['h'])],{'@type':'Article','headline':g['n'],'description':g['i'],'image':BAS+g['b'],'dateModified':'2026-12-27','inLanguage':'sv','author':{'@type':'Organization','name':'Skidplaner.se'},'mainEntityOfPage':BAS+'guide/'+g['slug']+'/'})
+    sida('guide/'+g['slug'],(g.get('t') or g['n'])+' | Skidplaner.se',g['i'],'guide',f' data-guide="{g["id"]}"',[('<div id="gda">','<div id="gda">'+g['h'])],{'@type':'Article','headline':g['n'],'description':g['i'],'image':BAS+g['b'],'dateModified':'2026-12-30' if g['id']=='bokning' else '2026-12-27','inLanguage':'sv','author':{'@type':'Organization','name':'Skidplaner.se'},'mainEntityOfPage':BAS+'guide/'+g['slug']+'/'})
 # en sida per skidort. Text och bild kommer från bygg_orter.py
 import html as H_
 KAM=dict(re.findall(r"^'([^']+)':'([^']+)'",open('kamera.js',encoding='utf8').read(),re.M));TIPS=json.loads(re.search(r'const TIPS=(.*);\s*$',open('tips.js',encoding='utf8').read(),re.S).group(1));KIK=re.search(r"const KIK='(.*?)';",open('lage.js',encoding='utf8').read()).group(1);O=json.load(open('ort/data.json',encoding='utf8'));SALEN=[('lindvallen','Lindvallen'),('hogfjallet','Högfjället'),('tandadalen','Tandådalen'),('hundfjallet','Hundfjället')]
