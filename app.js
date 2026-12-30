@@ -195,7 +195,7 @@ function visa(r){const sb=r.id=='skibikehike-ulricehamn',nm=r.n.split(',')[0]+' 
  <h3>Ta sig hit</h3>${r.r?`<p>${r.r}</p>`:''}<div class="row">${ext('https://www.google.com/maps/dir/?api=1'+orig()+'&destination='+encodeURIComponent(nm),'Vägbeskrivning','ln')}${NO?ext('https://www.vegvesen.no/trafikk/','Trafikläget på vägarna','ln'):ext('https://www.trafikverket.se/trafikinformation/vag/','Trafikläget på vägarna','ln')}</div>${glank('resa','Läs guiden om resan till fjällen')}${r.t.includes('barn')?`<h3>Med barn</h3><p>Orten brukar passa barnfamiljer.</p>${glank('barn','Läs guiden om skidresa med barn')}`:''}
  <h3>I närheten</h3><div class="na">${nr.map(([k,x])=>`<a href="#${x.id}">${bild(x)}${x.n}<small>${av(k)} bort</small></a>`).join('')}</div>
  <p class="mu sm" style="margin-top:22px">${PRISK[r.id]&&!sb?`Liftkortspriset kommer från <a href="${PRISK[r.id]}" target="_blank" rel="noopener">ortens egen prissida</a>. `:''}Källor: ${src((NO?['ks','ki',r.id=='gausta'||r.id=='geilo'?'kh':'kp','kb',...(/^(voss|uvdal|sogn|sirdal|tyin|bjorli)/.test(r.id)?['kd']:[]),...(/^(hafjell|kvitfjell|oppdal)$/.test(r.id)?['ko']:[]),...(/^(trysil|hemsedal)$/.test(r.id)?['kj']:[]),...(r.id=='geilo'?['kg']:[]),...(r.id=='hemsedal'?['kn']:[])]:['wiki','sn',...(r.d&&!sb?['fr']:[]),...(r.p&&!sb?['st']:[]),...(sb?['sb','sp']:[])]).filter(k=>!(PRISK[r.id]&&(k=='fr'||k=='kp'))))}.${r.b&&!sb?' Tips om boende, mat och offpist är allmänna och inte kontrollerade för i vinter.':''} Beskrivningen är skriven för den här sidan och bygger på allmänt kända fakta. Kartläget är ungefärligt.</p></div></div></div>`;
- ton(r,D);$('.x',D).onclick=()=>D.close();if(!D.open)D.showModal();D.scrollTop=0;
+ ton(r,D);$('.x',D).onclick=()=>D.close();if(!D.open)D.showModal();D.scrollTop=0;D.classList.remove('sk1');
  D.onclick=e=>{const hp=e.target.closest('[data-hop]');if(hp)return $('#'+hp.dataset.hop,D)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});const b=e.target.closest('[data-a]');if(e.target==D)return D.close();if(!b)return;const a=b.dataset.a;if(a=='fav'){const h=S.fav.includes(r.id);S.fav=h?S.fav.filter(i=>i!=r.id):[...S.fav,r.id];b.textContent=h?'Spara':'Sparad';b.setAttribute('aria-pressed',!h);favs()}
   if(a=='cmp'){if(!S.cmp.includes(r.id)){if(S.cmp.length>3)S.cmp.shift();S.cmp.push(r.id)}jam();back='jamfor';D.close()}if(a=='trip'){S.trip.o=r.id;resa();back='resa';D.close()}keep()};
  if(LIVE){mk($('#pm'),x=>location.hash=x.id).then(m=>{if($('#pm')){m.set(R,r.id);m.at(r,10)}})}forhMer(r)}
@@ -213,7 +213,8 @@ const TIT={planera:'Hitta din perfekta skidresa – jämför skidorter i Sverige
 /* rubriken i omröstningen och resultatet visas i fotot överst */
 const lyft=(E,W)=>{const f=()=>{const h=$('h1',E);if(!h)return;const l=h.closest('.gh'),p=h.nextElementSibling;W.replaceChildren(h);if(p?.tagName=='P'&&!$('button',p))W.append(p);if(l&&!l.children.length)l.remove()};new MutationObserver(f).observe(E,{childList:true,subtree:true})};
 lyft($('#gav'),$('#v-gang .tb .w'));lyft($('#prs'),$('#v-resultat .tb .w'));
-const rull=()=>document.body.classList.toggle('sk0',scrollY>90);addEventListener('scroll',rull,{passive:true});rull();
+const rull=()=>document.body.classList.toggle('sk0',scrollY>40);addEventListener('scroll',rull,{passive:true});rull();
+$('#pd').addEventListener('scroll',e=>e.target.classList.toggle('sk1',e.target.scrollTop>40),{passive:true});
 /* namnet i toppbilden: vitt på mörka foton, mörkt på ljusa. Mäter bildens nedre vänstra del, där texten står. */
 const TON={};
 function ton(r,D){const f=LIVE&&FOTO[r.id],b=$('.hf',D);if(!f||f.nd||!b)return;const satt=()=>b.isConnected&&b.classList.toggle('lj',TON[r.id]>148);if(r.id in TON)return satt();
